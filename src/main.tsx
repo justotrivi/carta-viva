@@ -8,6 +8,7 @@ import Join from "./pages/Join";
 import CardPage from "./pages/CardPage";
 const Staff = lazy(() => import("./pages/Staff"));
 const Panel = lazy(() => import("./pages/Panel"));
+const Alta = lazy(() => import("./pages/Alta"));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -16,6 +17,7 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/panel" element={<Panel />} />
+        <Route path="/alta/:token" element={<Alta />} />
         <Route path="/:slug" element={<Menu />} />
         <Route path="/:slug/tarjeta" element={<Join />} />
         <Route path="/:slug/t/:token" element={<CardPage />} />

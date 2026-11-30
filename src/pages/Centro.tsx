@@ -1,7 +1,8 @@
 // Centro de control SOCIAL: todos los clientes de Carta Viva en una pantalla.
 // Dueño ve todo (incluida la plata y el equipo). Equipo ve clientes y pendientes, sin plata.
 import { useCallback, useEffect, useState } from "react";
-import { rpc } from "../lib/api";
+import { rpc, supabase } from "../lib/api";
+import { ALTA, faltantes, visible } from "../lib/alta";
 import { cop, fechaCorta, waLink } from "../lib/format";
 const fd = (d?: string | null) => (d ? fechaCorta(d.length === 10 ? d + "T12:00:00Z" : d) : "");
 import { Loading, Modal } from "../components/ui";
@@ -14,6 +15,7 @@ type Client = { id: string; name: string; city: string; sector: string; plan: st
   contact_whatsapp: string; contact_email: string; responsable: string; link_url: string; tenant_id: string | null; tenant_slug: string | null;
   start_date: string | null; launch_date: string | null; content_updated_at: string | null; notes: string; tasks: Task[];
   week: { members_new: number; members_total: number; visits: number; ratings: number; avg: number | null } | null; billing: Billing };
+type Onb = { client_id: string; token: string; status: string; updated_at: string; submitted_at: string | null; files: number };
 type Overview = { role: "dueno" | "equipo"; today: string; clients: Client[]; team: { user_id: string; name: string; email: string }[] | null };
 
 const ESTADOS: Record<string, string> = { prospecto: "Prospecto", montaje: "En montaje", al_aire: "Al aire", pausado: "Pausado", retirado: "Retirado" };
@@ -42,7 +44,12 @@ export default function Centro({ onOpenTenant, tenants }: { onOpenTenant: (id: s
   const [edit, setEdit] = useState<Client | "nuevo" | null>(null);
   const [pay, setPay] = useState<Client | null>(null);
   const [filtro, setFiltro] = useState("");
-  const load = useCallback(() => rpc<Overview>("center_overview").then(setO).catch((e) => setErr(String(e.message || e))), []);
+  const [onb, setOnb] = useState<Record<string, Onb>>({});
+  const [ver, setVer] = useState<Client | null>(null);
+  const load = useCallback(() => {
+    rpc<Onb[] | null>("center_onboarding_all").then((r) => setOnb(Object.fromEntries((r || []).map((x) => [x.client_id, x])))).catch(() => {});
+    return rpc<Overview>("center_overview").then(setO).catch((e) => setErr(String(e.message || e)));
+  }, []);
   useEffect(() => { load(); }, [load]);
   if (err) return <div className="empty"><div className="title-lg">El Centro de control aún no está activo</div><p className="muted small">Falta aplicar la actualización de la base de datos (migración 007). {err}</p></div>;
   if (!o) return <Loading />;
@@ -74,7 +81,7 @@ export default function Centro({ onOpenTenant, tenants }: { onOpenTenant: (id: s
         <button key={s} className={filtro === s ? "on" : ""} onClick={() => setFiltro(s)}>{s ? ESTADOS[s] : "Todos"}</button>)}</div>
 
       <div className="centro-grid">
-        {list.map((c) => <ClientCard key={c.id} c={c} hoy={hoy} dueno={dueno} onEdit={() => setEdit(c)} onPay={() => setPay(c)} onOpenTenant={onOpenTenant} reload={load} />)}
+        {list.map((c) => <ClientCard key={c.id} c={c} hoy={hoy} dueno={dueno} onb={onb[c.id]} onVer={() => setVer(c)} onEdit={() => setEdit(c)} onPay={() => setPay(c)} onOpenTenant={onOpenTenant} reload={load} />)}
         {!list.length && <div className="empty">No hay clientes en este estado.</div>}
       </div>
 
@@ -82,12 +89,19 @@ export default function Centro({ onOpenTenant, tenants }: { onOpenTenant: (id: s
       {dueno && o.team && <Team team={o.team} tenants={tenants} reload={load} />}
 
       <Modal open={!!edit} onClose={() => setEdit(null)}>{edit && <ClientForm c={edit === "nuevo" ? null : edit} tenants={tenants} dueno={dueno} onDone={() => { setEdit(null); load(); }} />}</Modal>
+      <Modal open={!!ver} onClose={() => setVer(null)}>{ver && <Respuestas c={ver} />}</Modal>
       <Modal open={!!pay} onClose={() => setPay(null)}>{pay && <PayForm c={pay} hoy={hoy} onDone={() => { setPay(null); load(); }} />}</Modal>
     </div>
   );
 }
 
-function ClientCard({ c, hoy, dueno, onEdit, onPay, onOpenTenant, reload }: { c: Client; hoy: string; dueno: boolean; onEdit: () => void; onPay: () => void; onOpenTenant: (id: string) => void; reload: () => void }) {
+const ONB: Record<string, string> = { pendiente: "Sin abrir", en_progreso: "Llenándolo", recibido: "Recibido ✓" };
+function ClientCard({ c, hoy, dueno, onb, onVer, onEdit, onPay, onOpenTenant, reload }: { c: Client; hoy: string; dueno: boolean; onb?: Onb; onVer: () => void; onEdit: () => void; onPay: () => void; onOpenTenant: (id: string) => void; reload: () => void }) {
+  const [copiado, setCopiado] = useState("");
+  async function link() {
+    const r = await rpc("center_onboarding_link", { p_client: c.id });
+    if (!r.ok) return null; reload(); return `${location.origin}/alta/${r.token}`;
+  }
   const [t, setT] = useState(""); const [who, setWho] = useState(c.responsable); const [due, setDue] = useState("");
   const a = alertas(c, hoy, dueno);
   const b = c.billing;
@@ -120,6 +134,14 @@ function ClientCard({ c, hoy, dueno, onEdit, onPay, onOpenTenant, reload }: { c:
           <input type="date" value={due} onChange={(e) => setDue(e.target.value)} />
           <button className="btn slim">+</button>
         </form>
+      </div>
+      <div className="ccard-onb small">
+        <span><b>Formulario de alta:</b> {onb ? <span className={`onb ${onb.status}`}>{ONB[onb.status]}</span> : <span className="muted">sin enviar</span>}{onb && onb.files > 0 && <span className="muted"> · {onb.files} archivos</span>}</span>
+        <span className="ccard-onb-act">
+          <button className="link small" onClick={async () => { const u = await link(); if (u) window.open(waLink(c.contact_whatsapp || "", `Hola ${c.contact_name.split(" ")[0] || ""}, para montar tu app de Carta Viva necesitamos esta información. Lo puedes llenar por partes desde el celular y se guarda solo: ${u}`), "_blank"); }} disabled={!c.contact_whatsapp} title={c.contact_whatsapp ? "" : "Falta el WhatsApp del contacto"}>Enviar por WhatsApp</button>
+          <button className="link small" onClick={async () => { const u = await link(); if (u) { await navigator.clipboard.writeText(u).catch(() => {}); setCopiado("Link copiado"); setTimeout(() => setCopiado(""), 1800); } }}>{copiado || "Copiar link"}</button>
+          {onb && onb.status !== "pendiente" && <button className="link small" onClick={onVer}>Ver respuestas</button>}
+        </span>
       </div>
       <div className="ccard-act">
         {c.link_url && <a className="link small" href={c.link_url} target="_blank" rel="noreferrer">Ver link ↗</a>}
@@ -254,6 +276,32 @@ function Team({ team, tenants, reload }: { team: { user_id: string; name: string
         <button className="btn slim">Asignar</button>
       </form>
       {msg && <div className="msg">{msg}</div>}
+    </div>
+  );
+}
+
+function Respuestas({ c }: { c: Client }) {
+  const [r, setR] = useState<any>(undefined);
+  useEffect(() => { rpc("center_onboarding", { p_client: c.id }).then(setR).catch(() => setR(null)); }, [c.id]);
+  if (r === undefined) return <Loading />;
+  if (!r) return <p className="muted">Todavía no hay respuestas.</p>;
+  const d = r.data || {}, files: { field: string; path: string; name: string; size: number }[] = r.files || [], sec = d.sector;
+  const miss = faltantes(d, files, sec);
+  const bajar = async (path: string) => { const { data } = await supabase.storage.from("onboarding").createSignedUrl(path, 600); if (data?.signedUrl) window.open(data.signedUrl, "_blank"); };
+  const val = (v: any) => Array.isArray(v) ? v.join(", ") : v === true ? "Sí" : v === false ? "No" : String(v ?? "");
+  return (
+    <div className="resp">
+      <div className="title-lg">{c.name} · formulario de alta</div>
+      <p className="muted small">{r.status === "recibido" ? `Enviado el ${new Date(r.submitted_at).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })}` : "Todavía lo están llenando"} · {files.length} archivos</p>
+      {miss.length > 0 && <div className="msg">Falta: {miss.map((m) => m.label).join(" · ")}</div>}
+      {ALTA.filter((s) => visible(s, sec)).map((s) => {
+        const fs = s.fields.filter((f) => visible(f, sec) && (f.type === "file" ? files.some((x) => x.field === f.id) : d[f.id] != null && d[f.id] !== "" && !(Array.isArray(d[f.id]) && !d[f.id].length)));
+        if (!fs.length) return null;
+        return <div key={s.id} className="resp-sec"><div className="lbl">{s.title}</div>
+          {fs.map((f) => <div key={f.id} className="resp-row"><span className="muted small">{f.label}</span>
+            {f.type === "file" ? <div>{files.filter((x) => x.field === f.id).map((x) => <button key={x.path} className="link small" onClick={() => bajar(x.path)}>{x.name}</button>)}</div>
+              : <div className="resp-v">{val(d[f.id])}</div>}</div>)}</div>;
+      })}
     </div>
   );
 }
