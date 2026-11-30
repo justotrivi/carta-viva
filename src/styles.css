@@ -338,3 +338,6 @@ input[type=file]{font-size:13px}
 .bitem-act button{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:20px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
 .bitem-act button:hover{border-color:var(--accent)}
 .bitem-act button.del{color:var(--muted)}
+.acc-aviso{font-size:14px;line-height:1.5}.acc-aviso b{color:var(--accent)}
+.acc-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:13px}
+.acc-dl dt{color:var(--muted)}.acc-dl dd{margin:0;word-break:break-word}
