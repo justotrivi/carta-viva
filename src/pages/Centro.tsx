@@ -78,6 +78,7 @@ export default function Centro({ onOpenTenant, tenants }: { onOpenTenant: (id: s
         {!list.length && <div className="empty">No hay clientes en este estado.</div>}
       </div>
 
+      {dueno && <Owners />}
       {dueno && o.team && <Team team={o.team} tenants={tenants} reload={load} />}
 
       <Modal open={!!edit} onClose={() => setEdit(null)}>{edit && <ClientForm c={edit === "nuevo" ? null : edit} tenants={tenants} dueno={dueno} onDone={() => { setEdit(null); load(); }} />}</Modal>
@@ -211,11 +212,32 @@ function PayForm({ c, hoy, onDone }: { c: Client; hoy: string; onDone: () => voi
   );
 }
 
+function Owners() {
+  const [rows, setRows] = useState<{ user_id: string; email: string; yo: boolean }[]>([]);
+  const [email, setEmail] = useState(""); const [msg, setMsg] = useState("");
+  const load = useCallback(() => rpc("owners_list").then((r) => setRows(r || [])).catch(() => {}), []);
+  useEffect(() => { load(); }, [load]);
+  return (
+    <div className="box" style={{ marginTop: 28 }}>
+      <div className="lbl">Socios · acceso total</div>
+      <p className="small muted">Ven y hacen todo: clientes, plata, equipo, marcas y accesos. Solo para socios de SOCIAL.</p>
+      <table className="tbl"><tbody>{rows.map((m) => <tr key={m.user_id}><td>{m.email}{m.yo && <span className="muted"> · tú</span>}</td>
+        <td className="right">{!m.yo && <button className="link small muted" onClick={async () => { if (confirm(`¿Quitarle el acceso total a ${m.email}?`)) { const r = await rpc("owner_remove", { p_user: m.user_id }); setMsg(r.ok ? "Quitado." : r.error); load(); } }}>Quitar</button>}</td></tr>)}</tbody></table>
+      <form className="row3" style={{ marginTop: 12 }} onSubmit={async (e) => { e.preventDefault(); if (!confirm(`¿Darle acceso total, incluida la plata, a ${email}?`)) return; const r = await rpc("owner_add", { p_email: email }); setMsg(r.ok ? "Ahora es socio con acceso total." : r.error); if (r.ok) { setEmail(""); load(); } }}>
+        <input type="email" placeholder="correo del socio" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <span />
+        <button className="btn slim">Dar acceso total</button>
+      </form>
+      {msg && <div className="msg">{msg}</div>}
+    </div>
+  );
+}
+
 function Team({ team, tenants, reload }: { team: { user_id: string; name: string; email: string }[]; tenants: { id: string; name: string }[]; reload: () => void }) {
   const [email, setEmail] = useState(""); const [name, setName] = useState(""); const [msg, setMsg] = useState("");
   const [to, setTo] = useState(""); const [who, setWho] = useState("");
   return (
-    <div className="box" style={{ marginTop: 28 }}>
+    <div className="box" style={{ marginTop: 14 }}>
       <div className="lbl">Equipo SOCIAL</div>
       <p className="small muted">Cada persona crea su cuenta en {location.origin}/panel con su correo y tú la agregas aquí. Ve el Centro de control sin la plata. Para que edite la carta de un cliente, asígnale esa marca abajo. Si alguien se va, toca Quitar y pierde todo el acceso.</p>
       <table className="tbl"><tbody>{team.map((m) => <tr key={m.user_id}><td>{m.name || "—"}</td><td className="muted">{m.email}</td>
