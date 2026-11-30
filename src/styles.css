@@ -323,3 +323,18 @@ input[type=file]{font-size:13px}
 .resp{max-height:75vh;overflow:auto}.resp-sec{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
 .resp-row{display:grid;grid-template-columns:38% 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .resp-v{white-space:pre-wrap;font-size:13.5px}.resp-row .link{display:block;text-align:left;margin:2px 0}
+
+/* Biblioteca */
+.biblio-bar input{width:100%;background:transparent;border:1px solid var(--line);color:var(--fg);padding:12px 14px;font:inherit;border-radius:12px}
+.biblio-sec{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.biblio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.bitem{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.bitem-ic{flex:none;width:52px;height:52px;border-radius:12px;background:var(--accent);color:#0E0E10;display:grid;place-items:center;font-size:9.5px;font-weight:700;letter-spacing:.08em}
+.bitem-t{font-weight:600;line-height:1.3}
+.bitem-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px}
+.chip-s{border:1px solid var(--line);border-radius:20px;padding:2px 8px;font-size:11px}
+.chip-s.acc{border-color:var(--accent);color:var(--accent)}
+.bitem-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bitem-act button{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:20px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+.bitem-act button:hover{border-color:var(--accent)}
+.bitem-act button.del{color:var(--muted)}

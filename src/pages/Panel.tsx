@@ -5,6 +5,7 @@ import { DIAS, MESES, U, cop, diasDoble, fecha, fechaCorta, plural, waLink } fro
 import { applyTheme, socialTheme } from "../lib/theme";
 import { Loading, Modal, SocialMark } from "../components/ui";
 import Centro from "./Centro";
+import Biblioteca from "./Biblioteca";
 
 type T = { id: string; slug: string; name: string; active: boolean };
 const TABS = ["Resumen", "Dormidos", "Miembros", "Reseñas", "Meseros", "Carta", "Configuración"] as const;
@@ -59,7 +60,7 @@ function Dashboard() {
   const [isSuper, setSuper] = useState(false);
   const [isTeam, setTeam] = useState(false);
   const [tid, setTid] = useState<string>(() => localStorage.getItem("cv:panel:tenant") || "");
-  const [tab, setTab] = useState<(typeof TABS)[number] | "Marcas" | "Centro">("Resumen");
+  const [tab, setTab] = useState<(typeof TABS)[number] | "Marcas" | "Centro" | "Biblioteca">("Resumen");
 
   const loadTenants = useCallback(async () => {
     const sup = await rpc<boolean>("claim_first_admin");
@@ -104,12 +105,14 @@ function Dashboard() {
 
       <nav className="tabs">
         {isTeam && <button className={tab === "Centro" ? "on" : ""} onClick={() => setTab("Centro")}>Centro de control</button>}
+        {isTeam && <button className={tab === "Biblioteca" ? "on" : ""} onClick={() => setTab("Biblioteca")}>Biblioteca</button>}
         {cur && TABS.map((t) => <button key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</button>)}
         {isSuper && <button className={tab === "Marcas" ? "on" : ""} onClick={() => setTab("Marcas")}>Marcas</button>}
       </nav>
 
       <main className="panel-main">
-        {tab === "Centro" && isTeam ? <Centro tenants={tenants} onOpenTenant={(id) => { setTid(id); setTab("Resumen"); }} />
+        {tab === "Biblioteca" && isTeam ? <Biblioteca dueno={isSuper} />
+          : tab === "Centro" && isTeam ? <Centro tenants={tenants} onOpenTenant={(id) => { setTid(id); setTab("Resumen"); }} />
           : tab === "Marcas" && isSuper ? <Brands tenants={tenants} onChange={loadTenants} onOpen={(id) => { setTid(id); setTab("Configuración"); }} />
           : cur ? <TenantView key={cur.id + tab} t={cur} tab={tab as (typeof TABS)[number]} /> : null}
       </main>
