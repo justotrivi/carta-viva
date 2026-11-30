@@ -22,10 +22,30 @@ function renderLogoText(t: string) {
   return t;
 }
 
+// Identidad SOCIAL 2027: ícono amarillo con la "S" y wordmark "social."
+export function SocialIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="SOCIAL" style={{ flex: "none" }}>
+      <rect width="100" height="100" rx="26" fill="#FFC629" />
+      <path d="M63 31 A17 17 0 1 0 50 50 A17 17 0 1 1 37 69" fill="none" stroke="#0E0E10" strokeWidth="13" strokeLinecap="round" />
+      <circle cx="74" cy="25" r="6.5" fill="#0E0E10" />
+    </svg>
+  );
+}
+
+export function SocialMark({ small = false }: { small?: boolean }) {
+  return (
+    <div className={`social-mark${small ? " small" : ""}`}>
+      <SocialIcon size={small ? 22 : 34} />
+      <span>social<i>.</i></span>
+    </div>
+  );
+}
+
 export function BySocial() {
   return (
     <div className="by-social">
-      Carta Viva · by <b>SOCIAL</b>
+      Carta Viva · by <SocialIcon size={13} /> <b>social<i>.</i></b>
     </div>
   );
 }

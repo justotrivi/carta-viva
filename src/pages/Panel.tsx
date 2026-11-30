@@ -3,7 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import { rpc, supabase, type Config } from "../lib/api";
 import { DIAS, MESES, U, cop, diasDoble, fecha, fechaCorta, plural, waLink } from "../lib/format";
 import { applyTheme, socialTheme } from "../lib/theme";
-import { Loading, Modal } from "../components/ui";
+import { Loading, Modal, SocialMark } from "../components/ui";
 import Centro from "./Centro";
 
 type T = { id: string; slug: string; name: string; active: boolean };
@@ -30,7 +30,7 @@ function Auth() {
   const [busy, setBusy] = useState(false);
   return (
     <div className="page narrow panel-auth">
-      <div className="social-mark">#SOCIAL</div>
+      <SocialMark />
       <div className="lbl">Carta Viva · Panel</div>
       <h1 className="title-xl">{mode === "in" ? "Entrar" : "Crear cuenta"}</h1>
       <form className="form" onSubmit={async (e) => {
@@ -81,7 +81,7 @@ function Dashboard() {
     <div className="page panel">
       <header className="panel-head">
         <div>
-          <div className="social-mark small">#SOCIAL</div>
+          <SocialMark small />
           <div className="lbl">Carta Viva · Panel</div>
         </div>
         <div className="panel-tools">

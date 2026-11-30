@@ -1,6 +1,6 @@
 import type { Config } from "./api";
 
-const loaded = new Set(["Cormorant Garamond", "Montserrat", "DM Sans"]);
+const loaded = new Set(["Cormorant Garamond", "Montserrat", "DM Sans", "Instrument Sans", "Instrument Serif"]);
 
 function loadFont(name: string) {
   if (!name || loaded.has(name)) return;
@@ -28,8 +28,11 @@ export function applyTheme(c?: Partial<Config> | null) {
 }
 
 export function socialTheme() {
+  document.documentElement.classList.add("social-ui");
+  document.querySelector('link[rel="icon"]')?.setAttribute("href", "/favicon-social.svg");
   applyTheme({
-    colors: { bg: "#000000", fg: "#FFFFFF", muted: "#8A8A8A", line: "#2A2A2A", accent: "#F5C518" },
-    fonts: { title: "Cormorant Garamond", body: "DM Sans" },
+    // Identidad SOCIAL 2027: tinta, arena y amarillo; Instrument Serif + Instrument Sans
+    colors: { bg: "#0E0E10", fg: "#F6F3EE", muted: "#8F8A82", line: "#2A2A2D", accent: "#FFC629" },
+    fonts: { title: "Instrument Serif", body: "Instrument Sans" },
   });
 }

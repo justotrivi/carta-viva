@@ -129,10 +129,17 @@ input[type=file]{font-size:13px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;font-size:13px;z-index:30}
 
 /* by SOCIAL */
-.by-social{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;letter-spacing:.06em}
-.by-social b{color:#F5C518;letter-spacing:.1em}
-.social-mark{font-family:"DM Sans",sans-serif;font-weight:700;color:#F5C518;font-size:22px;letter-spacing:.02em;margin-bottom:22px}
-.social-mark.small{font-size:16px;margin-bottom:4px}
+.by-social{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--muted);margin-top:28px;letter-spacing:.06em}
+.by-social b{font-family:"Instrument Sans",sans-serif;font-weight:600;color:var(--fg);letter-spacing:-.01em;font-size:12.5px}
+.by-social b i,.social-mark i{font-style:normal;color:#FFC629}
+.social-mark{display:flex;align-items:center;gap:12px;font-family:"Instrument Sans",sans-serif;font-weight:600;color:var(--fg);font-size:34px;letter-spacing:-.05em;line-height:1;margin-bottom:22px}
+.social-mark.small{font-size:22px;gap:8px;margin-bottom:6px}
+.social-ui .title-xl,.social-ui .title-lg,.social-ui .title-md,.social-ui .title-xxl,.social-ui .kpi-v,.social-ui .big-num{font-weight:400;letter-spacing:-.01em}
+.social-ui .btn{border-radius:999px}.social-ui .btn.slim{border-radius:999px}
+.social-ui .tabs button{border-radius:999px}
+.social-ui .tabs button.on{background:#FFC629;border-color:#FFC629;color:#0E0E10}
+.social-ui .kpi,.social-ui .box,.social-ui .ccard,.social-ui .empty{border-radius:18px}
+.social-ui input,.social-ui select,.social-ui textarea{border-radius:12px}
 
 /* tablas */
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
@@ -286,3 +293,4 @@ input[type=file]{font-size:13px}
 .task-add{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-top:8px}.task-add input{padding:8px;font-size:13px}
 @media(max-width:640px){.task-add{grid-template-columns:1fr 1fr}.centro-seg{grid-template-columns:repeat(3,1fr)}}
 .ccard-act{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.social-ui .seg{border-radius:999px;overflow:hidden}.social-ui .estado{border-radius:999px}.social-ui .alerta-box{border-color:#FFC629}
