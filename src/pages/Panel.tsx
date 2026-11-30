@@ -4,6 +4,7 @@ import { rpc, supabase, type Config } from "../lib/api";
 import { DIAS, MESES, U, cop, diasDoble, fecha, fechaCorta, plural, waLink } from "../lib/format";
 import { applyTheme, socialTheme } from "../lib/theme";
 import { Loading, Modal } from "../components/ui";
+import Centro from "./Centro";
 
 type T = { id: string; slug: string; name: string; active: boolean };
 const TABS = ["Resumen", "Dormidos", "Miembros", "Reseñas", "Meseros", "Carta", "Configuración"] as const;
@@ -56,12 +57,16 @@ function Auth() {
 function Dashboard() {
   const [tenants, setTenants] = useState<T[] | null>(null);
   const [isSuper, setSuper] = useState(false);
+  const [isTeam, setTeam] = useState(false);
   const [tid, setTid] = useState<string>(() => localStorage.getItem("cv:panel:tenant") || "");
-  const [tab, setTab] = useState<(typeof TABS)[number] | "Marcas">("Resumen");
+  const [tab, setTab] = useState<(typeof TABS)[number] | "Marcas" | "Centro">("Resumen");
 
   const loadTenants = useCallback(async () => {
     const sup = await rpc<boolean>("claim_first_admin");
     setSuper(sup);
+    const team = sup || (await rpc<boolean>("is_social_team").catch(() => false));
+    setTeam(team);
+    if (team) setTab((x) => (x === "Resumen" ? "Centro" : x));
     const ts = await rpc<T[]>("my_tenants");
     setTenants(ts);
     if (!ts.find((t) => t.id === tid) && ts[0]) setTid(ts[0].id);
@@ -90,7 +95,7 @@ function Dashboard() {
         </div>
       </header>
 
-      {!cur && !isSuper && (
+      {!cur && !isSuper && !isTeam && (
         <div className="empty">
           <div className="title-lg">Tu cuenta aún no tiene una marca asignada</div>
           <p className="muted">Pídele a SOCIAL que te dé acceso con este correo.</p>
@@ -98,12 +103,14 @@ function Dashboard() {
       )}
 
       <nav className="tabs">
+        {isTeam && <button className={tab === "Centro" ? "on" : ""} onClick={() => setTab("Centro")}>Centro de control</button>}
         {cur && TABS.map((t) => <button key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</button>)}
         {isSuper && <button className={tab === "Marcas" ? "on" : ""} onClick={() => setTab("Marcas")}>Marcas</button>}
       </nav>
 
       <main className="panel-main">
-        {tab === "Marcas" && isSuper ? <Brands tenants={tenants} onChange={loadTenants} onOpen={(id) => { setTid(id); setTab("Configuración"); }} />
+        {tab === "Centro" && isTeam ? <Centro tenants={tenants} onOpenTenant={(id) => { setTid(id); setTab("Resumen"); }} />
+          : tab === "Marcas" && isSuper ? <Brands tenants={tenants} onChange={loadTenants} onOpen={(id) => { setTid(id); setTab("Configuración"); }} />
           : cur ? <TenantView key={cur.id + tab} t={cur} tab={tab as (typeof TABS)[number]} /> : null}
       </main>
     </div>

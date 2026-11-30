@@ -262,3 +262,27 @@ input[type=file]{font-size:13px}
 .cv-chips button{border:1px solid var(--line);background:none;color:var(--fg);padding:8px 10px;font-size:12px;cursor:pointer;border-radius:999px}
 .cv-chips button.on{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
 .cv-builder-art{position:sticky;top:-22px;z-index:2;background:var(--bg);padding:8px 0;margin:-22px -18px 8px}
+
+/* centro de control SOCIAL */
+.centro-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.alerta-box{border-color:var(--accent)}
+.alerta-row{display:flex;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}.alerta-row:last-child{border-bottom:0}
+.alerta-row b{min-width:220px}.alerta-row span{color:var(--muted)}
+.centro-seg{grid-template-columns:repeat(5,1fr);margin:18px 0}
+.centro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:14px}
+.ccard{border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px}
+.ccard.warn{border-left:3px solid var(--accent)}
+.ccard-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.estado{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:1px solid var(--line);padding:4px 8px;white-space:nowrap}
+.estado.al_aire{background:var(--accent);color:#000;border-color:var(--accent)}
+.estado.montaje{border-color:var(--fg)}
+.ccard-meta,.ccard-money,.ccard-week{display:flex;flex-direction:column;gap:3px}
+.ccard-week{flex-direction:row;flex-wrap:wrap;gap:6px 14px;color:var(--muted)}
+.ccard-money{border-top:1px solid var(--line);padding-top:8px}
+.ccard-alerts{margin:0;padding-left:18px;color:var(--accent)}
+.ccard-tasks{border-top:1px solid var(--line);padding-top:8px}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:4px 0;cursor:pointer}
+.task i{font-style:normal;color:var(--muted)}.task.done span{text-decoration:line-through;color:var(--muted)}.task.late span{color:var(--accent)}
+.task-add{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-top:8px}.task-add input{padding:8px;font-size:13px}
+@media(max-width:640px){.task-add{grid-template-columns:1fr 1fr}.centro-seg{grid-template-columns:repeat(3,1fr)}}
+.ccard-act{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
