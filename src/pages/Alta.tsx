@@ -22,7 +22,7 @@ export default function Alta() {
   useEffect(() => {
     socialTheme(); document.title = "Formulario de alta · Carta Viva";
     rpc<State | null>("onboarding_get", { p_token: token }).then((r) => {
-      setSt(r); if (r) { setData({ sector: r.sector, ...r.data }); setSent(r.status === "recibido"); }
+      setSt(r); if (r) { setData({ sector: r.sector, ...r.data }); if (!r.data?.sector && r.sector) dirty.current.sector = r.sector; setSent(r.status === "recibido"); }
     }).catch(() => setSt(null));
   }, [token]);
 
