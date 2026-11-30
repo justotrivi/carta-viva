@@ -261,21 +261,20 @@ function Reviews({ t }: { t: T }) {
       .then(({ data }) => setRows(data ?? []));
   }, [t.id]);
   if (!rows) return <Loading />;
-  const priv = rows.filter((r) => r.stars < 4);
+  const conCom = rows.filter((r) => r.comment);
   const avg = rows.length ? (rows.reduce((s, r) => s + r.stars, 0) / rows.length).toFixed(1) : "—";
   return (
     <div>
       <h2 className="title-xl">Reseñas</h2>
-      <p className="muted">Las de 4 y 5 estrellas se mandan a Google. Las de 1 a 3 llegan solo aquí, en privado.</p>
+      <p className="muted">A todos los clientes se les invita igual a dejar su reseña en Google, sin importar la calificación. Aquí ves todas las calificaciones y comentarios que dejaron en la carta.</p>
       <div className="kpis">
         <Kpi l="Calificaciones" v={rows.length} sub="desde la carta" />
         <Kpi l="Promedio" v={avg} sub="de 5 estrellas" />
-        <Kpi l="Enviadas a Google" v={rows.length - priv.length} sub="4 y 5 estrellas" />
-        <Kpi l="Privadas" v={priv.length} sub="1 a 3 estrellas" />
+        <Kpi l="Con comentario" v={conCom.length} sub="para el equipo" />
       </div>
-      {priv.length === 0 ? <div className="empty"><div className="title-lg">Sin quejas privadas</div><p className="muted">Cuando alguien califique con 1 a 3 estrellas, su comentario aparece aquí.</p></div> : (
+      {rows.length === 0 ? <div className="empty"><div className="title-lg">Aún no hay calificaciones</div><p className="muted">Cuando alguien califique desde la carta, aparece aquí.</p></div> : (
         <table className="tbl"><thead><tr><th>Fecha</th><th>Estrellas</th><th>Mesa</th><th>Comentario</th></tr></thead>
-          <tbody>{priv.map((r) => <tr key={r.id}><td>{fechaCorta(r.created_at)}</td><td>{"★".repeat(r.stars)}</td><td>{r.table_no || "—"}</td><td>{r.comment || <span className="muted">Sin comentario</span>}</td></tr>)}</tbody></table>
+          <tbody>{rows.map((r) => <tr key={r.id}><td>{fechaCorta(r.created_at)}</td><td>{"★".repeat(r.stars)}</td><td>{r.table_no || "—"}</td><td>{r.comment || <span className="muted">Sin comentario</span>}</td></tr>)}</tbody></table>
       )}
     </div>
   );

@@ -347,16 +347,16 @@ function Mesa({ slug, c, mesa, items, order, setOrder, setSheet }: {
       <div className="cv-card">
         <div className="k">Al terminar</div><h3>¿Cómo estuvo todo?</h3>
         <div className="cv-stars">{[1, 2, 3, 4, 5].map((i) => <button key={i} className={i <= stars ? "on" : ""} onClick={() => { setStars(i); setSent(false); }}>★</button>)}</div>
-        {stars >= 4 && <>
-          <p className="center">¡Gracias! ¿Nos ayudas contándolo en Google?</p>
+        {stars > 0 && <>
+          <p className="center">¡Gracias! ¿Nos ayudas contándolo en Google? Tu opinión, buena o mala, les sirve a otros a decidir.</p>
           {c.google_review_url && <a className="cv-btn" href={c.google_review_url} target="_blank" rel="noreferrer"
-            onClick={() => { rpc("send_feedback", { p_slug: slug, p_stars: stars, p_comment: null, p_table: mesa, p_token: savedToken(slug) }).catch(() => {}); }}>Dejar reseña en Google</a>}
+            onClick={() => { if (!sent) rpc("send_feedback", { p_slug: slug, p_stars: stars, p_comment: fb || null, p_table: mesa, p_token: savedToken(slug) }).catch(() => {}); setSent(true); }}>Dejar reseña en Google</a>}
+          {sent ? <p className="center muted small">¡Gracias por tu tiempo!</p> : <>
+            <p className="muted small" style={{ marginTop: 14 }}>¿Algo más que quieras contarle al equipo? (opcional)</p>
+            <textarea className="ta" value={fb} onChange={(e) => setFb(e.target.value)} placeholder="Escribe aquí" />
+            <button className="cv-btn g" onClick={async () => { await rpc("send_feedback", { p_slug: slug, p_stars: stars, p_comment: fb, p_table: mesa, p_token: savedToken(slug) }).catch(() => {}); setSent(true); }}>Enviar comentario</button>
+          </>}
         </>}
-        {stars > 0 && stars < 4 && (sent ? <p className="center">Recibido. Le llegó directo al gerente.</p> : <>
-          <p>Gracias por decírnoslo. Esto le llega directo al gerente y no se publica.</p>
-          <textarea className="ta" value={fb} onChange={(e) => setFb(e.target.value)} placeholder="¿Qué pasó?" />
-          <button className="cv-btn" onClick={async () => { await rpc("send_feedback", { p_slug: slug, p_stars: stars, p_comment: fb, p_table: mesa, p_token: savedToken(slug) }).catch(() => {}); setSent(true); }}>Enviar al gerente</button>
-        </>)}
       </div>
       <BySocial />
     </section>
