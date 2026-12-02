@@ -199,7 +199,7 @@ label.f input:focus{border-color:var(--bronce)}
 <script src="/mayra/data.js"></script>
 <script>
 const D = window.MC, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const sede = (location.pathname + location.search).includes('sincelejo') ? 'sincelejo' : 'cartagena';
+const sede = (location.hostname + location.pathname + location.search).includes('sincelejo') ? 'sincelejo' : 'cartagena';
 const S = D.sedes[sede];
 const store = { get(k){ try { return JSON.parse(localStorage.getItem('mc_' + sede + '_' + k)); } catch(e) { return null; } },
                 set(k, v){ try { localStorage.setItem('mc_' + sede + '_' + k, JSON.stringify(v)); } catch(e) {} } };

@@ -3,10 +3,26 @@
     {
       "source": "/",
       "destination": "/inicio",
-      "permanent": false
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillo.*"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillo.*"
+        }
+      ],
+      "destination": "/mayra/index.html"
+    },
     {
       "source": "/mayra",
       "destination": "/mayra/index.html"
