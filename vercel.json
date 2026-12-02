@@ -24,6 +24,14 @@
       "destination": "/mayra/index.html"
     },
     {
+      "source": "/mayracarrillodermatologiactg",
+      "destination": "/mayra/index.html"
+    },
+    {
+      "source": "/mayracarrillodermatologiasincelejo",
+      "destination": "/mayra/index.html"
+    },
+    {
       "source": "/inicio",
       "destination": "/landing/index.html"
     },
