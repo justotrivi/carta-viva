@@ -46,7 +46,10 @@ export default function Centro({ onOpenTenant, tenants }: { onOpenTenant: (id: s
   const [filtro, setFiltro] = useState("");
   const [onb, setOnb] = useState<Record<string, Onb>>({});
   const [ver, setVer] = useState<Client | null>(null);
+  const [citas, setCitas] = useState<Cita[]>([]);
+  const [verCitas, setVerCitas] = useState<Client | null>(null);
   const load = useCallback(() => {
+    rpc<Cita[]>("center_bookings").then((r) => setCitas(r || [])).catch(() => {});
     rpc<Onb[] | null>("center_onboarding_all").then((r) => setOnb(Object.fromEntries((r || []).map((x) => [x.client_id, x])))).catch(() => {});
     return rpc<Overview>("center_overview").then(setO).catch((e) => setErr(String(e.message || e)));
   }, []);
@@ -81,7 +84,7 @@ export default function Centro({ onOpenTenant, tenants }: { onOpenTenant: (id: s
         <button key={s} className={filtro === s ? "on" : ""} onClick={() => setFiltro(s)}>{s ? ESTADOS[s] : "Todos"}</button>)}</div>
 
       <div className="centro-grid">
-        {list.map((c) => <ClientCard key={c.id} c={c} hoy={hoy} dueno={dueno} onb={onb[c.id]} onVer={() => setVer(c)} onEdit={() => setEdit(c)} onPay={() => setPay(c)} onOpenTenant={onOpenTenant} reload={load} />)}
+        {list.map((c) => <ClientCard key={c.id} c={c} hoy={hoy} dueno={dueno} onb={onb[c.id]} citas={citas.filter((x) => x.client_id === c.id)} onCitas={() => setVerCitas(c)} onVer={() => setVer(c)} onEdit={() => setEdit(c)} onPay={() => setPay(c)} onOpenTenant={onOpenTenant} reload={load} />)}
         {!list.length && <div className="empty">No hay clientes en este estado.</div>}
       </div>
 
@@ -90,13 +93,14 @@ export default function Centro({ onOpenTenant, tenants }: { onOpenTenant: (id: s
 
       <Modal open={!!edit} onClose={() => setEdit(null)}>{edit && <ClientForm c={edit === "nuevo" ? null : edit} tenants={tenants} dueno={dueno} onDone={() => { setEdit(null); load(); }} />}</Modal>
       <Modal open={!!ver} onClose={() => setVer(null)}>{ver && <Respuestas c={ver} />}</Modal>
+      <Modal open={!!verCitas} onClose={() => setVerCitas(null)}>{verCitas && <Citas c={verCitas} list={citas.filter((x) => x.client_id === verCitas.id)} reload={load} />}</Modal>
       <Modal open={!!pay} onClose={() => setPay(null)}>{pay && <PayForm c={pay} hoy={hoy} onDone={() => { setPay(null); load(); }} />}</Modal>
     </div>
   );
 }
 
 const ONB: Record<string, string> = { pendiente: "Sin abrir", en_progreso: "Llenándolo", recibido: "Recibido ✓" };
-function ClientCard({ c, hoy, dueno, onb, onVer, onEdit, onPay, onOpenTenant, reload }: { c: Client; hoy: string; dueno: boolean; onb?: Onb; onVer: () => void; onEdit: () => void; onPay: () => void; onOpenTenant: (id: string) => void; reload: () => void }) {
+function ClientCard({ c, hoy, dueno, onb, citas, onCitas, onVer, onEdit, onPay, onOpenTenant, reload }: { c: Client; hoy: string; dueno: boolean; onb?: Onb; citas: Cita[]; onCitas: () => void; onVer: () => void; onEdit: () => void; onPay: () => void; onOpenTenant: (id: string) => void; reload: () => void }) {
   const [copiado, setCopiado] = useState("");
   async function link() {
     const r = await rpc("center_onboarding_link", { p_client: c.id });
@@ -143,6 +147,10 @@ function ClientCard({ c, hoy, dueno, onb, onVer, onEdit, onPay, onOpenTenant, re
           {onb && onb.status !== "pendiente" && <button className="link small" onClick={onVer}>Ver respuestas</button>}
         </span>
       </div>
+      {citas.length > 0 && <div className="ccard-onb small">
+        <span><b>Solicitudes de cita:</b> {citas.filter((x) => x.status === "nueva").length} nuevas · {citas.length} en total</span>
+        <span className="ccard-onb-act"><button className="link small" onClick={onCitas}>Ver solicitudes</button></span>
+      </div>}
       <div className="ccard-act">
         {c.link_url && <a className="link small" href={c.link_url} target="_blank" rel="noreferrer">Ver link ↗</a>}
         {c.tenant_id && <button className="link small" onClick={() => onOpenTenant(c.tenant_id!)}>Abrir marca</button>}
@@ -302,6 +310,26 @@ function Respuestas({ c }: { c: Client }) {
             {f.type === "file" ? <div>{files.filter((x) => x.field === f.id).map((x) => <button key={x.path} className="link small" onClick={() => bajar(x.path)}>{x.name}</button>)}</div>
               : <div className="resp-v">{val(d[f.id])}</div>}</div>)}</div>;
       })}
+    </div>
+  );
+}
+
+type Cita = { id: string; client_id: string; name: string; phone: string; interests: string[]; slot: string; source: string; status: string; created_at: string };
+const EST_CITA: Record<string, string> = { nueva: "Nueva", contactada: "Contactada", agendada: "Agendada", asistio: "Asistió", no_asistio: "No asistió", descartada: "Descartada" };
+function Citas({ c, list, reload }: { c: Client; list: Cita[]; reload: () => void }) {
+  return (
+    <div className="form">
+      <div className="title-lg">Solicitudes de cita · {c.name}</div>
+      <p className="muted small">Llegan desde la carta. Escríbele a cada persona y marca en qué va.</p>
+      {list.map((x) => (
+        <div key={x.id} className="resp" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 10 }}>
+          <div><b>{x.name}</b> · <a className="link" href={waLink(x.phone, `Hola ${x.name.split(" ")[0]}, te escribimos para agendar tu cita.`)} target="_blank" rel="noreferrer">{x.phone}</a></div>
+          <div className="muted small">{new Date(x.created_at).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })} · {x.interests.join(", ") || "Sin tratamiento"}{x.slot ? ` · ${x.slot}` : ""} · {x.source}</div>
+          <select value={x.status} onChange={async (e) => { await rpc("center_booking_status", { p_id: x.id, p_status: e.target.value }); reload(); }}>
+            {Object.entries(EST_CITA).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </div>
+      ))}
     </div>
   );
 }
