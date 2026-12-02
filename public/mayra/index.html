@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mayra Carrillo · Dermatología Clínica & Estética</title>
-<meta name="description" content="Lo hacemos por tu piel. Tratamientos, promociones y citas con la Dra. Mayra Carrillo en Cartagena y Sincelejo.">
+<meta name="description" content="Lo hacemos por tu piel. Tratamientos, promociones, GLOW POINTS y citas con la Dra. Mayra Carrillo.">
 <meta name="theme-color" content="#E6E2DA">
 <link rel="icon" href="/mayra/marca.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Manual de marca: Taupe #A89383 · Bronce #988264 · Arena #E6E2DA · Blanco #F5F5F5 · Piedra #BDB4A1.
    Títulos: Bavaria Gates → Cormorant Garamond (equivalente libre). Texto: Swiss 721 → Inter. */
-:root{--taupe:#A89383;--bronce:#988264;--arena:#E6E2DA;--blanco:#F5F5F5;--piedra:#BDB4A1;--tinta:#3B322B;--mut:#7C6F63;--linea:#D6CFC3;
+:root{--taupe:#A89383;--bronce:#988264;--arena:#E6E2DA;--blanco:#F5F5F5;--piedra:#BDB4A1;--tinta:#3B322B;--mut:#7C6F63;--linea:#D6CFC3;--wa:#1f7a4d;
 --oro:linear-gradient(115deg,#96835F 0%,#C9B48A 38%,#EADCB8 52%,#B39C72 70%,#8E7A57 100%)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font:400 15px/1.55 Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--tinta);background:var(--piedra);display:flex;justify-content:center}
 button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+a{color:inherit}
 .app{position:relative;width:100%;max-width:440px;height:100vh;height:100dvh;background:var(--arena);overflow:hidden}
 @media(min-width:620px){body{align-items:center}.app{height:min(920px,96vh);border-radius:36px;box-shadow:0 30px 90px rgba(59,50,43,.35)}}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
@@ -25,46 +26,45 @@ button,input,textarea{font:inherit;color:inherit}button{background:none;border:0
 .btn{display:block;width:100%;text-align:center;background:var(--tinta);color:var(--blanco);padding:15px 20px;border-radius:40px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;text-decoration:none}
 .btn.l{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
 .btn.o{background:var(--bronce)}
+.btn.w{background:var(--wa)}
 .btn+.btn{margin-top:10px}
-/* entrada */
 #intro{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;background:radial-gradient(circle at 50% 28%,#F2EFE9 0%,var(--arena) 55%,#D9D2C5 100%);transition:opacity .6s,visibility .6s}
 #intro.out{opacity:0;visibility:hidden}
-#intro .m{width:150px;margin-bottom:18px;animation:sube 1.2s cubic-bezier(.2,.8,.2,1) both}
+#intro .m{width:140px;margin-bottom:16px;animation:sube 1.2s cubic-bezier(.2,.8,.2,1) both}
 #intro .lg{width:230px;color:var(--bronce);animation:sube 1.2s .15s cubic-bezier(.2,.8,.2,1) both}
-#intro h1{font:italic 400 30px/1.15 'Cormorant Garamond',serif;margin:30px 0 8px;animation:sube 1.2s .3s both}
+#intro h1{font:italic 400 30px/1.15 'Cormorant Garamond',serif;margin:28px 0 8px;animation:sube 1.2s .3s both}
 #intro p{font-size:12.5px;color:var(--mut);max-width:290px;animation:sube 1.2s .4s both}
-#intro .sedes{width:100%;max-width:300px;margin-top:30px;animation:sube 1.2s .5s both}
+#intro .sedes{width:100%;max-width:300px;margin-top:28px;animation:sube 1.2s .5s both}
 #intro .sedes .k{margin-bottom:12px;display:block}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* cabecera */
 .top{position:absolute;top:0;left:0;right:0;z-index:20;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(var(--arena) 70%,rgba(230,226,218,0))}
 .top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.top .lg{height:30px;color:var(--bronce)}
-.top .lg svg{height:100%;width:auto}
-.sede{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linea);border-radius:30px;padding:7px 12px;background:rgba(245,245,245,.6)}
+.top .lg{height:30px;color:var(--bronce)}.top .lg svg{height:100%;width:auto}
+.sede{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--linea);border-radius:30px;padding:7px 12px;background:rgba(245,245,245,.6);white-space:nowrap}
 .ag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;background:var(--tinta);color:var(--blanco);padding:9px 15px;border-radius:30px;font-weight:500}
-.cats{display:flex;gap:6px;overflow-x:auto;margin-top:12px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .cats button{white-space:nowrap;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border:1px solid var(--linea);border-radius:30px;background:rgba(245,245,245,.7)}
 .cats button.on{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
-/* páginas */
 .wrap{position:absolute;inset:0;bottom:calc(62px + env(safe-area-inset-bottom))}
 .page{position:absolute;inset:0;overflow-y:auto;padding:118px 18px 36px;display:none}.page.on{display:block}
 #pFeed{padding:0}
 .page h1{font:400 38px/1.05 'Cormorant Garamond',serif;margin:6px 0 6px}
 .sub{color:var(--mut);font-size:13px;margin-bottom:18px}
-/* feed */
 #feed{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
 .slide{position:relative;height:100%;scroll-snap-align:start;overflow:hidden}
 .art{position:absolute;inset:0;display:grid;place-items:center}
-.art .foto{position:absolute;inset:0;width:100%;height:100%;object-position:50% 20%;object-fit:cover;filter:saturate(.92)}
+.art .foto,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .art .m{width:62%;max-width:270px;margin-top:-26%;opacity:.95}
-.art .nm{position:absolute;font:italic 400 15px 'Cormorant Garamond',serif;color:var(--bronce);top:calc(50% - 6px);letter-spacing:.02em}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(230,226,218,0) 42%,rgba(230,226,218,.94) 66%,var(--arena) 100%)}
+.shade.v{background:linear-gradient(180deg,rgba(230,226,218,0) 52%,rgba(230,226,218,.9) 76%,var(--arena) 100%)}
+.snd{position:absolute;top:120px;left:16px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(245,245,245,.88);border:1px solid var(--linea);font-size:16px}
 .info{position:absolute;left:0;right:70px;bottom:28px;padding:0 20px}
-.chip{display:inline-block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--bronce);color:var(--bronce);border-radius:20px;margin-bottom:10px}
+.chip{display:inline-block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--bronce);color:var(--bronce);border-radius:20px;margin-bottom:10px;background:rgba(245,245,245,.6)}
+.chip.d{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
 .info h2{font:400 38px/1 'Cormorant Garamond',serif}
 .info p{font-size:13.5px;color:#5B4F45;margin:10px 0 8px}
 .price{font-size:12px;letter-spacing:.06em;color:var(--bronce);font-weight:500}
+.strike{text-decoration:line-through;color:var(--mut);font-weight:400;margin-left:6px}
 .side{position:absolute;right:12px;bottom:34px;display:flex;flex-direction:column;gap:16px;align-items:center}
 .side button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase}
 .side .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(245,245,245,.92);border:1px solid var(--linea)}
@@ -72,61 +72,87 @@ button,input,textarea{font:inherit;color:inherit}button{background:none;border:0
 .side .add .ic{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
 .side .on .ic{background:var(--bronce);color:var(--blanco);border-color:var(--bronce)}
 .hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:9px;color:var(--mut);letter-spacing:.3em}
-/* lista */
 .lsec{font:italic 400 24px 'Cormorant Garamond',serif;margin:20px 0 8px;color:var(--bronce)}
 .li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--linea)}
-.li .th{flex:none;width:58px;height:58px;border-radius:16px;background:var(--blanco);display:grid;place-items:center}
-.li .th svg{width:38px}
+.li .th{flex:none;width:58px;height:58px;border-radius:16px;background:var(--blanco);display:grid;place-items:center;overflow:hidden}
+.li .th img{width:100%;height:100%;object-fit:cover}.li .th img.m{width:38px;height:auto}
 .li .n{font-weight:500;font-size:15px}.li .d{font-size:12.5px;color:var(--mut);margin:2px 0 4px}
 .plus{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--tinta);font-size:18px;line-height:1}
 .plus.on{background:var(--tinta);color:var(--blanco)}
 .card{background:var(--blanco);border-radius:24px;padding:20px;margin-bottom:12px}
 .card h3{font:400 26px/1.1 'Cormorant Garamond',serif;margin:6px 0}
 .card p{font-size:13.5px;color:#5B4F45;margin-bottom:14px}
-.legal{font-size:11px;color:var(--mut);margin-top:18px;line-height:1.5}
-/* glow */
-.glow{border-radius:26px;padding:26px 22px;color:var(--blanco);background:linear-gradient(150deg,#5A4C40,#3B322B 60%);position:relative;overflow:hidden;margin-bottom:14px}
-.glow .m{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.35}
-.glow .t{font:400 40px/1 'Cormorant Garamond',serif;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.04em}
-.glow p{color:#E6E2DA;font-size:13px;margin-top:10px;max-width:250px}
-.paso{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea)}
-.paso b{font:400 30px/1 'Cormorant Garamond',serif;color:var(--bronce);width:26px}
-/* plan */
+.legal{font-size:11px;color:var(--mut);margin-top:14px;line-height:1.5}
+.cd{display:flex;gap:6px;margin:4px 0 14px}.cd div{border:1px solid var(--linea);border-radius:12px;padding:6px 8px;text-align:center;min-width:56px}
+.cd b{display:block;font:500 20px 'Cormorant Garamond',serif}.cd span{font-size:8.5px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.tlist{margin:4px 0 14px}.tlist div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--linea)}
+.ev{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.ev .dd{width:58px;flex:none;text-align:center;border:1px solid var(--linea);border-radius:14px;padding:6px 0;background:var(--blanco)}
+.ev .dd b{display:block;font:500 28px/1.1 'Cormorant Garamond',serif}.ev .dd span{font-size:9px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.ev h4{font:400 22px 'Cormorant Garamond',serif}.ev p{font-size:12.5px;color:#5B4F45;margin:2px 0 10px}
+.ev button{font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 13px;border-radius:30px;background:var(--tinta);color:var(--blanco)}
+.glow{border-radius:26px;padding:24px 22px;color:var(--blanco);background:linear-gradient(150deg,#5A4C40,#3B322B 60%);position:relative;overflow:hidden;margin-bottom:14px}
+.glow .m{position:absolute;right:-30px;bottom:-34px;width:190px;opacity:.3}
+.glow .t{font:400 40px/1 'Cormorant Garamond',serif;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.04em;margin-top:6px}
+.glow p{color:#E6E2DA;font-size:13px;margin-top:10px;max-width:240px;position:relative}
+.tier{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.tier .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:italic 400 20px 'Cormorant Garamond',serif;color:#fff;flex:none}
 .oi{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
 .oi button{font-size:11px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
 .faq{border-bottom:1px solid var(--linea)}
-.faq summary{list-style:none;padding:14px 0;font-weight:500;cursor:pointer;display:flex;justify-content:space-between}
+.faq summary{list-style:none;padding:14px 0;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';color:var(--bronce);font-size:18px}.faq[open] summary::after{content:'–'}
 .faq p{padding:0 0 14px;color:var(--mut);font-size:13.5px}
-/* navegación */
 .nav{position:absolute;left:0;right:0;bottom:0;z-index:25;display:flex;background:var(--blanco);border-top:1px solid var(--linea);padding:6px 2px calc(8px + env(safe-area-inset-bottom))}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#A39788;padding:4px 0;position:relative}
 .nav svg{width:21px;height:21px}.nav button.on{color:var(--tinta);font-weight:600}
 .cnt{position:absolute;top:0;right:calc(50% - 22px);background:var(--bronce);color:#fff;font-size:10px;font-weight:600;border-radius:10px;padding:1px 6px}
-/* hoja de agendar */
+#fab{position:absolute;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:24;width:60px;height:60px;border-radius:50%;overflow:hidden;border:2px solid var(--blanco);box-shadow:0 8px 24px rgba(59,50,43,.3);background:var(--blanco)}
+#fab img{width:100%;height:100%;object-fit:cover}
+#fab .dot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#7fa36b;border:2px solid var(--blanco)}
+#chat{position:absolute;inset:0;z-index:45;background:#EAE5DC;display:none;flex-direction:column}#chat.on{display:flex}
+.ch-h{background:var(--tinta);color:var(--blanco);display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
+.ch-h .av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;border:1px solid #C9B48A}.ch-h .av img{width:100%;height:100%;object-fit:cover}
+.ch-h .nm{font-weight:600;font-size:14px}.ch-h .st{font-size:11px;color:#CBB79C}
+.ch-h .x{font-size:24px;padding:0 8px;color:var(--blanco)}
+.ch-h a.wa{background:var(--wa);color:#fff;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;border-radius:20px;text-decoration:none;white-space:nowrap}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(152,130,100,.12) 1px,transparent 1px);background-size:16px 16px}
+.mb{max-width:84%;padding:9px 12px 7px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-line;box-shadow:0 1px 1px rgba(59,50,43,.08);animation:pop .18s ease-out}
+.mb.b{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.mb.u{align-self:flex-end;background:#DCCFBF;border-top-right-radius:4px}
+.mb .tm{display:block;text-align:right;font-size:9.5px;color:#9a8b7d;margin-top:2px}
+.sys{align-self:center;font-size:10.5px;color:#7d6e61;background:rgba(245,245,245,.9);padding:4px 10px;border-radius:10px;margin:4px 0;text-align:center}
+.typing{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#b8a796;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}@keyframes pop{from{transform:translateY(4px);opacity:0}}
+#qr{display:flex;gap:6px;flex-wrap:wrap;padding:6px 12px 4px;justify-content:flex-end}
+#qr button,#qr a{font-size:12.5px;border:1px solid var(--bronce);color:var(--tinta);background:var(--blanco);padding:8px 12px;border-radius:20px;font-weight:500;text-decoration:none}
+#qr a.qa{background:var(--wa);color:#fff;border-color:var(--wa);font-weight:600}
+.ch-in{display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#EAE5DC}
+.ch-in input{flex:1;border:0;border-radius:24px;padding:12px 16px;font-size:16px;background:#fff;outline:none}
+.ch-in button{width:46px;height:46px;border-radius:50%;background:var(--tinta);color:var(--blanco);display:grid;place-items:center;flex:none}
 #hoja{position:absolute;inset:0;z-index:50;background:rgba(59,50,43,.45);display:none;align-items:flex-end}
 #hoja.on{display:flex}
 #hoja .in{width:100%;max-height:92%;overflow-y:auto;background:var(--arena);border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));animation:hoja .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes hoja{from{transform:translateY(40px);opacity:0}}
 .hh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
 .hh h3{font:400 30px/1.05 'Cormorant Garamond',serif}
-.x{font-size:26px;line-height:1;color:var(--mut);padding:0 4px}
+.x2{font-size:26px;line-height:1;color:var(--mut);padding:0 4px}
 label.f{display:block;margin:12px 0}
 label.f span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-label.f input,label.f textarea{width:100%;border:1px solid var(--linea);background:var(--blanco);border-radius:14px;padding:13px 14px;font-size:15px;outline:none}
-label.f input:focus,label.f textarea:focus{border-color:var(--bronce)}
+label.f input{width:100%;border:1px solid var(--linea);background:var(--blanco);border-radius:14px;padding:13px 14px;font-size:16px;outline:none}
+label.f input:focus{border-color:var(--bronce)}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
-.opts button{font-size:12px;padding:8px 12px;border:1px solid var(--linea);border-radius:30px;background:var(--blanco)}
+.opts button{font-size:12.5px;padding:8px 12px;border:1px solid var(--linea);border-radius:30px;background:var(--blanco)}
 .opts button.on{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
-.ok{display:flex;gap:10px;font-size:12px;color:var(--mut);margin:14px 0 16px;line-height:1.45}
+.ok{display:flex;gap:10px;font-size:12px;color:var(--mut);margin:12px 0;line-height:1.45}
 .ok input{margin-top:2px;accent-color:var(--bronce);flex:none;width:18px;height:18px}
 .err{color:#8E3B2E;font-size:13px;margin-bottom:10px}
-.hecho{text-align:center;padding:10px 4px}
-.hecho .m{width:90px;margin:4px auto 10px;display:block}
-#toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tinta);color:var(--blanco);font-size:12.5px;padding:10px 16px;border-radius:30px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:70;white-space:nowrap}
+.hecho{text-align:center;padding:10px 4px}.hecho .m{width:90px;margin:4px auto 10px;display:block}
+#toast{position:absolute;left:50%;top:110px;transform:translateX(-50%);background:var(--tinta);color:var(--blanco);font-size:12.5px;padding:10px 16px;border-radius:30px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:70;white-space:nowrap}
 #toast.on{opacity:1}
 .firma{text-align:center;font-size:10px;letter-spacing:.2em;color:var(--mut);margin:26px 0 6px;text-transform:uppercase}
-.firma a{color:inherit}
 </style>
 </head>
 <body>
@@ -134,19 +160,19 @@ label.f input:focus,label.f textarea:focus{border-color:var(--bronce)}
   <section id="intro">
     <img class="m" src="/mayra/marca.svg" alt="">
     <div class="lg" id="introLogo"></div>
-    <h1>Lo hacemos por tu piel</h1>
+    <h1 id="lema"></h1>
     <p id="mision"></p>
     <div class="sedes"><span class="k" id="introSede"></span><button class="btn" id="introAg">Agendar mi cita</button><button class="btn l" id="introVer">Ver tratamientos</button></div>
   </section>
 
   <div class="top"><div class="row"><div class="lg" id="topLogo"></div><button class="ag" data-agendar>Agendar</button></div>
-    <div class="row" style="margin-top:10px;justify-content:flex-start;gap:8px"><span class="sede" id="sedeBtn"></span><div class="cats" id="cats" style="margin:0;flex:1"></div></div></div>
+    <div class="row" style="margin-top:10px;justify-content:flex-start;gap:8px"><span class="sede" id="sedeTag"></span><div class="cats" id="cats" style="flex:1"></div></div></div>
 
   <div class="wrap">
     <section class="page on" id="pFeed"><div id="feed"></div></section>
     <section class="page" id="pList"><div class="k">Tratamientos</div><h1>Todo empieza con una valoración</h1><div class="sub">Toca + para guardarlo en tu plan y llévalo a tu cita.</div><div id="list"></div>
       <div class="legal">Los resultados varían en cada paciente. Todo tratamiento requiere valoración médica previa.</div></section>
-    <section class="page" id="pPromos"><div class="k">Este mes</div><h1>Promociones y jornadas</h1><div class="sub">Lo que está pasando en el consultorio.</div><div id="promos"></div></section>
+    <section class="page" id="pPromos"><div class="k">Este mes</div><h1>Promociones y jornadas</h1><div class="sub">Lo que está pasando en la sede.</div><div id="promos"></div><div id="eventos"></div></section>
     <section class="page" id="pGlow"><div id="glow"></div></section>
     <section class="page" id="pPlan"><div class="k">Mi plan</div><h1>Lo que te interesa</h1><div class="sub">Guárdalo aquí y agéndalo en un minuto.</div><div id="plan"></div><div id="info"></div></section>
   </div>
@@ -159,138 +185,259 @@ label.f input:focus,label.f textarea:focus{border-color:var(--bronce)}
     <button data-p="Plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span>Mi plan</span><span class="cnt" id="cnt" hidden>0</span></button>
   </nav>
 
+  <button id="fab" aria-label="Hablar con Perla"><img src="/mayra/f/perla.jpg" alt=""><span class="dot"></span></button>
+
+  <div id="chat">
+    <div class="ch-h"><button class="x" id="chClose" aria-label="Cerrar">‹</button><div class="av"><img src="/mayra/f/perla.jpg" alt=""></div><div style="flex:1;min-width:0"><div class="nm">Perla · Mayra Carrillo</div><div class="st" id="chSt">Asistente virtual · responde al instante</div></div><a class="wa" id="chWa" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div id="msgs"></div><div id="qr"></div>
+    <form class="ch-in" id="chForm"><input id="chIn" placeholder="Escribe un mensaje" autocomplete="off"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+  </div>
+
   <div id="hoja"><div class="in" id="hojaIn"></div></div>
   <div id="toast"></div>
 </div>
 <script src="/mayra/data.js"></script>
 <script>
 const D = window.MC, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const T = D.tratamientos;
-const store = { get(k){ try { return JSON.parse(localStorage.getItem('mc_' + k)); } catch(e) { return null; } },
-                set(k, v){ try { localStorage.setItem('mc_' + k, JSON.stringify(v)); } catch(e) {} } };
 const sede = (location.pathname + location.search).includes('sincelejo') ? 'sincelejo' : 'cartagena';
-let cat = null, plan = new Set(store.get('plan_' + sede) || []);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = () => D.sedes[sede] || D.sedes.cartagena;
-const vivos = l => l.filter(x => !x.hasta || new Date(x.hasta) > new Date());
-const disponibles = () => T.filter(x => !x.solo || x.solo.includes(sede));
-const wa = (txt) => `https://wa.me/${S().wa}?text=${encodeURIComponent(txt)}`;
+const S = D.sedes[sede];
+const store = { get(k){ try { return JSON.parse(localStorage.getItem('mc_' + sede + '_' + k)); } catch(e) { return null; } },
+                set(k, v){ try { localStorage.setItem('mc_' + sede + '_' + k, JSON.stringify(v)); } catch(e) {} } };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const nrm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const cop = n => '$' + Number(n).toLocaleString('es-CO');
+const T = D.tratamientos.filter(x => !x.solo || x.solo.includes(sede));
+const byId = id => T.find(x => x.id === id);
+const vivos = l => l.filter(x => (!x.solo || x.solo.includes(sede)) && (!(x.hasta || x.iso) || new Date(x.hasta || x.iso) > new Date()));
+const waLink = txt => `https://wa.me/${S.wa}?text=${encodeURIComponent(txt)}`;
+let cat = null, plan = new Set(store.get('plan') || []);
 function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 1800); }
+async function guardarSolicitud(p){
+  try { const r = await fetch(D.supabase.url + '/rest/v1/rpc/booking_create', { method: 'POST', headers: { apikey: D.supabase.key, 'content-type': 'application/json' },
+      body: JSON.stringify({ p: { client_id: S.clientId, consent: true, ...p } }) }); return r.ok; } catch (e) { return false; }
+}
+const markImg = () => '<img class="m" src="/mayra/marca.svg" alt="">';
 
-/* logos */
-let LOGO = '', MARCA = '';
-Promise.all([fetch("/mayra/logo.svg").then(r => r.text()), fetch("/mayra/wordmark.svg").then(r => r.text())]).then(([l, m]) => {
-  LOGO = l; MARCA = m; $('#introLogo').innerHTML = m; $('#topLogo').innerHTML = l; render();
-});
-const markImg = (w) => `<img class="m" src="/mayra/marca.svg" alt="" style="width:${w || ''}">`;
-
-/* entrada y sede */
-$('#mision').textContent = D.mision;
-$('#introSede').textContent = 'Sede ' + S().nombre;
-document.title = 'Mayra Carrillo · ' + S().nombre + ' · Dermatología Clínica & Estética';
-const salir = () => { $('#intro').classList.add('out'); try { sessionStorage.setItem('mc_in_' + sede, '1'); } catch (e) {} };
+$('#lema').textContent = D.lema; $('#mision').textContent = D.mision;
+$('#introSede').textContent = 'Sede ' + S.nombre; $('#sedeTag').textContent = 'Sede ' + S.nombre;
+document.title = 'Mayra Carrillo · ' + S.nombre + ' · Dermatología Clínica & Estética';
+fetch('/mayra/wordmark.svg').then(r => r.text()).then(m => { $('#introLogo').innerHTML = m; $('#topLogo').innerHTML = m; });
+const salir = () => { $('#intro').classList.add('out'); try { sessionStorage.setItem('mc_in_' + sede, '1'); } catch (e) {} playVisible(); };
 $('#introAg').onclick = () => { salir(); agendar(null, 'entrada'); };
 $('#introVer').onclick = salir;
 try { if (sessionStorage.getItem('mc_in_' + sede)) $('#intro').classList.add('out'); } catch (e) {}
 
-/* navegación */
 function go(p){ $$('.page').forEach(x => x.classList.toggle('on', x.id === 'p' + p)); $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
-  $('#cats').style.visibility = p === 'Feed' ? 'visible' : 'hidden'; }
+  $('#cats').style.visibility = p === 'Feed' ? 'visible' : 'hidden'; $('#fab').style.display = p === 'Feed' ? 'none' : 'block';
+  if (p !== 'Feed') $$('#feed video').forEach(v => v.pause()); else playVisible(); }
 $$('.nav button').forEach(b => b.onclick = () => go(b.dataset.p));
-document.addEventListener('click', e => { const a = e.target.closest('[data-agendar]'); if (a) agendar(a.dataset.agendar ? [a.dataset.agendar] : null, a.dataset.src); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-agendar]'); if (a) { e.preventDefault(); agendar(a.dataset.agendar ? [a.dataset.agendar] : null, a.dataset.src); } });
+function guardar(id){ plan.has(id) ? plan.delete(id) : plan.add(id); store.set('plan', [...plan]); toast(plan.has(id) ? 'Guardado en tu plan' : 'Quitado de tu plan'); renderList(); renderPlan(); markSaved(); }
+function markSaved(){ $$('[data-g]').forEach(b => { const on = plan.has(b.dataset.g); b.classList.toggle('on', on); if (b.classList.contains('plus')) b.textContent = on ? '✓' : '+'; const s = b.querySelector('svg'); if (s) s.setAttribute('fill', on ? 'currentColor' : 'none'); }); }
 
-function guardar(id){ plan.has(id) ? plan.delete(id) : plan.add(id); store.set('plan_' + sede, [...plan]); toast(plan.has(id) ? 'Guardado en tu plan' : 'Quitado de tu plan'); render(true); }
-
-function render(keep){
-  $('#sedeBtn').textContent = 'Sede ' + S().nombre;
-  const L = disponibles(), cats = D.categorias.filter(c => L.some(x => x.c === c));
+let io;
+function playVisible(){ $$('#feed video').forEach(v => { const r = v.getBoundingClientRect(); if (r.top >= -50 && r.top < 100 && $('#intro').classList.contains('out') && $('#pFeed').classList.contains('on')) v.play().catch(() => {}); }); }
+function renderFeed(){
+  const cats = D.categorias.filter(c => T.some(x => x.c === c));
   $('#cats').innerHTML = `<button class="${!cat ? 'on' : ''}" data-c="">Todo</button>` + cats.map(c => `<button class="${cat === c ? 'on' : ''}" data-c="${c}">${c}</button>`).join('');
-  $$('#cats button').forEach(b => b.onclick = () => { cat = b.dataset.c || null; render(); $('#feed').scrollTop = 0; });
-  const st = $('#feed').scrollTop;
-  const F = L.filter(x => !cat || x.c === cat).sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0));
-  $('#feed').innerHTML = F.map((x, i) => `<div class="slide" style="background:radial-gradient(circle at 50% 34%,#F5F5F5 0%,${['#E6E2DA', '#DED6CA', '#E3DDD3', '#D9D0C3'][i % 4]} 62%,#CFC5B6 100%)">
-    <div class="art">${x.img ? `<img class="foto" src="/mayra/f/${x.img}.jpg" alt="">` : markImg()}</div><div class="shade"></div>
-    <div class="info"><span class="chip">${esc(x.s)}</span><h2>${esc(x.n)}</h2><p>${esc(x.d)}</p><div class="price">${esc(x.precio || 'Valor según tu valoración')}</div></div>
+  $$('#cats button').forEach(b => b.onclick = () => { cat = b.dataset.c || null; renderFeed(); $('#feed').scrollTop = 0; });
+  const F = T.filter(x => !cat || x.c === cat).sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0));
+  const P = vivos(D.promos);
+  $('#feed').innerHTML = F.map((x, i) => { const pr = P.find(p => p.trat === x.id);
+    const fondo = x.video ? `<video src="/mayra/f/${x.video}.mp4" poster="/mayra/f/${x.video}.jpg" muted playsinline loop preload="metadata"></video>`
+      : x.img ? `<img class="foto" src="/mayra/f/${x.img}.jpg" alt="">` : markImg();
+    return `<div class="slide" style="background:radial-gradient(circle at 50% 34%,#F5F5F5 0%,${['#E6E2DA', '#DED6CA', '#E3DDD3', '#D9D0C3'][i % 4]} 62%,#CFC5B6 100%)">
+    <div class="art">${fondo}</div>${x.video ? '<button class="snd" aria-label="Activar sonido">🔇</button>' : ''}<div class="shade${x.video ? ' v' : ''}"></div>
+    <div class="info"><span class="chip${pr || x.top ? ' d' : ''}">${esc(pr ? pr.k || 'Promoción' : x.s)}</span><h2>${esc(x.n)}</h2><p>${esc(x.d)}</p>
+      <div class="price">${pr && pr.precio ? `${esc(pr.precio)}${pr.antes ? `<span class="strike">${esc(pr.antes)}</span>` : ''}` : esc(x.precio || 'Valor según tu valoración')}</div></div>
     <div class="side"><button class="add" data-agendar="${x.id}" data-src="feed"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Agendar</button>
-    <button class="${plan.has(x.id) ? 'on' : ''}" data-g="${x.id}"><span class="ic"><svg viewBox="0 0 24 24" fill="${plan.has(x.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>Guardar</button>
-    <a href="${wa('Hola, quiero saber más sobre ' + x.n + ' (sede ' + S().nombre + ')')}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><button tabindex="-1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Preguntar</button></a></div>
-    ${i === 0 ? '<div class="hint">DESLIZA ↑</div>' : ''}</div>`).join('');
-  if (keep) $('#feed').scrollTop = st;
-  $$('[data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g));
-
-  $('#list').innerHTML = cats.map(c => `<div class="lsec">${c}</div>` + L.filter(x => x.c === c).map(x => `<div class="li"><div class="th">${x.img ? `<img src="/mayra/f/${x.img}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:16px">` : '<img src="/mayra/marca.svg" alt="" style="width:38px">'}</div>
-    <div style="flex:1"><div class="n">${esc(x.n)}</div><div class="d">${esc(x.d)}</div><div class="price">${esc(x.precio || 'Valor según tu valoración')}</div></div>
-    <button class="plus ${plan.has(x.id) ? 'on' : ''}" data-g="${x.id}" aria-label="Guardar">${plan.has(x.id) ? '✓' : '+'}</button></div>`).join('')).join('');
-  $$('#list [data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g));
-
-  const P = vivos(D.promos.filter(x => !x.solo || x.solo.includes(sede))), E = vivos(D.eventos.filter(x => !x.solo || x.solo.includes(sede)));
-  $('#promos').innerHTML = (P.map(x => `<div class="card"><div class="k">${esc(x.k || 'Promoción')}</div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>${x.precio ? `<div class="price" style="font-size:16px;margin-bottom:12px">${esc(x.precio)}</div>` : ''}<button class="btn" data-agendar="${esc(x.h)}" data-src="promo">La quiero</button>${x.cond ? `<div class="legal">${esc(x.cond)}</div>` : ''}</div>`).join('')
-    + E.map(x => `<div class="card"><div class="k">${esc(x.fecha)}</div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><button class="btn" data-agendar="${esc(x.h)}" data-src="evento">Apartar mi espacio</button></div>`).join(''))
-    || `<div class="card"><div class="k">Muy pronto</div><h3>Las novedades de este mes</h3><p>Déjanos tu número y te avisamos primero cuando salgan las promociones y jornadas de la sede ${esc(S().nombre)}.</p><button class="btn" data-agendar="Avísame de promociones" data-src="avisame">Avísame</button></div>`;
-
-  const G = D.glow;
-  $('#glow').innerHTML = `<div class="glow">${markImg()}<div class="k" style="color:#C9B48A">Programa de fidelización</div><div class="t">${esc(G.nombre)}</div><p>Tu piel gana cada vez que vuelves. Cada cita suma.</p></div>
-    ${G.pasos.map((p, i) => `<div class="paso"><b>${i + 1}</b><div><div style="font-weight:500">${esc(p[0])}</div><div style="font-size:13px;color:var(--mut)">${esc(p[1])}</div></div></div>`).join('')}
-    <div class="legal" style="margin-bottom:16px">${esc(G.nota)}</div><button class="btn o" data-agendar="Unirme a ${esc(G.nombre)}" data-src="glow">Quiero unirme</button>`;
-
-  const ids = [...plan].filter(id => T.find(x => x.id === id));
+      <button data-g="${x.id}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>Guardar</button>
+      <button data-ask="${x.id}"><span class="ic"><img src="/mayra/f/perla.jpg" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></span>Perla</button></div>
+    ${i === 0 ? '<div class="hint">DESLIZA ↑</div>' : ''}</div>`; }).join('');
+  $$('#feed [data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g));
+  $$('[data-ask]').forEach(b => b.onclick = () => openChat('Quiero saber más sobre ' + byId(b.dataset.ask).n));
+  $$('.snd').forEach(b => b.onclick = () => { const v = b.parentNode.querySelector('video'); v.muted = !v.muted; b.textContent = v.muted ? '🔇' : '🔊'; v.play().catch(() => {}); });
+  if (io) io.disconnect();
+  if (window.IntersectionObserver) { io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && $('#pFeed').classList.contains('on') && $('#intro').classList.contains('out')) v.play().catch(() => {}); else v.pause(); }), { threshold: .6 }); $$('#feed video').forEach(v => io.observe(v)); }
+  markSaved();
+}
+function renderList(){
+  const cats = D.categorias.filter(c => T.some(x => x.c === c));
+  $('#list').innerHTML = cats.map(c => `<div class="lsec">${c}</div>` + T.filter(x => x.c === c).map(x => `<div class="li"><div class="th">${x.img || x.video ? `<img src="/mayra/f/${x.img || x.video}.jpg" alt="">` : '<img class="m" src="/mayra/marca.svg" alt="">'}</div>
+    <div style="flex:1"><div class="n">${esc(x.n)}</div><div class="d">${esc(x.d)}</div><div class="price">${esc(x.precio || 'Valor según tu valoración')}</div>
+    ${x.paquetes ? `<div class="tlist" style="margin:8px 0 0">${x.paquetes.map(([n, v]) => `<div><span>${esc(n)}</span><span>${cop(v)}</span></div>`).join('')}</div>` : ''}</div>
+    <button class="plus" data-g="${x.id}" aria-label="Guardar">+</button></div>`).join('')).join('');
+  $$('#list [data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g)); markSaved();
+}
+function hasta(iso){ const d = new Date(iso) - new Date(); if (d <= 0) return null; return { d: Math.floor(d / 864e5), h: Math.floor(d / 36e5) % 24, m: Math.floor(d / 6e4) % 60 }; }
+function renderPromos(){
+  const P = vivos(D.promos), E = vivos(D.eventos);
+  $('#promos').innerHTML = P.map(x => { const u = x.hasta && hasta(x.hasta), t = x.trat && byId(x.trat);
+    return `<div class="card"><div class="k">${esc(x.k || 'Promoción')}</div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>
+    ${x.precio ? `<div style="font:500 22px 'Cormorant Garamond',serif;margin-bottom:10px">${esc(x.precio)}${x.antes ? `<span class="strike" style="font-size:15px">${esc(x.antes)}</span>` : ''}</div>` : ''}
+    ${t && t.paquetes && x.descuento ? `<div class="tlist">${t.paquetes.map(([n, v]) => `<div><span>${esc(n)}</span><span><span class="strike" style="margin:0 8px 0 0">${cop(v)}</span><b>${cop(v * (1 - x.descuento))}</b></span></div>`).join('')}</div>` : ''}
+    ${u ? `<div class="cd"><div><b>${u.d}</b><span>días</span></div><div><b>${u.h}</b><span>horas</span></div><div><b>${u.m}</b><span>min</span></div></div>` : ''}
+    <button class="btn" data-agendar="${esc(t ? t.id : x.h)}" data-src="promo">La quiero</button>${x.cond ? `<div class="legal">${esc(x.cond)}</div>` : ''}</div>`; }).join('')
+    || `<div class="card"><div class="k">Muy pronto</div><h3>Las novedades de este mes</h3><p>Déjanos tu número y te avisamos primero cuando salgan las promociones de la sede ${esc(S.nombre)}.</p><button class="btn" data-agendar="Avísame de promociones" data-src="avisame">Avísame</button></div>`;
+  $('#eventos').innerHTML = `<div class="k" style="margin:22px 0 4px">Jornadas con la Dra. Mayra</div>` + (E.map(e => `<div class="ev"><div class="dd"><b>${esc(e.d)}</b><span>${esc(e.m)}</span></div><div style="flex:1"><h4>${esc(e.h)}</h4><p>${esc(e.p)}</p><button data-agendar="${esc(e.h + ' · ' + e.d + ' ' + e.m)}" data-src="evento">Apartar mi espacio</button></div></div>`).join('')
+    || `<div class="ev"><div class="dd"><b>·</b><span>pronto</span></div><div style="flex:1"><h4>Próxima jornada</h4><p>Las fechas se anuncian pronto. Toca “Avísame” y te escribimos primero.</p><button data-agendar="Avísame de la próxima jornada" data-src="avisame">Avísame</button></div></div>`)
+    + `<div class="card" style="margin-top:18px"><div class="k">Sede ${esc(S.nombre)}</div><h3>${esc(S.direccion)}</h3><p>${esc(S.horario)}</p><a class="btn w" href="${waLink('Hola, quiero información de la sede ' + S.nombre)}" target="_blank" rel="noopener">WhatsApp · ${esc(S.waTxt)}</a><button class="btn l" onclick="openChat()">Preguntarle a Perla</button></div>`;
+}
+function renderGlow(){
+  const G = D.glow, yo = store.get('glow');
+  $('#glow').innerHTML = `<div class="k">Programa de fidelización</div><h1>${esc(G.nombre)}</h1><div class="sub">El programa de la Dra. Mayra: cada cita suma y tu piel gana.</div>
+    <div class="glow">${markImg()}<div class="k" style="color:#C9B48A">${G.niveles.map(n => n[1]).join(' · ')}</div><div class="t">${yo ? esc(yo.n) : 'Únete y suma'}</div>
+    <p>${yo ? 'Inscripción enviada ✓ Tus ' + G.bienvenida + ' puntos de bienvenida se activan en tu próxima cita.' : G.bienvenida + ' puntos de bienvenida al unirte.'}</p></div>
+    <div class="card"><div class="k">Niveles</div>${G.niveles.map(t => `<div class="tier"><div class="ic" style="background:${t[3]}">${t[0]}</div><div><div style="font-weight:600;letter-spacing:.12em;font-size:13px">${esc(t[1])}</div><div style="font-size:12.5px;color:var(--mut)">${esc(t[2])}</div></div></div>`).join('')}<div class="legal">${esc(G.nota)}</div></div>
+    ${yo ? `<button class="btn l" id="gref">Invitar a una amiga</button>` : `<div class="card"><div class="k">Únete en un minuto</div>
+    <label class="f"><span>Nombre</span><input id="gn" autocomplete="name" value="${esc(store.get('nombre') || '')}"></label>
+    <label class="f"><span>Celular (WhatsApp)</span><input id="gp" inputmode="tel" autocomplete="tel" value="${esc(store.get('cel') || '')}"></label>
+    <label class="ok"><input type="checkbox" id="g1"><span>Autorizo el tratamiento de mis datos para el programa ${esc(G.nombre)}, según la Ley 1581 de 2012.</span></label>
+    <label class="ok"><input type="checkbox" id="g2"><span>Quiero recibir novedades y promociones por WhatsApp (opcional).</span></label>
+    <div class="err" id="gerr"></div><button class="btn o" id="gjoin">Unirme y confirmar por WhatsApp</button><div class="legal">No pedimos datos de salud.</div></div>`}`;
+  if (yo) { $('#gref').onclick = async () => { const u = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'Mayra Carrillo', text: 'Mira los tratamientos de la Dra. Mayra Carrillo', url: u }); else { await navigator.clipboard.writeText(u); toast('Link copiado'); } } catch (e) {} }; return; }
+  $('#gjoin').onclick = async () => {
+    const n = $('#gn').value.trim(), p = $('#gp').value.replace(/\D/g, '');
+    if (n.length < 2 || p.length < 10 || !$('#g1').checked) { $('#gerr').textContent = 'Escribe tu nombre, un celular de 10 dígitos y autoriza el tratamiento de datos.'; return; }
+    store.set('nombre', n); store.set('cel', p);
+    await guardarSolicitud({ name: n, phone: p, interests: [G.nombre], source: 'glow', note: $('#g2').checked ? 'Acepta promociones por WhatsApp' : 'No acepta promociones' });
+    store.set('glow', { n: n.split(' ')[0] }); renderGlow();
+    window.open(waLink(`Hola, soy ${n}. Quiero unirme a ${G.nombre} (sede ${S.nombre}).`), '_blank');
+  };
+}
+function renderPlan(){
+  const ids = [...plan].filter(byId);
   $('#cnt').hidden = !ids.length; $('#cnt').textContent = ids.length;
-  $('#plan').innerHTML = `<div class="card">${ids.length ? ids.map(id => `<div class="oi"><span>${esc(T.find(x => x.id === id).n)}</span><button data-g="${id}">Quitar</button></div>`).join('') + '<div style="height:14px"></div><button class="btn" data-agendar data-src="plan">Agendar mi valoración</button>'
+  $('#plan').innerHTML = `<div class="card">${ids.length ? ids.map(id => `<div class="oi"><span>${esc(byId(id).n)}</span><button data-rm="${id}">Quitar</button></div>`).join('') + '<div style="height:14px"></div><button class="btn" data-agendar data-src="plan">Agendar con mi plan</button>'
     : '<p>Aún no has guardado nada. Desliza en Descubre y toca “Guardar”.</p><button class="btn l" onclick="go(\'Feed\')">Ver tratamientos</button>'}</div>`;
-  $$('#plan [data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g));
-  const s = S();
+  $$('[data-rm]').forEach(b => b.onclick = () => guardar(b.dataset.rm));
   $('#info').innerHTML = `<div class="k" style="margin-top:26px">Preguntas frecuentes</div>${D.faq.map(f => `<details class="faq"><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}
-    <div class="card" style="margin-top:22px"><div class="k">Sede ${esc(s.nombre)}</div><h3>${esc(s.direccion)}</h3>${s.horario ? `<p>${esc(s.horario)}</p>` : '<p>Atención con cita previa.</p>'}
-    <a class="btn" href="${wa('Hola, quiero información (sede ' + s.nombre + ')')}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-    ${s.mapa ? `<a class="btn l" href="${s.mapa}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}
+    <div class="card" style="margin-top:22px"><div class="k">Sede ${esc(S.nombre)}</div><h3>${esc(S.direccion)}</h3><p>${esc(S.horario)}</p>
+    <a class="btn w" href="${waLink('Hola, quiero información de la sede ' + S.nombre)}" target="_blank" rel="noopener">WhatsApp · ${esc(S.waTxt)}</a>
+    ${S.mapa ? `<a class="btn l" href="${S.mapa}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}
     <a class="btn l" href="https://instagram.com/${D.instagram}" target="_blank" rel="noopener">@${D.instagram}</a></div>
+    <p class="serif" style="font-style:italic;font-size:20px;text-align:center;color:var(--bronce);margin:22px 10px 0">“${esc(D.frase)}”</p>
     <div class="legal">Los resultados varían en cada paciente. Todo tratamiento requiere valoración médica previa. Esta carta no reemplaza una consulta médica.</div>
-    <div class="firma">Carta Viva · hecha por <a href="/inicio">social.</a></div>`;
+    <div class="firma">Carta Viva · hecha por social.</div>`;
 }
 
-/* agendar: guarda la solicitud y abre WhatsApp con el mensaje escrito */
 function agendar(pre, src){
-  let sel = new Set(pre ? pre.map(p => (T.find(x => x.id === p) || {}).n || p) : [...plan].map(id => (T.find(x => x.id === id) || {}).n).filter(Boolean));
-  let franja = '', sd = sede;
+  const sel = new Set(pre ? pre.map(p => (byId(p) || {}).n || p) : [...plan].map(id => (byId(id) || {}).n).filter(Boolean));
+  let franja = '';
   const draw = () => {
-    $('#hojaIn').innerHTML = `<div class="hh"><div><div class="k">Agendar · Sede ${esc(S().nombre)}</div><h3>Aparta tu cita</h3></div><button class="x" id="hx" aria-label="Cerrar">×</button></div>
+    $('#hojaIn').innerHTML = `<div class="hh"><div><div class="k">Agendar · Sede ${esc(S.nombre)}</div><h3>Aparta tu cita</h3></div><button class="x2" id="hx" aria-label="Cerrar">×</button></div>
     <p style="font-size:13px;color:var(--mut)">Déjanos tus datos y el equipo te escribe por WhatsApp para darte el día y la hora.</p>
     <label class="f"><span>Nombre</span><input id="fn" autocomplete="name" value="${esc(store.get('nombre') || '')}"></label>
     <label class="f"><span>Celular (WhatsApp)</span><input id="fp" inputmode="tel" autocomplete="tel" value="${esc(store.get('cel') || '')}" placeholder="300 000 0000"></label>
-    <label class="f"><span>¿Qué te interesa?</span></label><div class="opts" id="otr">${[...new Set([...sel, ...T.filter(x => x.top).map(x => x.n)])].map(n => `<button class="${sel.has(n) ? 'on' : ''}" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    <label class="f"><span>¿Qué te interesa?</span></label><div class="opts" id="otr">${[...new Set([...sel, ...T.filter(x => x.top).map(x => x.n), 'Valoración dermatológica'])].map(n => `<button class="${sel.has(n) ? 'on' : ''}" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
     <label class="f"><span>¿Cuándo te queda mejor?</span></label><div class="opts" id="ofr">${['Mañana', 'Tarde', 'Cualquier horario'].map(f => `<button class="${franja === f ? 'on' : ''}" data-v="${f}">${f}</button>`).join('')}</div>
-    <label class="ok"><input type="checkbox" id="fc"> <span>Autorizo a Mayra Carrillo Dermatología Clínica & Estética a usar mis datos para contactarme sobre mi cita y sus servicios, según la Ley 1581 de 2012. No compartas aquí información de tu salud.</span></label>
+    <label class="ok"><input type="checkbox" id="fc"> <span>Autorizo a Mayra Carrillo Dermatología Clínica &amp; Estética a usar mis datos para contactarme sobre mi cita y sus servicios, según la Ley 1581 de 2012. No compartas aquí información de tu salud.</span></label>
     <div class="err" id="fe"></div><button class="btn" id="fs">Enviar y abrir WhatsApp</button>`;
     $('#hx').onclick = cerrar;
-    $$('#otr button').forEach(b => b.onclick = () => { sel.has(b.dataset.v) ? sel.delete(b.dataset.v) : sel.add(b.dataset.v); keep(); draw(); });
-    $$('#ofr button').forEach(b => b.onclick = () => { franja = b.dataset.v; keep(); draw(); });
-    $('#fs').onclick = enviar;
+    const keep = () => { store.set('nombre', $('#fn').value); store.set('cel', $('#fp').value); };
+    $$('#otr button').forEach(b => b.onclick = () => { keep(); sel.has(b.dataset.v) ? sel.delete(b.dataset.v) : sel.add(b.dataset.v); draw(); });
+    $$('#ofr button').forEach(b => b.onclick = () => { keep(); franja = b.dataset.v; draw(); });
+    $('#fs').onclick = async () => {
+      keep();
+      const nombre = $('#fn').value.trim(), cel = $('#fp').value.replace(/\D/g, '');
+      if (nombre.length < 2) return $('#fe').textContent = 'Escribe tu nombre.';
+      if (cel.length < 10) return $('#fe').textContent = 'Escribe tu celular de 10 dígitos.';
+      if (!$('#fc').checked) return $('#fe').textContent = 'Necesitamos tu autorización para contactarte.';
+      $('#fs').disabled = true; $('#fs').textContent = 'Enviando…';
+      const intereses = [...sel];
+      await guardarSolicitud({ name: nombre, phone: cel, interests: intereses, slot: franja, source: src || 'carta' });
+      const msg = `Hola, soy ${nombre}. Quiero agendar en la sede ${S.nombre}.` + (intereses.length ? ` Me interesa: ${intereses.join(', ')}.` : '') + (franja ? ` Me queda mejor: ${franja.toLowerCase()}.` : '');
+      $('#hojaIn').innerHTML = `<div class="hecho">${markImg()}<div class="k">Listo</div><h3 class="serif" style="font-size:30px;font-weight:400;margin:6px 0 8px">Recibimos tu solicitud</h3>
+        <p style="font-size:13.5px;color:var(--mut);margin-bottom:18px">Envía el mensaje de WhatsApp que se abrió para que el equipo te confirme el día y la hora.</p>
+        <a class="btn w" href="${waLink(msg)}" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn l" id="hx2">Seguir viendo</button></div>`;
+      $('#hx2').onclick = cerrar;
+      window.open(waLink(msg), '_blank');
+    };
   };
-  const keep = () => { store.set('nombre', $('#fn').value); store.set('cel', $('#fp').value); };
-  async function enviar(){
-    keep();
-    const nombre = $('#fn').value.trim(), cel = $('#fp').value.replace(/\D/g, '');
-    if (nombre.length < 2) return $('#fe').textContent = 'Escribe tu nombre.';
-    if (cel.length < 7) return $('#fe').textContent = 'Escribe tu celular.';
-    if (!$('#fc').checked) return $('#fe').textContent = 'Necesitamos tu autorización para contactarte.';
-    $('#fs').disabled = true; $('#fs').textContent = 'Enviando…';
-    const s = D.sedes[sd], intereses = [...sel];
-    try {
-      await fetch(D.supabase.url + '/rest/v1/rpc/booking_create', { method: 'POST', headers: { apikey: D.supabase.key, 'content-type': 'application/json' },
-        body: JSON.stringify({ p: { client_id: s.clientId, name: nombre, phone: cel, interests: intereses, slot: franja, source: src || 'carta', consent: true } }) });
-    } catch (e) { /* si falla, igual sigue por WhatsApp */ }
-    const msg = `Hola, soy ${nombre}. Quiero agendar una valoración en la sede ${s.nombre}.` + (intereses.length ? ` Me interesa: ${intereses.join(', ')}.` : '') + (franja ? ` Me queda mejor: ${franja.toLowerCase()}.` : '');
-    $('#hojaIn').innerHTML = `<div class="hecho">${markImg()}<div class="k">Listo</div><h3 class="serif" style="font-size:30px;font-weight:400;margin:6px 0 8px">Recibimos tu solicitud</h3>
-      <p style="font-size:13.5px;color:var(--mut);margin-bottom:18px">Envía el mensaje de WhatsApp que se abrió para que el equipo te confirme el día y la hora.</p>
-      <a class="btn" href="${`https://wa.me/${s.wa}?text=${encodeURIComponent(msg)}`}" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn l" id="hx2">Seguir viendo</button></div>`;
-    $('#hx2').onclick = cerrar;
-    window.open(`https://wa.me/${s.wa}?text=${encodeURIComponent(msg)}`, '_blank');
-  }
   draw(); $('#hoja').classList.add('on');
 }
 function cerrar(){ $('#hoja').classList.remove('on'); }
 $('#hoja').onclick = e => { if (e.target.id === 'hoja') cerrar(); };
-render();
+
+/* ---------- PERLA: asistente de la carta ---------- */
+const hora = () => new Date().toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+let st = { step: null, b: {} }, busy = Promise.resolve();
+function bubble(t, who){ const m = document.createElement('div'); m.className = 'mb ' + who; m.innerHTML = t + `<span class="tm">${hora()}${who === 'u' ? ' ✓✓' : ''}</span>`; $('#msgs').appendChild(m); $('#msgs').scrollTop = 1e6; }
+function sys(t){ const m = document.createElement('div'); m.className = 'sys'; m.innerHTML = t; $('#msgs').appendChild(m); $('#msgs').scrollTop = 1e6; }
+function quick(list){ $('#qr').innerHTML = list.map((q, i) => q.wa ? `<a class="qa" href="${q.wa}" target="_blank" rel="noopener">${esc(q.t)}</a>` : `<button data-q="${i}">${esc(q.t)}</button>`).join('');
+  $$('#qr button').forEach(b => b.onclick = () => { const q = list[+b.dataset.q]; if (q.go) { closeChat(); go(q.go); return; } if (q.fn) { $('#qr').innerHTML = ''; q.fn(); return; } send(q.say || q.t); }); }
+function say(...msgs){ busy = busy.then(async () => { for (const m of msgs) { if (typeof m === 'function') { m(); continue; }
+  const ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; $('#msgs').appendChild(ty); $('#msgs').scrollTop = 1e6; $('#chSt').textContent = 'escribiendo…';
+  await new Promise(r => setTimeout(r, Math.min(1300, 350 + m.length * 6))); ty.remove(); $('#chSt').textContent = 'Asistente virtual · responde al instante'; bubble(m, 'b'); } }); }
+function send(t){ t = String(t).trim(); if (!t) return; $('#chWa').href = waLink(t); $('#qr').innerHTML = ''; bubble(esc(t), 'u'); route(t); }
+const MENU = [{ t: 'Agendar cita' }, { t: 'Promociones' }, { t: 'Precios' }, { t: 'Ubicación' }, { t: D.glow.nombre }, { t: 'Hablar con una persona' }];
+const findT = n => T.find(x => (x.k || []).some(k => n.includes(k)) || n.includes(nrm(x.n)));
+function tInfo(x){ const pr = vivos(D.promos).find(p => p.trat === x.id);
+  let r = `<b>${esc(x.n)}</b>\n${esc(x.d)}`;
+  if (x.video) r += '\n\nMíralo explicado en mi video: está de primero en Descubre ✨';
+  if (pr) r += `\n\n<b>${esc(pr.k || 'Promoción')}:</b> ${esc(pr.h)}${pr.precio ? ' · <b>' + esc(pr.precio) + '</b>' : ''}${pr.antes ? ' (antes ' + esc(pr.antes) + ')' : ''}.`;
+  if (x.paquetes) r += '\n\nPaquetes de 8 sesiones:\n' + x.paquetes.map(([n, v]) => `• ${esc(n)}: ${cop(v)}`).join('\n') + '\n\nEl equipo te confirma las condiciones en tu valoración.';
+  else if (!pr) r += `\n\n${x.precio ? esc(x.precio) + '.' : 'El valor depende de lo que la Dra. vea en tu valoración, porque cada piel es distinta.'}`;
+  return r; }
+function startBooking(pre){ st = { step: 'trat', b: {} }; if (pre) { st.b.t = pre.n; askDay(); return; }
+  say('¡Claro! Te aparto tu espacio en un minuto 🤍\n¿Qué te gustaría trabajar?');
+  say(() => quick([...T.filter(x => x.top).map(x => ({ t: x.n })), { t: 'Valoración general' }, { t: 'Otro' }])); }
+function askDay(){ st.step = 'dia'; const j = vivos(D.eventos);
+  say(`Perfecto: <b>${esc(st.b.t)}</b>.\n` + (j.length ? `La Dra. Mayra tiene jornada en ${esc(S.nombre)}: ${j.map(e => `<b>${esc(e.d)} de ${esc(e.m)}</b>`).join(' y ')}. ¿Qué día te sirve?` : '¿Cuándo te gustaría venir?'));
+  say(() => quick([...j.map(e => ({ t: e.d + ' ' + e.m })), { t: 'Lo antes posible' }, { t: 'Esta semana' }, { t: 'Otra fecha' }])); }
+function route(raw){
+  const n = nrm(raw);
+  if (/\bsalir\b|no me escrib|dejar de recibir/.test(n)) { say('Listo, no te enviaremos más promociones. Si necesitas algo, aquí estamos 🤍'); return; }
+  if (/urgen|sangr|infecc|pus\b|fiebre|hinchad|me duele mucho|reaccion|quemad|ampolla/.test(n)) { say('Siento mucho que estés pasando por eso. No puedo valorarte por chat.\n\n<b>Si es una urgencia, acude a un servicio de urgencias.</b> Te dejo el WhatsApp del equipo para que te escriban lo antes posible.'); handoff(raw); return; }
+  if (/embaraz|lactan|medicament|isotretino|me sirve|me recomiendas|que me hago|diagnost/.test(n)) { say('Esa pregunta la tiene que responder la Dra. Mayra después de ver tu piel: cada caso es distinto y no quiero orientarte mal 🤍\n\n¿Te aparto una valoración?'); say(() => quick([{ t: 'Agendar cita' }, { t: 'Hablar con una persona' }])); return; }
+  if (st.step === 'trat') { const x = findT(n); st.b.t = x ? x.n : (/otro|general|valorac/.test(n) ? 'Valoración dermatológica' : raw); askDay(); return; }
+  if (st.step === 'dia') { if (/otra/.test(n)) { st.step = 'otra'; say('Cuéntame qué día y franja te sirven, y el equipo te confirma si hay agenda.'); return; }
+    st.b.d = raw; st.step = 'franja'; say('¿Prefieres en la mañana o en la tarde?'); say(() => quick([{ t: 'Mañana' }, { t: 'Tarde' }, { t: 'Me da igual' }])); return; }
+  if (st.step === 'otra') { st.b.d = raw; st.step = 'nombre'; say('Anotado ✓ ¿A nombre de quién aparto el espacio?'); return; }
+  if (st.step === 'franja') { st.b.f = /tard/.test(n) ? 'en la tarde' : /manan/.test(n) ? 'en la mañana' : ''; st.step = 'nombre'; say('¿A nombre de quién aparto el espacio?'); return; }
+  if (st.step === 'nombre') { st.b.n = raw.replace(/^(soy|me llamo|a nombre de)\s+/i, ''); st.step = 'cel'; say(`Gracias, ${esc(st.b.n.split(' ')[0])}. ¿A qué celular con WhatsApp te escribimos para confirmarte?`); return; }
+  if (st.step === 'cel') { const c = raw.replace(/\D/g, ''); if (c.length < 10) { say('Ese número parece incompleto. ¿Me lo escribes con los 10 dígitos?'); return; }
+    st.b.c = c; st.step = 'ok'; store.set('nombre', st.b.n); store.set('cel', c);
+    say('Último paso: ¿autorizas a Mayra Carrillo Dermatología Clínica & Estética a usar tus datos para contactarte sobre tu cita, según la Ley 1581 de 2012?');
+    say(() => quick([{ t: 'Sí, autorizo' }, { t: 'No' }])); return; }
+  if (st.step === 'ok') { if (!/^si|autoriz|acept|dale|claro/.test(n)) { st = { step: null, b: {} }; say('Entendido, no guardo tus datos. Si quieres, escríbele directo al equipo:'); say(() => quick([{ t: 'WhatsApp de la clínica', wa: waLink('Hola, quiero agendar una cita en la sede ' + S.nombre) }])); return; }
+    const b = { ...st.b }; st = { step: null, b: {} };
+    guardarSolicitud({ name: b.n, phone: b.c, interests: [b.t], slot: [b.d, b.f].filter(Boolean).join(' '), source: 'perla' });
+    const res = `Hola, soy ${b.n}. Quiero agendar ${b.t} en la sede ${S.nombre}: ${b.d}${b.f ? ' ' + b.f : ''}.`;
+    say(`Listo, ${esc(b.n.split(' ')[0])} ✓\n\n<b>${esc(b.t)}</b>\n📅 ${esc(b.d)}${b.f ? ' ' + b.f : ''}\n📍 ${esc(S.direccion)}, ${esc(S.ciudad)}\n\nUna persona del equipo te confirma la hora exacta y el valor por WhatsApp.`);
+    say(() => { sys('Perla le pasó tu solicitud al equipo de la sede ' + esc(S.nombre)); quick([{ t: '✓ Enviar al WhatsApp de la clínica', wa: waLink(res) }, { t: 'Unirme a ' + D.glow.nombre, go: 'Glow' }, { t: 'Gracias' }]); }); return; }
+  if (/cambiar cita|reprogram|cancelar/.test(n)) { say('Claro. Escríbele al equipo para mover tu cita:'); handoff(raw); return; }
+  if (/persona|humano|asesor|alguien|llamar|llamada/.test(n)) { handoff(raw); return; }
+  if (/glow|punto/.test(n)) { say(`${D.glow.nombre} es el programa de la Dra. Mayra: te unes gratis, recibes <b>${D.glow.bienvenida} puntos</b> de bienvenida y cada cita suma. Te inscribes en un minuto desde la pestaña Glow.`); say(() => quick([{ t: 'Unirme ahora', go: 'Glow' }, { t: 'Agendar cita' }])); return; }
+  if (/avisam|proxima jornada/.test(n)) { say('Con gusto. Déjame tus datos y te escribimos primero:'); say(() => quick([{ t: 'Dejar mis datos', fn: () => { closeChat(); agendar(['Avísame de la próxima jornada'], 'avisame'); } }])); return; }
+  const x = findT(n);
+  if (/agend|cita|reserv|turno|disponib|espacio|jornada|apart/.test(n)) { startBooking(x && x.id !== 'val' ? x : null); return; }
+  if (/promo|descuento|oferta|especial/.test(n) && !x) { const P = vivos(D.promos);
+    if (P.length) { say('Estas son las promos de la sede ' + esc(S.nombre) + ' ✨\n\n' + P.map(p => `• <b>${esc(p.h)}</b>${p.precio ? ': ' + esc(p.precio) : ''}${p.antes ? ' (antes ' + esc(p.antes) + ')' : ''}`).join('\n')); say(() => quick([{ t: 'Ver promos', go: 'Promos' }, { t: 'Agendar cita' }])); }
+    else { say('Las promociones de este mes salen muy pronto. ¿Quieres que te avisemos primero?'); say(() => quick([{ t: 'Sí, avísame', say: 'Avísame' }, { t: 'Agendar cita' }])); } return; }
+  if (x) { say(tInfo(x)); say(() => quick([{ t: 'Agendar ' + x.n.toLowerCase(), say: 'Quiero agendar ' + x.n }, { t: 'Otra pregunta', say: 'Hola' }])); return; }
+  if (/precio|cuanto|valor|cuesta|costo|tarifa/.test(n)) { const con = T.filter(t => t.precio);
+    say('Con gusto. ¿De qué tratamiento?' + (con.length ? '\n\nTe adelanto los que tienen precio publicado:\n' + con.map(t => `• ${esc(t.n)}: <b>${esc(t.precio)}</b>`).join('\n') : '') + '\n\nLos demás dependen de tu valoración, porque cada piel es distinta.');
+    say(() => quick(T.filter(t => t.top).map(t => ({ t: t.n })))); return; }
+  if (/donde|ubica|direcc|plazuela|llegar|local|mapa/.test(n)) { say(`📍 <b>${esc(S.direccion)}</b>, ${esc(S.ciudad)}.\n\n${esc(S.horario)}. ¿Te aparto un espacio?`); say(() => quick([...(S.mapa ? [{ t: 'Abrir en Google Maps', wa: S.mapa }] : []), { t: 'Agendar cita' }])); return; }
+  if (/horario|hora|abren|atienden|sabado|domingo/.test(n)) { say(`${esc(S.horario)}. Dime qué día te sirve y te confirmamos la agenda.`); say(() => quick([{ t: 'Agendar cita' }])); return; }
+  if (/otra sede|cartagena|sincelejo/.test(n)) { say('La Dra. Mayra atiende en Cartagena y en Sincelejo. Esta es la carta de la sede <b>' + esc(S.nombre) + '</b>.'); say(() => quick([{ t: 'Agendar cita' }])); return; }
+  if (/gracias|listo|perfecto|ok\b|chao|bendicion/.test(n)) { say('Con todo el gusto 🤍 Tu piel cambia, su cuidado también. Aquí estoy cuando me necesites.'); return; }
+  if (/hola|buen|hey|info|quisiera|quiero saber|saludo/.test(n) || n.length < 4) { say(`¡Hola! Soy Perla, la asistente virtual de la Dra. Mayra Carrillo en ${esc(S.nombre)} ✨\n¿En qué te puedo ayudar?`); say(() => quick(MENU)); return; }
+  say('Quiero responderte bien, así que te paso con una persona del equipo 🤍'); handoff(raw);
+}
+function handoff(raw){ say(() => sys('Conversación para el equipo de la sede ' + esc(S.nombre)), 'Escríbele directo al equipo: te responden en horario de atención.');
+  say(() => quick([{ t: 'Escribir al WhatsApp de la clínica', wa: waLink(raw) }, { t: 'Volver al menú', say: 'Hola' }])); }
+function openChat(pre){ $$('#feed video').forEach(v => v.pause()); $('#chat').classList.add('on'); $('#chWa').href = waLink('Hola');
+  if (!$('#msgs').children.length) { sys('Hoy'); if (!pre) { say(`¡Hola! Soy Perla, la asistente virtual de la Dra. Mayra Carrillo en ${esc(S.nombre)} ✨\n¿En qué te puedo ayudar?`); say(() => quick(MENU)); } }
+  if (pre) setTimeout(() => send(pre), 250); }
+function closeChat(){ $('#chat').classList.remove('on'); }
+$('#chClose').onclick = closeChat;
+$('#fab').onclick = () => openChat();
+$('#chForm').onsubmit = e => { e.preventDefault(); const v = $('#chIn').value; $('#chIn').value = ''; send(v); };
+
+renderFeed(); renderList(); renderPromos(); renderGlow(); renderPlan(); go('Feed');
+setInterval(renderPromos, 60000);
 </script>
 </body>
 </html>
