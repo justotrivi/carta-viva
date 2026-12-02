@@ -56,6 +56,7 @@ button,input,textarea{font:inherit;color:inherit}button{background:none;border:0
 #feed{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
 .slide{position:relative;height:100%;scroll-snap-align:start;overflow:hidden}
 .art{position:absolute;inset:0;display:grid;place-items:center}
+.art .foto{position:absolute;inset:0;width:100%;height:100%;object-position:50% 20%;object-fit:cover;filter:saturate(.92)}
 .art .m{width:62%;max-width:270px;margin-top:-26%;opacity:.95}
 .art .nm{position:absolute;font:italic 400 15px 'Cormorant Garamond',serif;color:var(--bronce);top:calc(50% - 6px);letter-spacing:.02em}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(230,226,218,0) 42%,rgba(230,226,218,.94) 66%,var(--arena) 100%)}
@@ -205,7 +206,7 @@ function render(keep){
   const st = $('#feed').scrollTop;
   const F = L.filter(x => !cat || x.c === cat).sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0));
   $('#feed').innerHTML = F.map((x, i) => `<div class="slide" style="background:radial-gradient(circle at 50% 34%,#F5F5F5 0%,${['#E6E2DA', '#DED6CA', '#E3DDD3', '#D9D0C3'][i % 4]} 62%,#CFC5B6 100%)">
-    <div class="art">${markImg()}</div><div class="shade"></div>
+    <div class="art">${x.img ? `<img class="foto" src="/mayra/f/${x.img}.jpg" alt="">` : markImg()}</div><div class="shade"></div>
     <div class="info"><span class="chip">${esc(x.s)}</span><h2>${esc(x.n)}</h2><p>${esc(x.d)}</p><div class="price">${esc(x.precio || 'Valor según tu valoración')}</div></div>
     <div class="side"><button class="add" data-agendar="${x.id}" data-src="feed"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Agendar</button>
     <button class="${plan.has(x.id) ? 'on' : ''}" data-g="${x.id}"><span class="ic"><svg viewBox="0 0 24 24" fill="${plan.has(x.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>Guardar</button>
@@ -214,7 +215,7 @@ function render(keep){
   if (keep) $('#feed').scrollTop = st;
   $$('[data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g));
 
-  $('#list').innerHTML = cats.map(c => `<div class="lsec">${c}</div>` + L.filter(x => x.c === c).map(x => `<div class="li"><div class="th"><img src="/mayra/marca.svg" alt="" style="width:38px"></div>
+  $('#list').innerHTML = cats.map(c => `<div class="lsec">${c}</div>` + L.filter(x => x.c === c).map(x => `<div class="li"><div class="th">${x.img ? `<img src="/mayra/f/${x.img}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:16px">` : '<img src="/mayra/marca.svg" alt="" style="width:38px">'}</div>
     <div style="flex:1"><div class="n">${esc(x.n)}</div><div class="d">${esc(x.d)}</div><div class="price">${esc(x.precio || 'Valor según tu valoración')}</div></div>
     <button class="plus ${plan.has(x.id) ? 'on' : ''}" data-g="${x.id}" aria-label="Guardar">${plan.has(x.id) ? '✓' : '+'}</button></div>`).join('')).join('');
   $$('#list [data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g));
