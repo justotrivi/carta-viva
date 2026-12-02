@@ -8,6 +8,14 @@
   ],
   "rewrites": [
     {
+      "source": "/mayra",
+      "destination": "/mayra/index.html"
+    },
+    {
+      "source": "/mayracarrillo",
+      "destination": "/mayra/index.html"
+    },
+    {
       "source": "/inicio",
       "destination": "/landing/index.html"
     },
