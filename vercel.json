@@ -16,6 +16,14 @@
       "destination": "/mayra/index.html"
     },
     {
+      "source": "/mayra-cartagena",
+      "destination": "/mayra/index.html"
+    },
+    {
+      "source": "/mayra-sincelejo",
+      "destination": "/mayra/index.html"
+    },
+    {
       "source": "/inicio",
       "destination": "/landing/index.html"
     },

@@ -66,6 +66,6 @@ window.MC = {
     ['¿Necesito valoración antes de un tratamiento?', 'Sí. Todo tratamiento empieza con una valoración de la Dra., para saber qué es lo más adecuado para tu piel.'],
     ['¿Cómo agendo?', 'Toca "Agendar", déjanos tu nombre y celular, y el equipo te escribe por WhatsApp para darte el día y la hora.'],
     ['¿Cuánto cuesta?', 'Depende del tratamiento y de tu valoración. El equipo te da el valor exacto por WhatsApp.'],
-    ['¿Atienden en Sincelejo?', 'Sí. Escoge la sede al agendar y te confirmamos los días de atención.']
+    ['¿Tienen otra sede?', 'Sí: la Dra. Mayra atiende en Cartagena y en Sincelejo. Cada sede tiene su propia carta y su WhatsApp.']
   ]
 };

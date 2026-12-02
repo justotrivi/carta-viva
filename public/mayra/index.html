@@ -136,11 +136,11 @@ label.f input:focus,label.f textarea:focus{border-color:var(--bronce)}
     <div class="lg" id="introLogo"></div>
     <h1>Lo hacemos por tu piel</h1>
     <p id="mision"></p>
-    <div class="sedes"><span class="k">Escoge tu sede</span><div id="sedeBtns"></div></div>
+    <div class="sedes"><span class="k" id="introSede"></span><button class="btn" id="introAg">Agendar mi cita</button><button class="btn l" id="introVer">Ver tratamientos</button></div>
   </section>
 
   <div class="top"><div class="row"><div class="lg" id="topLogo"></div><button class="ag" data-agendar>Agendar</button></div>
-    <div class="row" style="margin-top:10px;justify-content:flex-start;gap:8px"><button class="sede" id="sedeBtn"></button><div class="cats" id="cats" style="margin:0;flex:1"></div></div></div>
+    <div class="row" style="margin-top:10px;justify-content:flex-start;gap:8px"><span class="sede" id="sedeBtn"></span><div class="cats" id="cats" style="margin:0;flex:1"></div></div></div>
 
   <div class="wrap">
     <section class="page on" id="pFeed"><div id="feed"></div></section>
@@ -168,7 +168,8 @@ const D = window.MC, $ = s => document.querySelector(s), $$ = s => [...document.
 const T = D.tratamientos;
 const store = { get(k){ try { return JSON.parse(localStorage.getItem('mc_' + k)); } catch(e) { return null; } },
                 set(k, v){ try { localStorage.setItem('mc_' + k, JSON.stringify(v)); } catch(e) {} } };
-let sede = store.get('sede'), cat = null, plan = new Set(store.get('plan') || []);
+const sede = (location.pathname + location.search).includes('sincelejo') ? 'sincelejo' : 'cartagena';
+let cat = null, plan = new Set(store.get('plan_' + sede) || []);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const S = () => D.sedes[sede] || D.sedes.cartagena;
 const vivos = l => l.filter(x => !x.hasta || new Date(x.hasta) > new Date());
@@ -185,10 +186,12 @@ const markImg = (w) => `<img class="m" src="/mayra/marca.svg" alt="" style="widt
 
 /* entrada y sede */
 $('#mision').textContent = D.mision;
-$('#sedeBtns').innerHTML = Object.entries(D.sedes).map(([k, s]) => `<button class="btn ${k === 'cartagena' ? '' : 'l'}" data-sede="${k}">${esc(s.nombre)}</button>`).join('');
-$$('[data-sede]').forEach(b => b.onclick = () => { sede = b.dataset.sede; store.set('sede', sede); $('#intro').classList.add('out'); render(); });
-if (sede && D.sedes[sede]) $('#intro').classList.add('out');
-$('#sedeBtn').onclick = () => { $('#intro').classList.remove('out'); };
+$('#introSede').textContent = 'Sede ' + S().nombre;
+document.title = 'Mayra Carrillo · ' + S().nombre + ' · Dermatología Clínica & Estética';
+const salir = () => { $('#intro').classList.add('out'); try { sessionStorage.setItem('mc_in_' + sede, '1'); } catch (e) {} };
+$('#introAg').onclick = () => { salir(); agendar(null, 'entrada'); };
+$('#introVer').onclick = salir;
+try { if (sessionStorage.getItem('mc_in_' + sede)) $('#intro').classList.add('out'); } catch (e) {}
 
 /* navegación */
 function go(p){ $$('.page').forEach(x => x.classList.toggle('on', x.id === 'p' + p)); $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
@@ -196,10 +199,10 @@ function go(p){ $$('.page').forEach(x => x.classList.toggle('on', x.id === 'p' +
 $$('.nav button').forEach(b => b.onclick = () => go(b.dataset.p));
 document.addEventListener('click', e => { const a = e.target.closest('[data-agendar]'); if (a) agendar(a.dataset.agendar ? [a.dataset.agendar] : null, a.dataset.src); });
 
-function guardar(id){ plan.has(id) ? plan.delete(id) : plan.add(id); store.set('plan', [...plan]); toast(plan.has(id) ? 'Guardado en tu plan' : 'Quitado de tu plan'); render(true); }
+function guardar(id){ plan.has(id) ? plan.delete(id) : plan.add(id); store.set('plan_' + sede, [...plan]); toast(plan.has(id) ? 'Guardado en tu plan' : 'Quitado de tu plan'); render(true); }
 
 function render(keep){
-  $('#sedeBtn').textContent = 'Sede ' + S().nombre + ' ▾';
+  $('#sedeBtn').textContent = 'Sede ' + S().nombre;
   const L = disponibles(), cats = D.categorias.filter(c => L.some(x => x.c === c));
   $('#cats').innerHTML = `<button class="${!cat ? 'on' : ''}" data-c="">Todo</button>` + cats.map(c => `<button class="${cat === c ? 'on' : ''}" data-c="${c}">${c}</button>`).join('');
   $$('#cats button').forEach(b => b.onclick = () => { cat = b.dataset.c || null; render(); $('#feed').scrollTop = 0; });
@@ -248,19 +251,17 @@ function render(keep){
 /* agendar: guarda la solicitud y abre WhatsApp con el mensaje escrito */
 function agendar(pre, src){
   let sel = new Set(pre ? pre.map(p => (T.find(x => x.id === p) || {}).n || p) : [...plan].map(id => (T.find(x => x.id === id) || {}).n).filter(Boolean));
-  let franja = '', sd = sede || 'cartagena';
+  let franja = '', sd = sede;
   const draw = () => {
-    $('#hojaIn').innerHTML = `<div class="hh"><div><div class="k">Agendar</div><h3>Aparta tu valoración</h3></div><button class="x" id="hx" aria-label="Cerrar">×</button></div>
+    $('#hojaIn').innerHTML = `<div class="hh"><div><div class="k">Agendar · Sede ${esc(S().nombre)}</div><h3>Aparta tu cita</h3></div><button class="x" id="hx" aria-label="Cerrar">×</button></div>
     <p style="font-size:13px;color:var(--mut)">Déjanos tus datos y el equipo te escribe por WhatsApp para darte el día y la hora.</p>
     <label class="f"><span>Nombre</span><input id="fn" autocomplete="name" value="${esc(store.get('nombre') || '')}"></label>
     <label class="f"><span>Celular (WhatsApp)</span><input id="fp" inputmode="tel" autocomplete="tel" value="${esc(store.get('cel') || '')}" placeholder="300 000 0000"></label>
-    <label class="f"><span>Sede</span></label><div class="opts" id="osd">${Object.entries(D.sedes).map(([k, s]) => `<button class="${sd === k ? 'on' : ''}" data-v="${k}">${esc(s.nombre)}</button>`).join('')}</div>
     <label class="f"><span>¿Qué te interesa?</span></label><div class="opts" id="otr">${[...new Set([...sel, ...T.filter(x => x.top).map(x => x.n)])].map(n => `<button class="${sel.has(n) ? 'on' : ''}" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
     <label class="f"><span>¿Cuándo te queda mejor?</span></label><div class="opts" id="ofr">${['Mañana', 'Tarde', 'Cualquier horario'].map(f => `<button class="${franja === f ? 'on' : ''}" data-v="${f}">${f}</button>`).join('')}</div>
     <label class="ok"><input type="checkbox" id="fc"> <span>Autorizo a Mayra Carrillo Dermatología Clínica & Estética a usar mis datos para contactarme sobre mi cita y sus servicios, según la Ley 1581 de 2012. No compartas aquí información de tu salud.</span></label>
     <div class="err" id="fe"></div><button class="btn" id="fs">Enviar y abrir WhatsApp</button>`;
     $('#hx').onclick = cerrar;
-    $$('#osd button').forEach(b => b.onclick = () => { sd = b.dataset.v; keep(); draw(); });
     $$('#otr button').forEach(b => b.onclick = () => { sel.has(b.dataset.v) ? sel.delete(b.dataset.v) : sel.add(b.dataset.v); keep(); draw(); });
     $$('#ofr button').forEach(b => b.onclick = () => { franja = b.dataset.v; keep(); draw(); });
     $('#fs').onclick = enviar;
