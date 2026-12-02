@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <script>
+      /* Dominios propios de clientes (p. ej. mayracarrillodermactg.vercel.app): en la raíz se muestra su carta, sin cambiar el link. */
+      (function () {
+        var h = location.hostname, p = location.pathname;
+        if (/mayracarrillo/.test(h) && (p === '/' || p === '')) {
+          document.documentElement.style.background = '#E6E2DA';
+          fetch('/mayra/index.html').then(function (r) { return r.text(); }).then(function (t) { document.open(); document.write(t); document.close(); });
+          window.__clienteDominio = true;
+        }
+      })();
+    </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#000000" />

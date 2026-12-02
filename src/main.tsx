@@ -10,7 +10,7 @@ const Staff = lazy(() => import("./pages/Staff"));
 const Panel = lazy(() => import("./pages/Panel"));
 const Alta = lazy(() => import("./pages/Alta"));
 
-createRoot(document.getElementById("root")!).render(
+if (!(window as any).__clienteDominio) createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Suspense fallback={null}>
