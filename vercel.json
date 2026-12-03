@@ -48,6 +48,14 @@
       "destination": "/mayra/index.html"
     },
     {
+      "source": "/cartaviva",
+      "destination": "/web/index.html"
+    },
+    {
+      "source": "/web",
+      "destination": "/web/index.html"
+    },
+    {
       "source": "/inicio",
       "destination": "/landing/index.html"
     },

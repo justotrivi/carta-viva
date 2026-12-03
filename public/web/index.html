@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta Viva · by SOCIAL</title>
+<meta name="description" content="Carta Viva: la carta en video de tu restaurante u hotel, con reseñas en Google, fidelización por WhatsApp y un bot que reserva por ti. Hecho en Cartagena por SOCIAL.">
+<meta property="og:title" content="Carta Viva · by SOCIAL">
+<meta property="og:description" content="Tu carta, viva. Un solo link para vender más, fidelizar y llenar mesas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, seguro, de hospitality boutique en Cartagena.
+   IDEA: la carta del restaurante que cobra vida en un celular.
+   PICTURE: un teléfono con la carta en video, platos que suben como un feed.
+   COLOUR and TYPE: negro SOCIAL, amarillo #F5C518, blanco; Instrument Serif + DM Sans.
+   LAYOUT: una columna amplia y aireada, bandas a todo lo ancho, planes en fila. */
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#141414;--ink:#f4f1ea;--mute:#a3a09a;--line:#2a2a2a;--y:#F5C518}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--y);color:#0a0a0a;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #3a3a3a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:"Instrument Serif",serif;font-size:26px;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--y);font-weight:400}
+.logo small{font:500 12px "DM Sans",sans-serif;color:var(--mute);margin-left:8px}
+.links{display:flex;gap:28px;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.links .btn{min-height:40px;padding:0 18px;font-size:14px;color:#0a0a0a}
+@media(max-width:720px){.links a:not(.btn){display:none}.logo small{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio">Carta <b>Viva</b><small>by SOCIAL</small></a>
+  <div class="links">
+    <a href="#que-es">Qué es</a><a href="#planes">Planes</a><a href="#como">Cómo funciona</a>
+    <a class="btn wa" href="#">Hablemos</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{padding:clamp(48px,8vw,110px) 0 clamp(56px,8vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,80px);align-items:center}
+.kick{color:var(--y);font-size:15px;font-weight:500;margin:0 0 22px}
+.hero h1{font-size:clamp(52px,8.4vw,104px)}
+.hero h1 i{color:var(--y)}
+.hero p.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:26px 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/19;border-radius:44px;background:#000;border:1px solid #333;padding:12px;box-shadow:0 40px 90px -30px rgba(245,197,24,.28),0 0 0 6px #161616;position:relative}
+.screen{height:100%;border-radius:34px;overflow:hidden;background:var(--bg2);position:relative}
+.feed{position:absolute;inset:0;animation:up 14s cubic-bezier(.7,0,.3,1) infinite}
+.dish{height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px 62px}
+.dish>img,.dish>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dish::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0,transparent 22%,transparent 50%,#000d 88%)}
+.dish>:not(img):not(video){position:relative;z-index:1}
+.dish small{font-size:11px;color:var(--y);font-weight:700}
+.dish h3{font-size:28px;margin:4px 0 6px}
+.dish span{font-size:13px;color:#d8d4cc}
+.pill{position:absolute;z-index:2;top:16px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:11px;color:#fff}
+.pill b{background:#0008;padding:5px 10px;border-radius:99px;font-weight:500}
+.stars{position:absolute;z-index:2;bottom:16px;right:14px;background:var(--y);color:#0a0a0a;font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px}
+.feed{animation-duration:24s}
+@keyframes up{0%,17%{transform:translateY(0)}20%,37%{transform:translateY(-100%)}40%,57%{transform:translateY(-200%)}60%,77%{transform:translateY(-300%)}80%,97%{transform:translateY(-400%)}100%{transform:translateY(-500%)}}
+.credit{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:2}}
+</style>
+<header class="hero" id="inicio"><div class="wrap">
+  <div>
+    <p class="kick">Para restaurantes, hoteles y beach clubs de Cartagena</p>
+    <h1>Tu carta,<br><i>viva.</i></h1>
+    <p class="lead">Un solo link con tu carta en video, tus promos del mes, reseñas en Google y Maps para llegar. Para vender más sin hacer más.</p>
+    <div class="cta"><a class="btn wa" href="#">Quiero mi Carta Viva</a><a class="btn ghost" href="#planes">Ver planes</a></div>
+  </div>
+  <figure style="margin:0;justify-self:center">
+  <div class="phone"><div class="screen">
+    <div class="pill"><b>La Única · Mar y Tierra</b><b>Carta</b></div>
+    <div class="feed">
+      <div class="dish"><video src="/web/img/manos.mp4" poster="/web/img/manos.jpg" autoplay muted loop playsinline aria-label="Video de cocina de La Única"></video></div>
+      <div class="dish"><img src="/web/img/cana.jpg" alt="Caña de lomo flameada en la mesa"><small>El show de la casa</small><h3>Caña de lomo flameada</h3><span>Con tequila, en tu mesa. Para dos.</span></div>
+      <div class="dish"><img src="/web/img/gaoneras.jpg" alt="Tacos gaoneras de filete con margarita"><small>Tacos</small><h3>Gaoneras de filete</h3><span>Con aguacate y una margarita al lado</span></div>
+      <div class="dish"><img src="/web/img/picada.jpg" alt="Picada caribeña con salsas"><small>Antojitos</small><h3>Picada caribeña</h3><span>Para compartir antes del fuego</span></div>
+      <div class="dish"><img src="/web/img/margarita.jpg" alt="Margarita en la mesa"><small>Cócteles clásicos</small><h3>Margarita</h3><span>La de siempre, bien hecha</span></div>
+      <div class="dish"><img src="/web/img/manos.jpg" alt=""></div>
+    </div>
+    <div class="stars">★ Calificar en Google</div>
+  </div></div>
+  <figcaption class="credit">Carta Viva real de La Única, Cartagena · <a href="/la-unica" target="_blank" rel="noopener" style="color:var(--y)">Ábrela</a></figcaption>
+  </figure>
+</div></header>
+
+<style>
+.band{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.band h2{font-size:clamp(38px,5vw,60px);max-width:16ch}
+.band .sub{color:var(--mute);max-width:56ch;margin:18px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(40px,6vw,72px)}
+.three h3{font-size:30px;margin-bottom:12px}
+.three h3::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--y);margin-bottom:22px}
+.three p{color:var(--mute);margin:0}
+@media(max-width:820px){.three{grid-template-columns:1fr}}
+</style>
+<section class="band" id="que-es"><div class="wrap">
+  <h2>Todo lo que tu cliente necesita, en un link.</h2>
+  <p class="sub">Lo repartes en la mesa, con el recepcionista del hotel, el conserje o la agencia de viajes. Sin apps, sin flyers, sin QR despegados.</p>
+  <div class="three">
+    <div><h3>La carta en video</h3><p>Tus platos se ven como en Instagram, con las promos y eventos del mes, Google Maps para llegar y un botón para calificar en Google sin salir del link.</p></div>
+    <div><h3>Clientes que vuelven</h3><p>Tu propia base de datos, con autorización. Un WhatsApp automático unos días antes del cumpleaños y una invitación al mes. La base es tuya, siempre.</p></div>
+    <div><h3>Un bot que atiende</h3><p>Reservas, preguntas frecuentes y mesas agendadas cuando nadie puede contestar. También te ayuda a cerrar eventos corporativos.</p></div>
+  </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,6vw,64px)}
+.plan{border:1px solid var(--line);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;background:var(--bg2)}
+.plan h3{font-size:28px}
+.plan .what{color:var(--mute);font-size:15px;margin:10px 0 26px;flex:1}
+.price{font-size:15px;color:var(--mute)}
+.price b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(34px,3vw,42px);color:var(--ink);line-height:1.1;white-space:nowrap}
+.price span{white-space:nowrap}
+.plan.pro{background:var(--y);color:#0a0a0a;border-color:var(--y)}
+.plan.pro .what,.plan.pro .price{color:#3a3108}.plan.pro .price b{color:#0a0a0a}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;background:#0a0a0a;color:var(--y);padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.plan .btn{margin-top:24px;min-height:44px;font-size:15px}
+.plan.pro .btn{background:#0a0a0a;color:var(--y)}
+.plan:not(.pro) .btn{background:transparent;color:var(--ink);border:1px solid #3a3a3a}
+.note{color:var(--mute);font-size:14px;margin-top:22px;max-width:70ch}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}.plan.pro{order:-1}}
+</style>
+<section class="band" id="planes"><div class="wrap">
+  <h2>Precio de lanzamiento.</h2>
+  <p class="sub">Armar esto por separado cuesta entre 7 y 10 millones. Para los primeros 10 negocios, la mensualidad queda congelada 12 meses.</p>
+  <div class="plans" id="plans"></div>
+  <p class="note">Valores en pesos colombianos, antes de IVA. Mensajes de WhatsApp incluidos hasta 1.000 contactos. Las fotos y videos los pone el negocio; si los produce SOCIAL, se cotizan aparte.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(40px,6vw,64px);counter-reset:s}
+.steps div{border-top:1px solid #3a3a3a;padding-top:24px}
+.steps h3{font-size:26px;margin-bottom:10px}
+.steps p{color:var(--mute);margin:0}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="como"><div class="wrap">
+  <h2>Listo en días, no en meses.</h2>
+  <div class="steps">
+    <div><h3>Nos escribes</h3><p>Escoges tu plan por WhatsApp y coordinamos el pago del montaje.</p></div>
+    <div><h3>Montamos tu carta</h3><p>Con tu marca, tus colores, tus platos y tus promos. Tú pones fotos y videos.</p></div>
+    <div><h3>La compartes</h3><p>Un link para la mesa, la recepción y las agencias. Nuestro equipo queda pendiente de que todo funcione.</p></div>
+  </div>
+</div></section>
+
+<style>
+.final{padding:clamp(80px,11vw,150px) 0;text-align:center;border-top:1px solid var(--line);background:radial-gradient(60% 80% at 50% 100%,rgba(245,197,24,.14),transparent 70%)}
+.final h2{font-size:clamp(46px,7vw,88px);margin:0 auto 30px;max-width:12ch}
+.final h2 i{color:var(--y)}
+.final p{color:var(--mute);margin:0 0 34px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="final"><div class="wrap">
+  <h2>Que tu carta <i>venda</i> por ti.</h2>
+  <p>Escríbenos al WhatsApp <span style="white-space:nowrap">+57 302 242 7377</span></p>
+  <a class="btn wa" href="#">Quiero mi Carta Viva</a>
+</div></section>
+<footer><div class="wrap"><span>Carta Viva · un producto de SOCIAL</span><span>Hecho en Cartagena de Indias</span></div></footer>
+
+<script>
+{
+const WA = "573022427377";
+const wa = (t) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+const plans = [
+  {n:"Carta Viva", w:"Carta en video, promos y eventos del mes, reseñas en Google y Maps.", s:"1.300.000", m:"129.000"},
+  {n:"Carta + Fidelización", w:"Todo lo de Carta Viva más base de datos y WhatsApp de cumpleaños e invitación mensual.", s:"2.200.000", m:"218.000"},
+  {n:"Carta Viva Pro", w:"Carta, fidelización y bot de WhatsApp que reserva y responde. Todo junto.", s:"2.900.000", m:"299.000", pro:true},
+  {n:"Hotel", w:"Habitaciones y experiencias en video, para huéspedes y agencias.", s:"1.800.000", m:"190.000"}
+];
+document.getElementById("plans").innerHTML = plans.map(p => `
+  <div class="plan${p.pro ? " pro" : ""}">
+    ${p.pro ? '<span class="tag">Recomendado</span>' : ""}
+    <h3>${p.n}</h3>
+    <p class="what">${p.w}</p>
+    <div class="price"><b>$${p.s}</b><span>montaje · luego $${p.m}/mes</span></div>
+    <a class="btn" href="${wa("Hola, quiero el plan " + p.n + " de Carta Viva")}" target="_blank" rel="noopener">Quiero este</a>
+  </div>`).join("");
+for (const a of document.querySelectorAll("a.wa")) {
+  a.href = wa("Hola, quiero saber más de Carta Viva");
+  a.target = "_blank"; a.rel = "noopener";
+}
+}
+</script>
+</body>
+</html>
