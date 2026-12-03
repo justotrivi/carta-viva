@@ -1,6 +1,6 @@
 /* Carta Viva · Dra. Mayra Carrillo — datos editables (una carta por sede: /mayra-cartagena y /mayra-sincelejo).
    Fuentes: manual de marca (dic 2026), primera carta (nov 2026) e Instagram @mayracarrillo.cartagena.
-   POR CONFIRMAR CON LA CLÍNICA: precios vigentes, promos y jornadas de diciembre, dirección exacta y datos de Sincelejo.
+   Sincelejo: precios de la lista de la clínica (porSede, 3 dic 2026). POR CONFIRMAR: precios de Cartagena, promos y jornadas de diciembre, dirección exacta y datos de Sincelejo.
    img: foto en /mayra/f/ (fotos del manual de marca; cambiar por fotos reales del consultorio).
    precio: '' = "Valor según tu valoración". solo: ['cartagena'] si algo no aplica en todas las sedes. */
 window.MC = {
@@ -52,8 +52,35 @@ window.MC = {
     { id: 'corp', c: 'Corporal', n: 'Procedimientos corporales estéticos', s: 'Corporal', k: ['cuerpo', 'abdomen', 'celulitis'],
       d: 'Tratamientos corporales con tecnología de última generación, según tus objetivos.' },
     { id: 'ases', c: 'Bienestar', n: 'Asesoría en bienestar y prevención', s: 'Prevención', k: ['bienestar', 'prevencion', 'protector', 'bloqueador'],
-      d: 'Cómo cuidar tu piel todos los días: protección solar, rutina y hábitos para prevenir.' }
+      d: 'Cómo cuidar tu piel todos los días: protección solar, rutina y hábitos para prevenir.' },
+    { id: 'bio', c: 'Facial', n: 'Bioestimuladores', s: 'Colágeno propio', img: 'cuello', solo: ['sincelejo'], k: ['bioestimul', 'sculptra', 'radiesse', 'colageno'],
+      d: 'Estimulan a tu piel para que produzca su propio colágeno y gane firmeza de forma progresiva y natural.' },
+    { id: 'boost', c: 'Facial', n: 'Skinboosters', s: 'Hidratación profunda', img: 'serum', solo: ['sincelejo'], k: ['skinbooster', 'skinvive', 'nctf', 'ojera', 'hidratacion profunda'],
+      d: 'Hidratación desde adentro para una piel más luminosa, suave y con mejor calidad.' }
   ],
+  /* Precios por sede (fuente: lista de precios de la clínica, DERMATOLOGICA.xlsx, 3 dic 2026).
+     Reemplazan precio/paquetes del tratamiento y agregan "lista": [servicio, valor, nota]. Valor '' = se cotiza en la valoración. */
+  porSede: {
+    sincelejo: {
+      val: { precio: 'Primera vez $230.000', lista: [['Consulta de primera vez (particular)', 230000], ['Control a 1 mes', 70000], ['Control de 2 a 3 meses', 120000], ['Control de 4 a 6 meses', 170000]] },
+      clin: { lista: [['Resección de lesiones', ''], ['Resección de tumor', ''], ['Infiltración con medicamento', ''], ['Biopsia de piel', ''], ['Cauterización de lesiones', ''], ['Lobuloplastia', 500000, 'Por oreja']] },
+      tox: { precio: 'Desde $840.000', lista: [['Toxina baby', 840000], ['Toxina mujer', 980000, 'Retoque a los 20 días'], ['Toxina hombre', 1200000, 'Retoque a los 20 días']] },
+      fill: { precio: 'Desde $800.000', lista: [['Ácido hialurónico mentón', '$800.000 / $1.000.000'], ['Perfilamiento e hidratación', 1200000], ['Ácido hialurónico volumen', 1300000], ['Rinomodelación', 1300000]] },
+      bio: { precio: 'Desde $2.000.000', lista: [['Radiesse', 2000000], ['Sculptra', 2500000]] },
+      boost: { precio: 'Desde $600.000', lista: [['Skinvive', 600000], ['Skinbooster', 700000], ['NCTF ojos', 1500000]] },
+      nano: { precio: 'Desde $1.500.000', lista: [['Nanopore', 1500000, '5 sesiones'], ['Nanopore + O2toderm', 1600000, '5 sesiones'], ['Factor de crecimiento Nanopore', 1700000, '5 sesiones'], ['Nanopore + PDRN', 1800000, '3 sesiones']] },
+      limp: { precio: 'Desde $110.000', lista: [['Limpieza facial estudiantil', 110000], ['Limpieza Fresh Skin', 145000], ['Limpieza Aqua Detox', 165000], ['Limpieza facial Golden', 205000],
+        ['Calm & Repair', 250000], ['Radiance Antiox · efecto glow', 250000], ['Timeless Skin · antiedad', 250000], ['Clear Balance · piel con acné', 250000], ['Hydrash + Cicardia', 295000], ['CO2 facial O2toderm + Hydrash', 295000]] },
+      rejuv: { precio: 'Desde $800.000', lista: [['Paquete estándar', 800000, '4 sesiones'], ['Yoga facial', 1200000, '8 sesiones'], ['Dermazoon cuello, papada y mejilla', 3500000, '3 sesiones'], ['Yoga facial + Dermazoon', 4000000, '8 de yoga y 3 de Dermazoon'], ['Endolifting', '']] },
+      depil: { precio: 'Desde $120.000 la sesión', lista: [['Áreas pequeñas', 120000, 'Paquete $600.000'], ['Bikini Ágata', 180000, 'Paquete $1.030.000'], ['Axilas', 180000, 'Paquete $1.000.000'], ['Bikini Ámbar', 200000, 'Paquete $1.100.000'],
+        ['Bikini Esmeralda', 230000, 'Paquete $1.200.000'], ['Media pierna', 230000, 'Paquete $1.200.000'], ['Barba o rostro', 230000, 'Paquete $1.200.000'], ['Glúteos', 280000, 'Paquete $1.000.000'], ['Piernas completas', 280000, 'Paquete $2.000.000']],
+        nota: 'Valor por sesión. Paquete: 6 sesiones + 2 retoques gratis.' },
+      desp: { precio: 'Desde $1.600.000', lista: [['Colormax axilas', 1600000, '5 sesiones + 5 de peeling'], ['Colormax entrepiernas', 1600000, '5 sesiones + 5 de peeling'], ['Colormax rodillas y codos', 1600000, '5 sesiones + 5 de peeling'], ['Colormax zonas íntimas', 1600000, '5 sesiones + 5 de peeling'], ['Colormax melasma', '']] },
+      lman: { lista: [['Colormax para léntigos', ''], ['Colormax melasma', ''], ['Colormax vascular', ''], ['Colormax para rosácea', ''], ['iBlaze', '']] },
+      lcic: { lista: [['Fixer', ''], ['Fraclight', ''], ['iBlaze', '']] },
+      tensa: { paquetes: [['Brazos', 1000000], ['Abdomen', 1200000], ['Piernas', 1700000]], precio: 'Paquetes desde $1.000.000' }
+    }
+  },
   /* Promos y jornadas: se ocultan solas cuando pasa la fecha "hasta"/"iso". Ejemplos:
      promos: { k: 'Promo de diciembre', h: 'Facial 3 en 1', p: 'Limpieza, hidratación y masaje facial.', precio: '$250.000', antes: '$350.000',
        cond: 'Promoción de diciembre.', hasta: '2026-12-31T23:59:00-05:00', trat: 'f3', solo: ['cartagena'] }

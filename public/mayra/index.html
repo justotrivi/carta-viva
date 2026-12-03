@@ -206,7 +206,9 @@ const store = { get(k){ try { return JSON.parse(localStorage.getItem('mc_' + sed
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const nrm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const cop = n => '$' + Number(n).toLocaleString('es-CO');
-const T = D.tratamientos.filter(x => !x.solo || x.solo.includes(sede));
+const T = D.tratamientos.filter(x => !x.solo || x.solo.includes(sede)).map(x => Object.assign({}, x, ((D.porSede || {})[sede] || {})[x.id]));
+const val = v => v === '' || v == null ? 'Se cotiza en tu valoración' : typeof v === 'number' ? cop(v) : String(v);
+const listaHTML = x => x.lista ? `<div class="tlist" style="margin:8px 0 0">${x.lista.map(([n, v, nt]) => `<div><span>${esc(n)}${nt ? `<small style="display:block;opacity:.65;font-size:11px">${esc(nt)}</small>` : ''}</span><span style="text-align:right;white-space:nowrap;padding-left:10px">${esc(val(v))}</span></div>`).join('')}</div>${x.nota ? `<div style="font-size:11px;opacity:.7;margin-top:6px">${esc(x.nota)}</div>` : ''}` : '';
 const byId = id => T.find(x => x.id === id);
 const vivos = l => l.filter(x => (!x.solo || x.solo.includes(sede)) && (!(x.hasta || x.iso) || new Date(x.hasta || x.iso) > new Date()));
 const waLink = txt => `https://wa.me/${S.wa}?text=${encodeURIComponent(txt)}`;
@@ -265,7 +267,7 @@ function renderList(){
   const cats = D.categorias.filter(c => T.some(x => x.c === c));
   $('#list').innerHTML = cats.map(c => `<div class="lsec">${c}</div>` + T.filter(x => x.c === c).map(x => `<div class="li"><div class="th">${x.img || x.video ? `<img src="/mayra/f/${x.img || x.video}.jpg" alt="">` : '<img class="m" src="/mayra/marca.svg" alt="">'}</div>
     <div style="flex:1"><div class="n">${esc(x.n)}</div><div class="d">${esc(x.d)}</div><div class="price">${esc(x.precio || 'Valor según tu valoración')}</div>
-    ${x.paquetes ? `<div class="tlist" style="margin:8px 0 0">${x.paquetes.map(([n, v]) => `<div><span>${esc(n)}</span><span>${cop(v)}</span></div>`).join('')}</div>` : ''}</div>
+    ${x.paquetes ? `<div class="tlist" style="margin:8px 0 0">${x.paquetes.map(([n, v]) => `<div><span>${esc(n)}</span><span>${cop(v)}</span></div>`).join('')}</div>` : ''}${listaHTML(x)}</div>
     <button class="plus" data-g="${x.id}" aria-label="Guardar">+</button></div>`).join('')).join('');
   $$('#list [data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g)); markSaved();
 }
@@ -377,6 +379,7 @@ function tInfo(x){ const pr = vivos(D.promos).find(p => p.trat === x.id);
   if (x.video) r += '\n\nMíralo explicado en mi video: está de primero en Descubre ✨';
   if (pr) r += `\n\n<b>${esc(pr.k || 'Promoción')}:</b> ${esc(pr.h)}${pr.precio ? ' · <b>' + esc(pr.precio) + '</b>' : ''}${pr.antes ? ' (antes ' + esc(pr.antes) + ')' : ''}.`;
   if (x.paquetes) r += '\n\nPaquetes de 8 sesiones:\n' + x.paquetes.map(([n, v]) => `• ${esc(n)}: ${cop(v)}`).join('\n') + '\n\nEl equipo te confirma las condiciones en tu valoración.';
+  else if (x.lista) r += '\n\nPrecios en la sede ' + esc(S.nombre) + ':\n' + x.lista.map(([n, v, nt]) => `• ${esc(n)}: <b>${esc(val(v))}</b>${nt ? ' (' + esc(nt) + ')' : ''}`).join('\n') + (x.nota ? '\n\n' + esc(x.nota) : '') + '\n\nEl valor final lo confirma la Dra. en tu valoración.';
   else if (!pr) r += `\n\n${x.precio ? esc(x.precio) + '.' : 'El valor depende de lo que la Dra. vea en tu valoración, porque cada piel es distinta.'}`;
   return r; }
 function startBooking(pre){ st = { step: 'trat', b: {} }; if (pre) { st.b.t = pre.n; askDay(); return; }
