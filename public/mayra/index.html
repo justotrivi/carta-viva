@@ -286,26 +286,21 @@ function renderPromos(){
     + `<div class="card" style="margin-top:18px"><div class="k">Sede ${esc(S.nombre)}</div><h3>${esc(S.direccion)}</h3><p>${esc(S.horario)}</p><a class="btn w" href="${waLink('Hola, quiero información de la sede ' + S.nombre)}" target="_blank" rel="noopener">WhatsApp · ${esc(S.waTxt)}</a><button class="btn l" onclick="openChat()">Preguntarle a Perla</button></div>`;
 }
 function renderGlow(){
-  const G = D.glow, yo = store.get('glow');
-  $('#glow').innerHTML = `<div class="k">Programa de fidelización</div><h1>${esc(G.nombre)}</h1><div class="sub">El programa de la Dra. Mayra: cada cita suma y tu piel gana.</div>
-    <div class="glow">${markImg()}<div class="k" style="color:#C9B48A">${G.niveles.map(n => n[1]).join(' · ')}</div><div class="t">${yo ? esc(yo.n) : 'Únete y suma'}</div>
-    <p>${yo ? 'Inscripción enviada ✓ Tus ' + G.bienvenida + ' puntos de bienvenida se activan en tu próxima cita.' : G.bienvenida + ' puntos de bienvenida al unirte.'}</p></div>
+  // GLOW POINTS real: inscripción y tarjeta en la plataforma Carta Viva (una sola tarjeta para las dos sedes)
+  const G = D.glow, GS = 'mayra-glow';
+  let tok = null; try { tok = localStorage.getItem('cv:card:' + GS); } catch (e) {}
+  const yo = !!tok;
+  $('#glow').innerHTML = `<div class="k">Programa de fidelización</div><h1>${esc(G.nombre)}</h1><div class="sub">El programa de la Dra. Mayra: cada tratamiento suma puntos y tu piel gana.</div>
+    <div class="glow">${markImg()}<div class="k" style="color:#C9B48A">${G.niveles.map(n => n[1]).join(' · ')}</div><div class="t">${yo ? 'Tu tarjeta' : 'Únete y suma'}</div>
+    <p>${yo ? 'Ya eres parte de ' + esc(G.nombre) + '. Ábrela para ver tus puntos y mostrar tu código en recepción.' : G.bienvenida + ' puntos de bienvenida al unirte. Sirve en Cartagena y en Sincelejo.'}</p></div>
+    <div class="card"><div class="k">Así funciona</div>
+      <div class="tier"><div class="ic" style="background:#BDB4A1">1</div><div style="font-size:13px">Te inscribes gratis en un minuto y recibes ${G.bienvenida} puntos.</div></div>
+      <div class="tier"><div class="ic" style="background:#988264">2</div><div style="font-size:13px">En cada tratamiento muestras tu código en recepción y sumas puntos.</div></div>
+      <div class="tier"><div class="ic" style="background:#3B322B">3</div><div style="font-size:13px">Cambias tus puntos por beneficios y subes de nivel.</div></div></div>
     <div class="card"><div class="k">Niveles</div>${G.niveles.map(t => `<div class="tier"><div class="ic" style="background:${t[3]}">${t[0]}</div><div><div style="font-weight:600;letter-spacing:.12em;font-size:13px">${esc(t[1])}</div><div style="font-size:12.5px;color:var(--mut)">${esc(t[2])}</div></div></div>`).join('')}<div class="legal">${esc(G.nota)}</div></div>
-    ${yo ? `<button class="btn l" id="gref">Invitar a una amiga</button>` : `<div class="card"><div class="k">Únete en un minuto</div>
-    <label class="f"><span>Nombre</span><input id="gn" autocomplete="name" value="${esc(store.get('nombre') || '')}"></label>
-    <label class="f"><span>Celular (WhatsApp)</span><input id="gp" inputmode="tel" autocomplete="tel" value="${esc(store.get('cel') || '')}"></label>
-    <label class="ok"><input type="checkbox" id="g1"><span>Autorizo el tratamiento de mis datos para el programa ${esc(G.nombre)}, según la Ley 1581 de 2012.</span></label>
-    <label class="ok"><input type="checkbox" id="g2"><span>Quiero recibir novedades y promociones por WhatsApp (opcional).</span></label>
-    <div class="err" id="gerr"></div><button class="btn o" id="gjoin">Unirme y confirmar por WhatsApp</button><div class="legal">No pedimos datos de salud.</div></div>`}`;
-  if (yo) { $('#gref').onclick = async () => { const u = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'Mayra Carrillo', text: 'Mira los tratamientos de la Dra. Mayra Carrillo', url: u }); else { await navigator.clipboard.writeText(u); toast('Link copiado'); } } catch (e) {} }; return; }
-  $('#gjoin').onclick = async () => {
-    const n = $('#gn').value.trim(), p = $('#gp').value.replace(/\D/g, '');
-    if (n.length < 2 || p.length < 10 || !$('#g1').checked) { $('#gerr').textContent = 'Escribe tu nombre, un celular de 10 dígitos y autoriza el tratamiento de datos.'; return; }
-    store.set('nombre', n); store.set('cel', p);
-    await guardarSolicitud({ name: n, phone: p, interests: [G.nombre], source: 'glow', note: $('#g2').checked ? 'Acepta promociones por WhatsApp' : 'No acepta promociones' });
-    store.set('glow', { n: n.split(' ')[0] }); renderGlow();
-    window.open(waLink(`Hola, soy ${n}. Quiero unirme a ${G.nombre} (sede ${S.nombre}).`), '_blank');
-  };
+    ${yo ? `<a class="btn o" href="/${GS}/t/${encodeURIComponent(tok)}">Abrir mi tarjeta</a><button class="btn l" id="gref">Invitar a una amiga</button>`
+         : `<a class="btn o" href="/${GS}/tarjeta">Unirme a ${esc(G.nombre)}</a><a class="btn l" href="/${GS}/tarjeta?ya=1">Ya tengo mi tarjeta</a><div class="legal">No pedimos datos de salud.</div>`}`;
+  if (yo) $('#gref').onclick = async () => { const u = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'Mayra Carrillo', text: 'Mira los tratamientos de la Dra. Mayra Carrillo', url: u }); else { await navigator.clipboard.writeText(u); toast('Link copiado'); } } catch (e) {} };
 }
 function renderPlan(){
   const ids = [...plan].filter(byId);

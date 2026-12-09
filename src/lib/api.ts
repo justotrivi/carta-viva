@@ -52,6 +52,16 @@ export type Config = {
   mode?: "restaurante" | "tienda"; search_hint?: string;
   art?: "pizza"; feed_categories?: string[]; intro_image?: string;
   builder?: { title: string; intro?: string; base: string; groups: string[] };
+  program?: "sellos" | "puntos"; home_url?: string;
+  points?: PointsCfg;
+};
+export type PointLevel = { name: string; min: number; color?: string; benefits?: string[] };
+export type PointItem = { id: string; title: string; cost: number; desc?: string };
+export type PointsCfg = { per: number; welcome: number; window_days?: number; levels: PointLevel[]; catalog: PointItem[]; provisional?: boolean };
+export type PointsCard = {
+  balance: number; earned_window: number; level: PointLevel | null; next: PointLevel | null; per: number; welcome: number;
+  levels: PointLevel[]; catalog: (PointItem & { can: boolean })[]; provisional: boolean;
+  history: { at: string; kind: "bienvenida" | "compra" | "canje" | "ajuste"; points: number; amount: number | null; concept: string; staff: string | null }[];
 };
 export type Tenant = { id: string; slug: string; name: string; config: Config };
 export type Dish = {
@@ -76,6 +86,7 @@ export type Card = {
   rewards: CardReward[];
   pending_rewards: { id: string; visit: number; title: string; expires_at: string }[];
   history: { at: string; stamps: number; reasons: string[] }[];
+  points?: PointsCard;
 };
 
 // ---------- tarjeta guardada en este celular ----------

@@ -5,6 +5,7 @@ import { clearToken, rpc, saveToken, type Card } from "../lib/api";
 import { REASON, U, W, extras, fecha, fechaCorta, plural, reglas } from "../lib/format";
 import { useMenu } from "../lib/useTenant";
 import { BySocial, Loading, Logo, Missing, Modal, Stamps } from "../components/ui";
+import PointsCardView from "./CardPoints";
 
 export default function CardPage() {
   const { slug = "", token = "" } = useParams();
@@ -41,6 +42,7 @@ export default function CardPage() {
   if (!card) return <Missing text="Sin conexión" />;
 
   const t = menu.tenant, c = t.config;
+  if (card.points) return <PointsCardView t={t} card={card} token={token} help={help} setHelp={setHelp} />;
   const giftVisits = c.rewards.map((r) => r.visit);
   const next = card.rewards.find((r) => r.visit > card.stamps);
   const faltan = next ? next.visit - card.stamps : 0;
@@ -161,7 +163,7 @@ export default function CardPage() {
   );
 }
 
-function QrModal({ open, onClose, token, code, who }: { open: boolean; onClose: () => void; token: string; code: string; who: string }) {
+export function QrModal({ open, onClose, token, code, who }: { open: boolean; onClose: () => void; token: string; code: string; who: string }) {
   const [img, setImg] = useState("");
   const [left, setLeft] = useState(60);
   const [err, setErr] = useState(false);
@@ -187,7 +189,7 @@ function QrModal({ open, onClose, token, code, who }: { open: boolean; onClose: 
       <div className="lbl center">Muéstralo {who}</div>
       <div className="qr">{img ? <img src={img} alt="Código QR" /> : <span className="lbl pulse">Generando</span>}</div>
       <div className="title-xl center">{code}</div>
-      <div className="center muted small">{err ? `Sin conexión: dile tu código ${who === "en caja" ? "a la caja" : "al mesero"}.` : `El código cambia en ${Math.max(0, left)} s`}</div>
+      <div className="center muted small">{err ? `Sin conexión: dile tu código ${who === "en caja" ? "a la caja" : who === "en recepción" ? "a recepción" : "al mesero"}.` : `El código cambia en ${Math.max(0, left)} s`}</div>
       <button className="btn" onClick={onClose}>Listo</button>
     </Modal>
   );

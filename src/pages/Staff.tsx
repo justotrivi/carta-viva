@@ -4,8 +4,9 @@ import { rpc, type Card, type Config } from "../lib/api";
 import { U, cop, hora } from "../lib/format";
 import { useMenu } from "../lib/useTenant";
 import { BySocial, Loading, Logo, Missing, Modal, Stamps } from "../components/ui";
+import PointsDesk from "./StaffPoints";
 
-type Sess = { session: string; name: string; exp: number };
+export type Sess = { session: string; name: string; exp: number };
 const SKEY = (s: string) => `cv:staff:${s}`;
 
 export default function Staff() {
@@ -25,14 +26,15 @@ export default function Staff() {
   return (
     <div className="page narrow staff">
       <div className="center" style={{ margin: "10px 0 18px" }}><Logo tenant={menu.tenant} size="sm" /></div>
-      {sess ? <Desk slug={slug} sess={sess} onLogout={logout} min={menu.tenant.config.min_amount} gifts={menu.tenant.config.rewards.map((r) => r.visit)} cfg={menu.tenant.config} />
-            : <Login tienda={menu.tenant.config.mode === "tienda"} slug={slug} onIn={(s) => { localStorage.setItem(SKEY(slug), JSON.stringify(s)); setSess(s); }} />}
+      {sess && menu.tenant.config.program === "puntos" ? <PointsDesk sess={sess} onLogout={logout} cfg={menu.tenant.config} />
+        : sess ? <Desk slug={slug} sess={sess} onLogout={logout} min={menu.tenant.config.min_amount} gifts={menu.tenant.config.rewards.map((r) => r.visit)} cfg={menu.tenant.config} />
+            : <Login tienda={menu.tenant.config.mode === "tienda"} recepcion={menu.tenant.config.program === "puntos"} slug={slug} onIn={(s) => { localStorage.setItem(SKEY(slug), JSON.stringify(s)); setSess(s); }} />}
       <BySocial />
     </div>
   );
 }
 
-function Login({ slug, onIn, tienda }: { slug: string; onIn: (s: Sess) => void; tienda: boolean }) {
+function Login({ slug, onIn, tienda, recepcion }: { slug: string; onIn: (s: Sess) => void; tienda: boolean; recepcion?: boolean }) {
   const [name, setName] = useState("");
   const [pin, setPin] = useState("");
   const [err, setErr] = useState("");
@@ -46,9 +48,9 @@ function Login({ slug, onIn, tienda }: { slug: string; onIn: (s: Sess) => void; 
         onIn({ session: r.session, name: r.name, exp: Date.now() + 12 * 3600e3 });
       } catch { setErr("Sin conexión."); } finally { setBusy(false); }
     }}>
-      <div className="lbl">{tienda ? "Pantalla de caja" : "Pantalla del mesero"}</div>
+      <div className="lbl">{recepcion ? "Pantalla de recepción" : tienda ? "Pantalla de caja" : "Pantalla del mesero"}</div>
       <h1 className="title-xl">Entrar al turno</h1>
-      <label className="field"><span className="lbl">Tu nombre</span><input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="username" /></label>
+      <label className="field"><span className="lbl">{recepcion ? "Sede (Cartagena o Sincelejo)" : "Tu nombre"}</span><input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="username" /></label>
       <label className="field"><span className="lbl">PIN</span><input value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))} inputMode="numeric" type="password" required autoComplete="current-password" /></label>
       {err && <div className="msg err">{err}</div>}
       <button className="btn" disabled={busy}>Entrar</button>
@@ -212,7 +214,7 @@ function Desk({ slug, sess, onLogout, min, gifts, cfg }: { slug: string; sess: S
   );
 }
 
-function Scanner({ onClose, onCode }: { onClose: () => void; onCode: (c: string) => void }) {
+export function Scanner({ onClose, onCode }: { onClose: () => void; onCode: (c: string) => void }) {
   const ref = useRef<any>(null);
   const [err, setErr] = useState("");
   useEffect(() => {

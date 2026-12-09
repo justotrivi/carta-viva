@@ -6,9 +6,12 @@ import { applyTheme, socialTheme } from "../lib/theme";
 import { Loading, Modal, SocialMark } from "../components/ui";
 import Centro from "./Centro";
 import Biblioteca from "./Biblioteca";
+import ClinicView from "./PanelClinica";
 
-type T = { id: string; slug: string; name: string; active: boolean };
+type T = { id: string; slug: string; name: string; active: boolean; program?: string };
 const TABS = ["Resumen", "Dormidos", "Miembros", "Reseñas", "Meseros", "Carta", "Configuración"] as const;
+const TABS_PUNTOS = ["Resumen", "Citas", "Pacientes", "Dormidas", "Equipo", "Configuración"] as const;
+const tabsFor = (t?: T) => (t?.program === "puntos" ? TABS_PUNTOS : TABS) as readonly string[];
 
 export default function Panel() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -60,7 +63,7 @@ function Dashboard() {
   const [isSuper, setSuper] = useState(false);
   const [isTeam, setTeam] = useState(false);
   const [tid, setTid] = useState<string>(() => localStorage.getItem("cv:panel:tenant") || "");
-  const [tab, setTab] = useState<(typeof TABS)[number] | "Marcas" | "Centro" | "Biblioteca">("Resumen");
+  const [tab, setTab] = useState<string>("Resumen");
 
   const loadTenants = useCallback(async () => {
     const sup = await rpc<boolean>("claim_first_admin");
@@ -91,7 +94,8 @@ function Dashboard() {
               {tenants.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
           )}
-          {cur && <a className="link small" href={`/${cur.slug}`} target="_blank" rel="noreferrer">Ver carta ↗</a>}
+          {cur && cur.program !== "puntos" && <a className="link small" href={`/${cur.slug}`} target="_blank" rel="noreferrer">Ver carta ↗</a>}
+          {cur && cur.program === "puntos" && <a className="link small" href={`/${cur.slug}/mesero`} target="_blank" rel="noreferrer">Pantalla de recepción ↗</a>}
           <button className="link small" onClick={() => supabase.auth.signOut()}>Salir</button>
         </div>
       </header>
@@ -106,7 +110,7 @@ function Dashboard() {
       <nav className="tabs">
         {isTeam && <button className={tab === "Centro" ? "on" : ""} onClick={() => setTab("Centro")}>Centro de control</button>}
         {isTeam && <button className={tab === "Biblioteca" ? "on" : ""} onClick={() => setTab("Biblioteca")}>Biblioteca</button>}
-        {cur && TABS.map((t) => <button key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</button>)}
+        {cur && tabsFor(cur).map((t) => <button key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</button>)}
         {isSuper && <button className={tab === "Marcas" ? "on" : ""} onClick={() => setTab("Marcas")}>Marcas</button>}
       </nav>
 
@@ -114,7 +118,8 @@ function Dashboard() {
         {tab === "Biblioteca" && isTeam ? <Biblioteca dueno={isSuper} />
           : tab === "Centro" && isTeam ? <Centro tenants={tenants} onOpenTenant={(id) => { setTid(id); setTab("Resumen"); }} />
           : tab === "Marcas" && isSuper ? <Brands tenants={tenants} onChange={loadTenants} onOpen={(id) => { setTid(id); setTab("Configuración"); }} />
-          : cur ? <TenantView key={cur.id + tab} t={cur} tab={tab as (typeof TABS)[number]} /> : null}
+          : cur && cur.program === "puntos" ? <ClinicView key={cur.id + tab} t={cur} tab={tabsFor(cur).includes(tab) ? tab : "Resumen"} />
+          : cur ? <TenantView key={cur.id + tab} t={cur} tab={(tabsFor(cur).includes(tab) ? tab : "Resumen") as (typeof TABS)[number]} /> : null}
       </main>
     </div>
   );
@@ -177,7 +182,7 @@ function Summary({ s }: { s: any }) {
   );
 }
 
-const Kpi = ({ l, v, sub }: { l: string; v: any; sub: string }) => (
+export const Kpi = ({ l, v, sub }: { l: string; v: any; sub: string }) => (
   <div className="kpi"><div className="lbl">{l}</div><div className="kpi-v">{v}</div><div className="muted small">{sub}</div></div>
 );
 
@@ -213,12 +218,13 @@ function Dormant({ s, t }: { s: any; t: T }) {
   );
 }
 
-function Members({ t, cfg }: { t: T; cfg: Config }) {
+export function Members({ t, cfg }: { t: T; cfg: Config }) {
+  const pts = cfg.program === "puntos";
   const [rows, setRows] = useState<any[] | null>(null);
   const [q, setQ] = useState("");
   const [detail, setDetail] = useState<any>(null);
   useEffect(() => {
-    supabase.from("members").select("id,code,name,phone,bday_day,bday_month,stamps,total_visits,last_visit_at,created_at")
+    supabase.from("members").select("id,code,name,phone,bday_day,bday_month,stamps,points,total_visits,last_visit_at,created_at")
       .eq("tenant_id", t.id).order("created_at", { ascending: false }).limit(5000)
       .then(({ data }) => setRows(data ?? []));
   }, [t.id]);
@@ -227,8 +233,8 @@ function Members({ t, cfg }: { t: T; cfg: Config }) {
     return (rows ?? []).filter((r) => !s || `${r.name} ${r.code} ${r.phone}`.toLowerCase().includes(s));
   }, [rows, q]);
   function csv() {
-    const head = ["codigo", "nombre", "whatsapp", "cumpleanos", "sellos", "visitas", "ultima_visita", "registro"];
-    const lines = (rows ?? []).map((r) => [r.code, r.name, r.phone, `${r.bday_day}/${r.bday_month}`, r.stamps, r.total_visits, r.last_visit_at ?? "", r.created_at]
+    const head = ["codigo", "nombre", "whatsapp", "cumpleanos", pts ? "puntos" : "sellos", "visitas", "ultima_visita", "registro"];
+    const lines = (rows ?? []).map((r) => [r.code, r.name, r.phone, `${r.bday_day}/${r.bday_month}`, pts ? r.points : r.stamps, r.total_visits, r.last_visit_at ?? "", r.created_at]
       .map((x) => `"${String(x).replace(/"/g, '""')}"`).join(","));
     const blob = new Blob(["﻿" + [head.join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `miembros-${t.slug}.csv`; a.click();
@@ -236,27 +242,33 @@ function Members({ t, cfg }: { t: T; cfg: Config }) {
   if (!rows) return <Loading />;
   return (
     <div>
-      <div className="row-between"><h2 className="title-xl">Miembros · {rows.length}</h2><button className="btn slim ghost" onClick={csv} disabled={!rows.length}>Exportar CSV</button></div>
+      <div className="row-between"><h2 className="title-xl">{pts ? "Pacientes en GLOW POINTS" : "Miembros"} · {rows.length}</h2><button className="btn slim ghost" onClick={csv} disabled={!rows.length}>Exportar CSV</button></div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre, código o WhatsApp" className="search-in" />
-      {rows.length === 0 ? <div className="empty"><div className="title-lg">Aún no hay miembros</div><p className="muted">Se registran desde la carta, en el botón “{cfg.card_name}”.</p></div> : (
+      {rows.length === 0 ? <div className="empty"><div className="title-lg">{pts ? "Aún no hay pacientes inscritas" : "Aún no hay miembros"}</div><p className="muted">Se registran desde la carta, en el botón “{cfg.card_name}”.</p></div> : (
         <table className="tbl">
-          <thead><tr><th>Cliente</th><th>WhatsApp</th><th>Sellos</th><th>Visitas</th><th>Última visita</th></tr></thead>
+          <thead><tr><th>{pts ? "Paciente" : "Cliente"}</th><th>WhatsApp</th><th>{pts ? "Puntos" : "Sellos"}</th><th>{pts ? "Citas" : "Visitas"}</th><th>Última visita</th></tr></thead>
           <tbody>{list.map((r) => (
             <tr key={r.id} className="click" onClick={() => rpc("admin_member_detail", { p_member: r.id }).then(setDetail)}>
               <td>{r.name}<div className="muted tiny">{r.code} · cumple {r.bday_day} {MESES[r.bday_month - 1]}</div></td>
-              <td>{r.phone}</td><td>{r.stamps}/{cfg.card_size}</td><td>{r.total_visits}</td><td>{fechaCorta(r.last_visit_at) || "—"}</td></tr>
+              <td>{r.phone}</td><td>{pts ? (r.points ?? 0).toLocaleString("es-CO") : `${r.stamps}/${cfg.card_size}`}</td><td>{r.total_visits}</td><td>{fechaCorta(r.last_visit_at) || "—"}</td></tr>
           ))}</tbody>
         </table>
       )}
       <Modal open={!!detail} onClose={() => setDetail(null)}>
         {detail && <>
-          <div className="lbl">{detail.code} · Nivel {detail.level.tier?.name}</div>
+          <div className="lbl">{detail.code} · Nivel {detail.points ? detail.points.level?.name : detail.level.tier?.name}</div>
           <div className="title-lg">{detail.name}</div>
+          {detail.points ? <>
+            <p className="small muted">Inscrita desde {fecha(detail.created_at)} · {detail.points.balance.toLocaleString("es-CO")} puntos disponibles · {detail.points.earned_window.toLocaleString("es-CO")} ganados este año</p>
+            <div className="lbl" style={{ marginTop: 12 }}>Historial</div>
+            <div className="hist">{detail.points.history.map((h: any, i: number) => <div key={i}><span>{fechaCorta(h.at)}</span><span>{h.concept}{h.amount ? ` · ${cop(h.amount)}` : ""}{h.staff ? ` · ${h.staff}` : ""} · {h.points > 0 ? "+" : ""}{h.points}</span></div>)}</div>
+          </> : <>
           <p className="small muted">Miembro desde {fecha(detail.created_at)} · {detail.total_visits} visitas · tarjeta #{detail.card_number}</p>
           <div className="lbl" style={{ marginTop: 12 }}>Regalos</div>
           {detail.rewards.map((r: any) => <div key={r.visit} className="small">{r.visit} · {r.title} — {r.status}</div>)}
           <div className="lbl" style={{ marginTop: 12 }}>Historial</div>
           <div className="hist">{detail.history.map((h: any, i: number) => <div key={i}><span>{fechaCorta(h.at)}</span><span>+{h.stamps}</span></div>)}</div>
+          </>}
           <button className="btn ghost" onClick={() => setDetail(null)}>Cerrar</button>
         </>}
       </Modal>
@@ -290,7 +302,8 @@ function Reviews({ t }: { t: T }) {
   );
 }
 
-function StaffAdmin({ t }: { t: T }) {
+export function StaffAdmin({ t }: { t: T }) {
+  const pts = t.program === "puntos";
   const [rows, setRows] = useState<any[]>([]);
   const [name, setName] = useState("");
   const [pin, setPin] = useState("");
@@ -303,8 +316,10 @@ function StaffAdmin({ t }: { t: T }) {
   }
   return (
     <div>
-      <h2 className="title-xl">Meseros</h2>
-      <p className="muted">Cada mesero entra en <b>{location.origin}/{t.slug}/mesero</b> con su nombre y su PIN. Cada sello queda a su nombre.</p>
+      <h2 className="title-xl">{pts ? "Equipo de recepción" : "Meseros"}</h2>
+      <p className="muted">{pts
+        ? <>Recepción entra en <b>{location.origin}/{t.slug}/mesero</b> con el nombre de su sede y su PIN. Cada punto que suma o canjea queda registrado a nombre de esa sede.</>
+        : <>Cada mesero entra en <b>{location.origin}/{t.slug}/mesero</b> con su nombre y su PIN. Cada sello queda a su nombre.</>}</p>
       <form className="row-form" onSubmit={(e) => { e.preventDefault(); save({ p_name: name, p_pin: pin }).then(() => { setName(""); setPin(""); }); }}>
         <input placeholder="Nombre" value={name} onChange={(e) => setName(e.target.value)} required />
         <input placeholder="PIN de 4 números" value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))} inputMode="numeric" required />
@@ -414,7 +429,7 @@ function MenuAdmin({ t }: { t: T }) {
   );
 }
 
-function alertish(t: string) {
+export function alertish(t: string) {
   const d = document.createElement("div"); d.className = "toast"; d.textContent = t;
   document.body.appendChild(d); setTimeout(() => d.remove(), 3500);
 }
