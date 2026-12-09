@@ -6,12 +6,12 @@ import { applyTheme, socialTheme } from "../lib/theme";
 import { Loading, Modal, SocialMark } from "../components/ui";
 import Centro from "./Centro";
 import Biblioteca from "./Biblioteca";
-import ClinicView from "./PanelClinica";
+import ClinicView, { ReservasView } from "./PanelClinica";
 
-type T = { id: string; slug: string; name: string; active: boolean; program?: string };
+type T = { id: string; slug: string; name: string; active: boolean; program?: string; reservas?: boolean };
 const TABS = ["Resumen", "Dormidos", "Miembros", "Reseñas", "Meseros", "Carta", "Configuración"] as const;
 const TABS_PUNTOS = ["Resumen", "Citas", "Pacientes", "Dormidas", "Equipo", "Configuración"] as const;
-const tabsFor = (t?: T) => (t?.program === "puntos" ? TABS_PUNTOS : TABS) as readonly string[];
+const tabsFor = (t?: T) => (t?.program === "puntos" ? TABS_PUNTOS : t?.reservas ? ["Resumen", "Reservas", ...TABS.slice(1)] : TABS) as readonly string[];
 
 export default function Panel() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -119,6 +119,7 @@ function Dashboard() {
           : tab === "Centro" && isTeam ? <Centro tenants={tenants} onOpenTenant={(id) => { setTid(id); setTab("Resumen"); }} />
           : tab === "Marcas" && isSuper ? <Brands tenants={tenants} onChange={loadTenants} onOpen={(id) => { setTid(id); setTab("Configuración"); }} />
           : cur && cur.program === "puntos" ? <ClinicView key={cur.id + tab} t={cur} tab={tabsFor(cur).includes(tab) ? tab : "Resumen"} />
+          : cur && tab === "Reservas" && cur.reservas ? <ReservasView t={cur} />
           : cur ? <TenantView key={cur.id + tab} t={cur} tab={(tabsFor(cur).includes(tab) ? tab : "Resumen") as (typeof TABS)[number]} /> : null}
       </main>
     </div>

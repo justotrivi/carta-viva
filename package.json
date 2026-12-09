@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node tools/mayra-seo.mjs",
+    "build": "tsc -b && vite build && node tools/mayra-seo.mjs && node tools/marcas.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

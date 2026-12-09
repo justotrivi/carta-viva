@@ -52,7 +52,7 @@ export type Config = {
   mode?: "restaurante" | "tienda"; search_hint?: string;
   art?: "pizza"; feed_categories?: string[]; intro_image?: string;
   builder?: { title: string; intro?: string; base: string; groups: string[] };
-  program?: "sellos" | "puntos"; home_url?: string;
+  program?: "sellos" | "puntos"; home_url?: string; reservas?: boolean; hours?: string;
   points?: PointsCfg;
 };
 export type PointLevel = { name: string; min: number; color?: string; benefits?: string[] };

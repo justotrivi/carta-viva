@@ -9,6 +9,18 @@ type T = { id: string; slug: string; name: string; active: boolean; program?: st
 const ESTADO: Record<string, string> = {
   nueva: "Nueva", contactada: "Contactada", agendada: "Agendada en Hermess", asistio: "Asistió", no_asistio: "No asistió", descartada: "Descartada",
 };
+const ESTADO_RES: Record<string, string> = {
+  nueva: "Nueva", contactada: "Contactada", agendada: "Confirmada", asistio: "Llegó", no_asistio: "No llegó", descartada: "Cancelada",
+};
+
+// Reservas de un restaurante (mismo registro que las citas de la clínica)
+export function ReservasView({ t }: { t: T }) {
+  const [rows, setRows] = useState<any[] | null>(null);
+  const load = useCallback(() => rpc("tenant_bookings", { p_tenant: t.id }).then(setRows), [t.id]);
+  useEffect(() => { load(); }, [load]);
+  if (!rows) return <Loading />;
+  return <Citas rows={rows} onChange={load} reservas brand={t.name} />;
+}
 
 // Panel del cliente de salud y estética: solicitudes de cita de sus sedes + programa de puntos
 export default function ClinicView({ t, tab }: { t: T; tab: string }) {
@@ -76,7 +88,8 @@ function Resumen({ s, citas, cfg }: { s: any; citas: any[]; cfg: Config }) {
   );
 }
 
-function Citas({ rows, onChange }: { rows: any[]; onChange: () => void }) {
+function Citas({ rows, onChange, reservas, brand }: { rows: any[]; onChange: () => void; reservas?: boolean; brand?: string }) {
+  const EST = reservas ? ESTADO_RES : ESTADO;
   const [sede, setSede] = useState("");
   const [estado, setEstado] = useState("nueva");
   const [busy, setBusy] = useState("");
@@ -86,15 +99,19 @@ function Citas({ rows, onChange }: { rows: any[]; onChange: () => void }) {
     setBusy(id);
     try { await rpc("tenant_booking_status", { p_id: id, p_status: st }); await onChange(); } finally { setBusy(""); }
   }
-  const msg = (r: any) => `Hola ${r.name.split(" ")[0]}, te escribimos de la clínica de la Dra. Mayra Carrillo, sede ${r.sede}. Recibimos tu solicitud${r.interests?.length ? ` para ${r.interests.join(", ")}` : ""}. ¿Te sirve este horario: `;
+  const msg = (r: any) => reservas
+    ? `Hola ${r.name.split(" ")[0]}, te escribimos de ${brand}. Recibimos tu reserva${r.interests?.length ? ` para ${r.interests.join(", ")}` : ""}${r.slot ? ` el ${r.slot}` : ""}. `
+    : `Hola ${r.name.split(" ")[0]}, te escribimos de la clínica de la Dra. Mayra Carrillo, sede ${r.sede}. Recibimos tu solicitud${r.interests?.length ? ` para ${r.interests.join(", ")}` : ""}. ¿Te sirve este horario: `;
   return (
     <div>
-      <h2 className="title-xl">Solicitudes de cita</h2>
-      <p className="muted">Llegan desde la carta y desde Perla. Escríbele a la paciente, dale un horario libre de Hermess y, cuando confirme, regístrala en Hermess y márcala como <b>Agendada en Hermess</b>. Así ninguna se pierde ni se registra dos veces.</p>
+      <h2 className="title-xl">{reservas ? "Reservas" : "Solicitudes de cita"}</h2>
+      {reservas
+        ? <p className="muted">Llegan desde la carta. Escríbele al cliente por WhatsApp, confírmale la mesa y márcala como <b>Confirmada</b>. El día de la reserva márcala como <b>Llegó</b> o <b>No llegó</b>.</p>
+        : <p className="muted">Llegan desde la carta y desde Perla. Escríbele a la paciente, dale un horario libre de Hermess y, cuando confirme, regístrala en Hermess y márcala como <b>Agendada en Hermess</b>. Así ninguna se pierde ni se registra dos veces.</p>}
       <div className="seg" style={{ margin: "14px 0" }}>
         {["nueva", "contactada", "agendada", ""].map((e) => (
           <button key={e} className={estado === e ? "on" : ""} onClick={() => setEstado(e)}>
-            {e ? ESTADO[e] : "Todas"} {e && `(${rows.filter((r) => r.status === e && (!sede || r.sede === sede)).length})`}
+            {e ? EST[e] : "Todas"} {e && `(${rows.filter((r) => r.status === e && (!sede || r.sede === sede)).length})`}
           </button>
         ))}
       </div>
@@ -104,17 +121,17 @@ function Citas({ rows, onChange }: { rows: any[]; onChange: () => void }) {
           {sedes.map((s) => <button key={s} className={sede === s ? "on" : ""} onClick={() => setSede(s)}>{s}</button>)}
         </div>
       )}
-      {list.length === 0 ? <div className="empty"><div className="title-lg">Nada por aquí</div><p className="muted">{estado === "nueva" ? "No hay solicitudes nuevas. Todo al día." : "No hay solicitudes en este estado."}</p></div> : (
+      {list.length === 0 ? <div className="empty"><div className="title-lg">Nada por aquí</div><p className="muted">{estado === "nueva" ? `No hay ${reservas ? "reservas" : "solicitudes"} nuevas. Todo al día.` : `No hay ${reservas ? "reservas" : "solicitudes"} en este estado.`}</p></div> : (
         <table className="tbl">
-          <thead><tr><th>Llegó</th><th>Paciente</th><th>Quiere</th><th>Sede</th><th>Estado</th><th></th></tr></thead>
+          <thead><tr><th>Llegó</th><th>{reservas ? "Cliente" : "Paciente"}</th><th>{reservas ? "Reserva" : "Quiere"}</th>{!reservas && <th>Sede</th>}<th>Estado</th><th></th></tr></thead>
           <tbody>{list.map((r) => (
             <tr key={r.id}>
               <td>{fechaCorta(r.created_at)}<div className="muted tiny">{hora(r.created_at)} · {r.source === "perla" ? "Perla" : "Carta"}</div></td>
               <td>{r.name}<div className="muted tiny">{r.phone}</div></td>
-              <td>{r.interests?.join(", ") || "Valoración"}<div className="muted tiny">{r.slot}</div></td>
-              <td>{r.sede}</td>
+              <td>{reservas ? r.slot : r.interests?.join(", ") || "Valoración"}<div className="muted tiny">{reservas ? [r.interests?.join(", "), r.note].filter(Boolean).join(" · ") : r.slot}</div></td>
+              {!reservas && <td>{r.sede}</td>}
               <td><select value={r.status} disabled={busy === r.id} onChange={(e) => set(r.id, e.target.value)}>
-                {Object.entries(ESTADO).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
+                {Object.entries(EST).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td>
               <td><a className="btn slim ghost" href={waLink(r.phone, msg(r))} target="_blank" rel="noreferrer"
                 onClick={() => r.status === "nueva" && set(r.id, "contactada")}>WhatsApp</a></td>
             </tr>

@@ -1,3 +1,4 @@
+import Reserva from "../components/Reserva";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { rpc, savedToken, type Card, type Config, type Dish, type Menu as MenuT } from "../lib/api";
@@ -18,7 +19,7 @@ export default function Menu() {
   const [sp] = useSearchParams();
   const mesa = sp.get("mesa") || "";
   const { menu, state } = useMenu(slug);
-  const [page, setPage] = useState<Page>(() => (sp.get("ver") === "tarjeta" ? "tarjeta" : "feed"));
+  const [page, setPage] = useState<Page>(() => (sp.get("ver") === "tarjeta" ? "tarjeta" : sp.get("ver") === "reservar" ? "hoy" : "feed"));
   const [splash, setSplash] = useState(() => { try { return !sessionStorage.getItem(`cv:in:${slug}`); } catch { return true; } });
   const [sheet, setSheet] = useState<React.ReactNode>(null);
   const [toast, setToast] = useState("");
@@ -67,7 +68,7 @@ export default function Menu() {
       <div className="cv-wrap">
         {page === "feed" && <Feed items={items} c={c} mesa={mesa} name={t.name} onAdd={add} onOpen={open} byName={byName} active={!splash} onBuild={openBuilder} />}
         {page === "list" && <List menu={menu} c={c} items={items} onAdd={add} onOpen={open} onBuild={openBuilder} />}
-        {page === "hoy" && <Hoy c={c} name={t.name} onOpen={(n) => { const x = byName(n); if (x) open(x); }} />}
+        {page === "hoy" && <Hoy slug={slug} c={c} name={t.name} onOpen={(n) => { const x = byName(n); if (x) open(x); }} />}
         {page === "tarjeta" && <Tarjeta slug={slug} c={c} />}
         {page === "mesa" && <Mesa slug={slug} c={c} mesa={mesa} items={allItems} order={order} setOrder={setOrder} setSheet={setSheet} />}
       </div>
@@ -236,11 +237,12 @@ function List({ menu, c, items, onAdd, onOpen, onBuild }: { menu: MenuT; c: Conf
   );
 }
 
-function Hoy({ c, name, onOpen }: { c: Config; name: string; onOpen: (dish: string) => void }) {
+function Hoy({ slug, c, name, onOpen }: { slug: string; c: Config; name: string; onOpen: (dish: string) => void }) {
   return (
     <section className="cv-page">
       <h1 className="cv-h1">Hoy en {name}</h1>
       <div className="cv-sub">Lo que no te puedes perder</div>
+      {c.reservas && <Reserva slug={slug} c={c} name={name} />}
       {(c.today || []).map((h, i) => (
         <div key={i} className="cv-card">
           {h.img && <img className="ph" src={h.img} alt="" />}
@@ -249,7 +251,7 @@ function Hoy({ c, name, onOpen }: { c: Config; name: string; onOpen: (dish: stri
           {h.dish && <button className="cv-btn" onClick={() => onOpen(h.dish!)}>Ver el {W(c).item}</button>}
         </div>
       ))}
-      {c.reservations_url && (
+      {c.reservations_url && !c.reservas && (
         <div className="cv-card"><div className="k">Reservas</div><h3>{c.reservations_label ? "Escríbenos" : "¿Vuelves con más gente?"}</h3><p>{c.reservations_label ? "Pedidos y preguntas por WhatsApp." : "Reserva por WhatsApp en un mensaje."}</p>
           <a className="cv-btn" href={c.reservations_url} target="_blank" rel="noreferrer">{c.reservations_label || "Reservar por WhatsApp"}</a></div>
       )}

@@ -12,6 +12,11 @@
           "value": ".*mayracarrillo.*"
         }
       ]
+    },
+    {
+      "source": "/epoca-cafe",
+      "destination": "/epocacafe",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -166,16 +171,20 @@
       "destination": "/elbaluarte/index.html"
     },
     {
-      "source": "/epoca-cafe",
-      "destination": "/epoca-cafe/index.html"
-    },
-    {
       "source": "/baluarte-carta",
       "destination": "/baluarte-carta/index.html"
     },
     {
       "source": "/carta-baluarte",
       "destination": "/baluarte-carta/index.html"
+    },
+    {
+      "source": "/epocacafe",
+      "destination": "/app-epocacafe.html"
+    },
+    {
+      "source": "/epocacafe/:path*",
+      "destination": "/app-epocacafe.html"
     },
     {
       "source": "/(.*)",
