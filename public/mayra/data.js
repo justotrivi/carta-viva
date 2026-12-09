@@ -1,6 +1,6 @@
 /* Carta Viva · Dra. Mayra Carrillo — datos editables (una carta por sede: /mayra-cartagena y /mayra-sincelejo).
    Fuentes: manual de marca (dic 2026), primera carta (nov 2026) e Instagram @mayracarrillo.cartagena.
-   Sincelejo: precios de la lista de la clínica (porSede, 3 dic 2026). POR CONFIRMAR: precios de Cartagena, promos y jornadas de diciembre, dirección exacta y datos de Sincelejo.
+   Sincelejo: precios de la lista de la clínica (porSede, 3 dic 2026). Datos de Sincelejo y dirección de Cartagena confirmados por la clínica (9 dic 2026). Sin promos ni jornadas por ahora. POR CONFIRMAR: precios vigentes de Cartagena.
    img: foto en /mayra/f/ (fotos del manual de marca; cambiar por fotos reales del consultorio).
    precio: '' = "Valor según tu valoración". solo: ['cartagena'] si algo no aplica en todas las sedes. */
 window.MC = {
@@ -13,8 +13,10 @@ window.MC = {
     cartagena: { nombre: 'Cartagena', clientId: '348fa600-02eb-497b-90f8-4845ba1c74ae', wa: '573105062066', waTxt: '310 506 2066',
       direccion: 'Centro Comercial La Plazuela, Local 19', ciudad: 'Cartagena',
       mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Centro Comercial La Plazuela Local 19 Cartagena'), horario: 'Atención con cita previa' },
-    sincelejo: { nombre: 'Sincelejo', clientId: '6b84c375-412c-49af-ac1f-1b0793b75bb7', wa: '573105062066', waTxt: '310 506 2066',
-      direccion: 'Sede Sincelejo', ciudad: 'Sincelejo', mapa: '', horario: 'Atención con cita previa' }
+    sincelejo: { nombre: 'Sincelejo', clientId: '6b84c375-412c-49af-ac1f-1b0793b75bb7', wa: '573015344736', waTxt: '301 534 4736',
+      direccion: 'Transversal 28B #25-38, Barrio El Socorro', ciudad: 'Sincelejo',
+      mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Transversal 28B 25-38 El Socorro Sincelejo Sucre'),
+      horario: 'Lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 p. m. a 6:00 p. m. · Sábados de 8:00 a. m. a 12:00 m.' }
   },
   categorias: ['Consulta', 'Facial', 'Láser', 'Piel', 'Corporal', 'Bienestar'],
   tratamientos: [
