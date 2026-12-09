@@ -18,7 +18,7 @@ export function useMenu(slug: string | undefined) {
         cache.set(slug, m);
         setMenu(m);
         applyTheme(m.tenant.config);
-        document.title = `${m.tenant.name} · Carta`;
+        document.title = m.tenant.config.program === "puntos" ? `${m.tenant.name} · ${m.tenant.config.card_name}` : `${m.tenant.name} · Carta`;
         setState("ok");
       })
       .catch(() => alive && setState(cache.has(slug) ? "ok" : "error"));

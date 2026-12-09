@@ -3,10 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mayra Carrillo · Dermatología Clínica & Estética</title>
-<meta name="description" content="Lo hacemos por tu piel. Tratamientos, promociones, GLOW POINTS y citas con la Dra. Mayra Carrillo.">
+<!--SEO-->
+<title>Dra. Mayra Carrillo | Dermatología y Medicina Estética en Cartagena</title>
+<meta name="description" content="Clínica de dermatología clínica y estética de la Dra. Mayra Carrillo en Cartagena (CC La Plazuela). Tratamientos faciales, corporales y de rejuvenecimiento, con valoración. Mira precios y agenda tu cita.">
+<link rel="canonical" href="https://mayracarrillodermactg.vercel.app/">
 <meta name="theme-color" content="#E6E2DA">
-<link rel="icon" href="/mayra/marca.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/mayra/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="/mayra/marca.svg">
+<link rel="apple-touch-icon" href="/mayra/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Dra. Mayra Carrillo">
+<meta property="og:url" content="https://mayracarrillodermactg.vercel.app/">
+<meta property="og:title" content="Dra. Mayra Carrillo | Dermatología Clínica &amp; Estética · Cartagena">
+<meta property="og:description" content="Clínica de dermatología clínica y estética de la Dra. Mayra Carrillo en Cartagena (CC La Plazuela). Tratamientos faciales, corporales y de rejuvenecimiento, con valoración. Mira precios y agenda tu cita.">
+<meta property="og:image" content="https://mayracarrillodermactg.vercel.app/mayra/og-cartagena.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dra. Mayra Carrillo · Dermatología Clínica & Estética · Sede Cartagena">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dra. Mayra Carrillo | Dermatología Clínica &amp; Estética · Cartagena">
+<meta name="twitter:description" content="Clínica de dermatología clínica y estética de la Dra. Mayra Carrillo en Cartagena (CC La Plazuela). Tratamientos faciales, corporales y de rejuvenecimiento, con valoración. Mira precios y agenda tu cita.">
+<meta name="twitter:image" content="https://mayracarrillodermactg.vercel.app/mayra/og-cartagena.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Dra. Mayra Carrillo · Dermatología Clínica & Estética · Sede Cartagena","medicalSpecialty":"Dermatology","url":"https://mayracarrillodermactg.vercel.app/","image":"https://mayracarrillodermactg.vercel.app/mayra/og-cartagena.jpg","logo":"https://mayracarrillodermactg.vercel.app/mayra/icon-192.png","telephone":"+57 310 506 2066","address":{"@type":"PostalAddress","streetAddress":"Centro Comercial La Plazuela, Local 19","addressLocality":"Cartagena","addressRegion":"Bolívar","addressCountry":"CO"},"sameAs":["https://www.instagram.com/mayracarrillo.cartagena/"]}</script>
+<!--/SEO-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -222,7 +242,7 @@ const markImg = () => '<img class="m" src="/mayra/marca.svg" alt="">';
 
 $('#lema').textContent = D.lema; $('#mision').textContent = D.mision;
 $('#introSede').textContent = 'Sede ' + S.nombre; $('#sedeTag').textContent = 'Sede ' + S.nombre;
-document.title = 'Mayra Carrillo · ' + S.nombre + ' · Dermatología Clínica & Estética';
+document.title = 'Dra. Mayra Carrillo | Dermatología y Medicina Estética en ' + S.nombre;
 fetch('/mayra/wordmark.svg').then(r => r.text()).then(m => { $('#introLogo').innerHTML = m; $('#topLogo').innerHTML = m; });
 const salir = () => { $('#intro').classList.add('out'); try { sessionStorage.setItem('mc_in_' + sede, '1'); } catch (e) {} playVisible(); };
 $('#introAg').onclick = () => { salir(); agendar(null, 'entrada'); };

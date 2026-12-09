@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/",
@@ -18,10 +20,90 @@
       "has": [
         {
           "type": "host",
+          "value": ".*mayracarrillodermasincelejo.*"
+        }
+      ],
+      "destination": "/mayra/sincelejo.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": ".*mayracarrillo.*"
         }
       ],
       "destination": "/mayra/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillodermasincelejo.*"
+        }
+      ],
+      "destination": "/mayra/robots-sincelejo.txt"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillo.*"
+        }
+      ],
+      "destination": "/mayra/robots-cartagena.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillodermasincelejo.*"
+        }
+      ],
+      "destination": "/mayra/sitemap-sincelejo.xml"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillo.*"
+        }
+      ],
+      "destination": "/mayra/sitemap-cartagena.xml"
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillo.*"
+        }
+      ],
+      "destination": "/mayra/favicon-48.png"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillo.*"
+        }
+      ],
+      "destination": "/mayra/apple-touch-icon.png"
+    },
+    {
+      "source": "/mayra-glow/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*mayracarrillo.*"
+        }
+      ],
+      "destination": "/app-mayra.html"
     },
     {
       "source": "/mayra",
@@ -37,7 +119,7 @@
     },
     {
       "source": "/mayra-sincelejo",
-      "destination": "/mayra/index.html"
+      "destination": "/mayra/sincelejo.html"
     },
     {
       "source": "/mayracarrillodermatologiactg",
@@ -45,7 +127,7 @@
     },
     {
       "source": "/mayracarrillodermatologiasincelejo",
-      "destination": "/mayra/index.html"
+      "destination": "/mayra/sincelejo.html"
     },
     {
       "source": "/cartaviva",
@@ -97,7 +179,45 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/app.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:slug/t/:token",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/:slug/mesero",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/panel",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/alta/:token",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
