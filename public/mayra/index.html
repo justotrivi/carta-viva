@@ -103,6 +103,14 @@ a{color:inherit}
 .card h3{font:400 26px/1.1 'Cormorant Garamond',serif;margin:6px 0}
 .card p{font-size:13.5px;color:#5B4F45;margin-bottom:14px}
 .legal{font-size:11px;color:var(--mut);margin-top:14px;line-height:1.5}
+.pimgs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px 0 14px;scrollbar-width:none}.pimgs::-webkit-scrollbar{display:none}
+.pimgs img{flex:0 0 82%;width:82%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;scroll-snap-align:start;cursor:zoom-in;background:var(--linea)}.pimgs img:only-child{flex-basis:100%;width:100%}
+.pdots{font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin:-8px 0 12px}
+.plist{margin:0 0 14px;border-top:1px solid var(--linea)}.plist div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:13px}
+.plist b{font:500 17px 'Cormorant Garamond',serif;white-space:nowrap}.plist .strike{font-size:12px}
+.ev .evimg{width:100%;border-radius:14px;margin:0 0 10px;cursor:zoom-in;display:block}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(20,16,13,.92);display:none;align-items:center;justify-content:center;padding:18px}#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}#lb button{position:absolute;top:14px;right:16px;color:#fff;font-size:30px;line-height:1;background:none}
 .cd{display:flex;gap:6px;margin:4px 0 14px}.cd div{border:1px solid var(--linea);border-radius:12px;padding:6px 8px;text-align:center;min-width:56px}
 .cd b{display:block;font:500 20px 'Cormorant Garamond',serif}.cd span{font-size:8.5px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
 .tlist{margin:4px 0 14px}.tlist div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px dashed var(--linea)}
@@ -205,6 +213,7 @@ label.f input:focus{border-color:var(--bronce)}
     <button data-p="Plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span>Mi plan</span><span class="cnt" id="cnt" hidden>0</span></button>
   </nav>
 
+  <div id="lb"><button aria-label="Cerrar">×</button><img id="lbImg" alt=""></div>
   <button id="fab" aria-label="Hablar con Perla"><img src="/mayra/f/perla.jpg" alt=""><span class="dot"></span></button>
 
   <div id="chat">
@@ -292,18 +301,23 @@ function renderList(){
   $$('#list [data-g]').forEach(b => b.onclick = () => guardar(b.dataset.g)); markSaved();
 }
 function hasta(iso){ const d = new Date(iso) - new Date(); if (d <= 0) return null; return { d: Math.floor(d / 864e5), h: Math.floor(d / 36e5) % 24, m: Math.floor(d / 6e4) % 60 }; }
+document.addEventListener('click', e => { const b = document.getElementById('lb'); if (b && b.classList.contains('on') && b.contains(e.target)) b.classList.toggle('on', false); });
 function renderPromos(){
   const P = vivos(D.promos), E = vivos(D.eventos);
   $('#promos').innerHTML = P.map(x => { const u = x.hasta && hasta(x.hasta), t = x.trat && byId(x.trat);
-    return `<div class="card"><div class="k">${esc(x.k || 'Promoción')}</div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>
-    ${x.precio ? `<div style="font:500 22px 'Cormorant Garamond',serif;margin-bottom:10px">${esc(x.precio)}${x.antes ? `<span class="strike" style="font-size:15px">${esc(x.antes)}</span>` : ''}</div>` : ''}
+    return `<div class="card"><div class="k">${esc(x.k || 'Promoción')}</div><h3>${esc(x.h)}</h3>
+    ${x.imgs && x.imgs.length ? `<div class="pimgs">${x.imgs.map(i => `<img src="/mayra/f/promo/${esc(i)}.jpg" alt="${esc(x.h)}" loading="lazy" data-zoom>`).join('')}</div>${x.imgs.length > 1 ? `<div class="pdots">Desliza · ${x.imgs.length} piezas</div>` : ''}` : ''}
+    <p>${esc(x.p)}</p>
+    ${x.lista ? `<div class="plist">${x.lista.map(([n, v, a]) => `<div><span>${esc(n)}</span><span><b>${esc(v)}</b>${a ? `<span class="strike">${esc(a)}</span>` : ''}</span></div>`).join('')}</div>`
+      : x.precio ? `<div style="font:500 22px 'Cormorant Garamond',serif;margin-bottom:10px">${esc(x.precio)}${x.antes ? `<span class="strike" style="font-size:15px">${esc(x.antes)}</span>` : ''}</div>` : ''}
     ${t && t.paquetes && x.descuento ? `<div class="tlist">${t.paquetes.map(([n, v]) => `<div><span>${esc(n)}</span><span><span class="strike" style="margin:0 8px 0 0">${cop(v)}</span><b>${cop(v * (1 - x.descuento))}</b></span></div>`).join('')}</div>` : ''}
     ${u ? `<div class="cd"><div><b>${u.d}</b><span>días</span></div><div><b>${u.h}</b><span>horas</span></div><div><b>${u.m}</b><span>min</span></div></div>` : ''}
     <button class="btn" data-agendar="${esc(t ? t.id : x.h)}" data-src="promo">La quiero</button>${x.cond ? `<div class="legal">${esc(x.cond)}</div>` : ''}</div>`; }).join('')
     || `<div class="card"><div class="k">Muy pronto</div><h3>Las novedades de este mes</h3><p>Déjanos tu número y te avisamos primero cuando salgan las promociones de la sede ${esc(S.nombre)}.</p><button class="btn" data-agendar="Avísame de promociones" data-src="avisame">Avísame</button></div>`;
-  $('#eventos').innerHTML = `<div class="k" style="margin:22px 0 4px">Jornadas con la Dra. Mayra</div>` + (E.map(e => `<div class="ev"><div class="dd"><b>${esc(e.d)}</b><span>${esc(e.m)}</span></div><div style="flex:1"><h4>${esc(e.h)}</h4><p>${esc(e.p)}</p><button data-agendar="${esc(e.h + ' · ' + e.d + ' ' + e.m)}" data-src="evento">Apartar mi espacio</button></div></div>`).join('')
+  $('#eventos').innerHTML = `<div class="k" style="margin:22px 0 4px">Jornadas con la Dra. Mayra</div>` + (E.map(e => `<div class="ev"><div class="dd"><b>${esc(e.d)}</b><span>${esc(e.m)}</span></div><div style="flex:1"><h4>${esc(e.h)}</h4>${e.img ? `<img class="evimg" src="/mayra/f/promo/${esc(e.img)}.jpg" alt="${esc(e.h)}" loading="lazy" data-zoom>` : ''}<p>${esc(e.p)}</p><button data-agendar="${esc(e.h + ' · ' + e.d + ' ' + e.m)}" data-src="evento">Apartar mi espacio</button></div></div>`).join('')
     || `<div class="ev"><div class="dd"><b>·</b><span>pronto</span></div><div style="flex:1"><h4>Próxima jornada</h4><p>Las fechas se anuncian pronto. Toca “Avísame” y te escribimos primero.</p><button data-agendar="Avísame de la próxima jornada" data-src="avisame">Avísame</button></div></div>`)
     + `<div class="card" style="margin-top:18px"><div class="k">Sede ${esc(S.nombre)}</div><h3>${esc(S.direccion)}</h3><p>${esc(S.horario)}</p><a class="btn w" href="${waLink('Hola, quiero información de la sede ' + S.nombre)}" target="_blank" rel="noopener">WhatsApp · ${esc(S.waTxt)}</a><button class="btn l" onclick="openChat()">Preguntarle a Perla</button></div>`;
+  $$('#pPromos [data-zoom]').forEach(i => i.onclick = () => { $('#lbImg').src = i.src; $('#lb').classList.add('on'); });
 }
 function renderGlow(){
   // GLOW POINTS real: inscripción y tarjeta en la plataforma Carta Viva (una sola tarjeta para las dos sedes)
