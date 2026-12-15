@@ -183,6 +183,14 @@
       "destination": "/epoca-carta/index.html"
     },
     {
+      "source": "/epoca-cartagena",
+      "destination": "/epoca-carta/index.html"
+    },
+    {
+      "source": "/epoca-barranquilla",
+      "destination": "/epoca-carta/index.html"
+    },
+    {
       "source": "/epocacafe",
       "destination": "/app-epocacafe.html"
     },

@@ -187,3 +187,19 @@ const LINKS = {
 
 /* Portada: cuando llegue el video, ponerlo en PORTADA.video (ruta del mp4). Mientras tanto se usa la foto. */
 const PORTADA = { video: '/epoca-carta/portada.mp4', foto: '/epoca-carta/portada.jpg' };
+
+/* Promociones · solo: ['arzobispado'] o ['plaza59'] para una sola sede; hasta: fecha en que se ocultan solas.
+   Fuente: epocacafe.co (15 dic 2026). Agregar aquí las promos que mande Época. */
+const PROMOS = [
+  { k: 'Navidad en Época', kEn: 'Christmas at Época', h: 'Regala Época', hEn: 'Give Época',
+    p: 'Tarjetas de regalo para usar en las tres casas y café de toda Colombia para llevar a casa.',
+    pEn: 'Gift cards for all three houses and coffee from all over Colombia to take home.',
+    f: W('IMG_9611.jpg', 900), hasta: '2026-12-31',
+    btns: [['Tarjeta de regalo', 'Gift card', 'https://epocacafe.co/products/tarjeta-de-regalo'], ['Café para regalar', 'Coffee to give', 'https://epocacafe.co/collections/all']] },
+];
+
+/* Tarjeta Época: la tarjeta de fidelización de Carta Viva (tenant epocacafe). Regalos tal como están configurados en el panel. */
+const TARJETA = {
+  slug: 'epocacafe', sellos: 10,
+  regalos: [[3, 'Espresso “siempre doble”', 'Espresso “always double”'], [5, 'Latte o cold brew', 'Latte or cold brew'], [7, 'Carrot cake', 'Carrot cake'], [10, 'Café Independencia Blend para llevar', 'Independencia Blend coffee to take home']],
+};

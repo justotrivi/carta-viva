@@ -73,7 +73,7 @@ a{color:inherit}
 .chip.on{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
 
 /* ── Secciones ───────────────────────────── */
-main{padding-bottom:120px}
+main{padding-bottom:150px}
 .sec{padding:34px 18px 8px}
 .sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
 .num{font:600 11px/1 var(--sans);letter-spacing:.2em;color:var(--mustard2)}
@@ -189,7 +189,7 @@ footer .by{margin-top:14px;font-size:10.5px;letter-spacing:.18em;text-transform:
 .addbtn{display:flex;width:calc(100% - 40px);margin:14px 20px 0;height:54px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;font-size:16px;align-items:center;justify-content:space-between;padding:0 20px}
 .hint{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 20px 0}
 
-.fab{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:10px;background:var(--mustard);color:var(--ink);border-radius:99px;padding:13px 20px;font-weight:600;box-shadow:0 10px 28px rgba(20,35,58,.3);white-space:nowrap}
+.fab{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom) + 74px);transform:translate(-50%,260%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:10px;background:var(--mustard);color:var(--ink);border-radius:99px;padding:13px 20px;font-weight:600;box-shadow:0 10px 28px rgba(20,35,58,.3);white-space:nowrap}
 .fab.on{transform:translate(-50%,0)}
 .fab .n{background:var(--ink);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12.5px;padding:0 6px}
 .ped{padding:6px 20px}
@@ -218,6 +218,43 @@ footer .by{margin-top:14px;font-size:10.5px;letter-spacing:.18em;text-transform:
 .mesero .ml div{padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
 .mesero .ml small{display:block;font-size:14px;opacity:.75}
 
+/* Sonido de la portada */
+.sound{position:absolute;z-index:3;right:16px;top:calc(env(safe-area-inset-top) + 64px);display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:rgba(20,35,58,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.35)}
+.sound.on{background:#fff;color:var(--navy)}
+.otra{display:inline-block;margin:-2px 0 12px;font-size:13px;color:#fff;opacity:.85}
+.bar .lang{border-color:rgba(255,255,255,.35)}
+/* Navegación de abajo */
+.nav{position:fixed;z-index:31;left:0;right:0;bottom:0;background:var(--navy);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);box-shadow:0 -6px 20px rgba(20,35,58,.18)}
+.nav a,.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#fff;font-size:11px;font-weight:600;text-decoration:none;opacity:.85}
+.nav .wa{color:#5fd68a;opacity:1}
+.nav .gold{color:var(--mustard);opacity:1}
+/* Promos */
+.promo{background:var(--navy);color:#fff;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.promo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.promo .in{padding:16px}
+.promo .k{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mustard)}
+.promo h3{font:400 26px/1.1 var(--serif);margin:6px 0 6px}
+.promo p{margin:0 0 14px;opacity:.88;font-size:14.5px}
+.promo .bs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.promo .bs a{height:46px;font-size:14px}
+.promo .legal{font-size:11.5px;opacity:.6;margin-top:10px}
+.pronto{background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.pronto b{color:var(--navy)}
+/* Tarjeta Época */
+.carnet{position:relative;border-radius:22px;padding:20px;color:var(--navy);background:var(--aqua);overflow:hidden;box-shadow:0 12px 28px rgba(20,35,58,.14)}
+.carnet::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(23,51,86,.35);border-radius:16px;pointer-events:none}
+.carnet .top{display:flex;justify-content:space-between;align-items:center}
+.carnet .top img{width:86px}
+.carnet .top span{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.carnet h3{font:400 28px/1.05 var(--serif);margin:16px 0 4px}
+.carnet p{margin:0 0 14px;font-size:13.5px}
+.sellos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:6px}
+.sello{aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--navy);display:grid;place-items:center;font-size:11px;font-weight:700;background:rgba(255,255,255,.45)}
+.sello.r{background:var(--navy);color:var(--mustard);border-style:solid}
+.regalos{margin:14px 0 6px}
+.regalo{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line);font-size:14px}
+.regalo b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--mustard);display:grid;place-items:center;font-size:13px}
+.tbtns{display:grid;gap:10px;margin-top:12px}
 @media (min-width:700px){.stamps{grid-template-columns:repeat(4,1fr)}.card{width:280px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -226,7 +263,8 @@ footer .by{margin-top:14px;font-size:10.5px;letter-spacing:.18em;text-transform:
 
 <header class="hero" id="inicio">
   <img class="poster" src="/epoca-carta/portada.jpg" alt="" />
-  <video id="vid" muted loop playsinline autoplay preload="auto" poster="/epoca-carta/portada.jpg" aria-hidden="true"></video>
+  <video id="vid" muted loop playsinline autoplay preload="auto" poster="/epoca-carta/portada.jpg"></video>
+  <button class="sound" id="sound" aria-label="Sonido"></button>
   <div class="hero-top">
     <img src="https://epocacafe.co/cdn/shop/files/epoca-wordmark-blanco.png?width=300" alt="Época" />
     <div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button></div>
@@ -235,7 +273,7 @@ footer .by{margin-top:14px;font-size:10.5px;letter-spacing:.18em;text-transform:
     <div class="eyebrow" data-t="eyebrow"></div>
     <h1 data-t="h1"></h1>
     <p class="sub" data-t="sub"></p>
-    <div class="sedes" id="sedes"></div>
+    <div class="sedes" id="sedes"></div><a class="otra" id="otra"></a>
     <div class="status" id="status"></div>
     <div class="ctas">
       <a class="btn gold" href="#c-top" data-t="ver"></a>
@@ -250,13 +288,14 @@ footer .by{margin-top:14px;font-size:10.5px;letter-spacing:.18em;text-transform:
     <img src="https://epocacafe.co/cdn/shop/files/epoca-wordmark-blanco.png?width=200" alt="Época" />
     <span class="sp sede-mini" id="sedeMini"></span>
     <button class="ico" id="btnBuscar" aria-label="Buscar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-    <button class="ico" id="btnLang" aria-label="Idioma" style="font-size:12px;font-weight:700;letter-spacing:.06em"></button>
+    <div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button></div>
   </div>
   <div class="chips wrap" id="chips"></div>
 </nav>
 
 <main id="main" class="wrap"></main>
 
+<nav class="nav" id="nav" aria-label="Accesos"></nav>
 <button class="fab" id="fab"><span class="n" id="fabN">0</span><span id="fabT"></span></button>
 <div class="veil" id="veil"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
@@ -281,7 +320,11 @@ const T = {
     extras: 'Adiciones', paraMesero: 'Para el mesero', mesa: 'Mesa', cerrar: 'Cerrar',
     tarjeta: 'Tarjeta Época', tarjetaN: 'Cada visita suma. Regístrate en 30 segundos.', rappi: 'Domicilio', rappiN: 'Pídelo por Rappi.', tienda: 'Café para llevar', tiendaN: 'Bolsas de nuestros cafés de origen.', ig: '@weare.epoca', igN: 'Síguenos en Instagram.',
     precios: 'Precios en pesos colombianos. ¿Alergias o una duda? Pregúntale a tu mesero.', by: 'Experiencia digital · social mind',
-    waPedido: 'Hola, quiero hacer un pedido para recoger en', waRes: 'Hola, quiero reservar una mesa en', festivo: 'Hoy es festivo', dias: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] },
+    waPedido: 'Hola, quiero hacer un pedido para recoger en', waRes: 'Hola, quiero reservar una mesa en', waPregunta: 'Hola, tengo una pregunta sobre', waHola: 'Hola, estoy viendo la carta de', festivo: 'Hoy es festivo',
+    sonido: 'Activar sonido', silencio: 'Silenciar', otraCtg: '¿Estás en Barranquilla? Ver la carta de Plaza 59 →', otraBaq: '¿Estás en Cartagena? Ver la carta de Arzobispado →',
+    promos: 'Promociones', promosN: 'Lo que está pasando en Época.', pronto: '<b>Más promociones muy pronto.</b> Escríbenos por WhatsApp y te contamos primero.', hastaTxt: 'Válido hasta el',
+    tTit: 'Tarjeta Época', tSub: 'Cada visita suma un sello. Sin descargar nada.', tUnete: 'Sacar mi tarjeta gratis', tYa: 'Ya tengo mi tarjeta', tAbrir: 'Abrir mi tarjeta', tMia: 'Tu tarjeta', tSuma: 'Únete y suma', tRegalos: 'Tus regalos', tVisita: 'visita', tSirve: 'Muestra tu código en caja en cada visita.',
+    nCarta: 'Carta', nPromos: 'Promos', nTarjeta: 'Tarjeta', nWa: 'WhatsApp', preguntar: 'Preguntar por WhatsApp', dias: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] },
   en: { eyebrow: 'Cartagena · Barranquilla', h1: 'Coffee from all over Colombia, served all day.', sub: 'Specialty coffee, brunch and signature cocktails.', ver: 'See the menu', reservar: 'Book a table',
     top: 'Most loved', topN: 'What the house recommends trying first.', casa: 'The house', casaN: 'Three houses, one Época.', casas: 'Our houses', mas: 'More Época',
     abierto: 'Open now', cerrado: 'Closed', cierra: 'closes at', abre: 'opens', hoy: 'today at', manana: 'tomorrow at', el: 'on',
@@ -292,12 +335,19 @@ const T = {
     extras: 'Add-ons', paraMesero: 'For the server', mesa: 'Table', cerrar: 'Close',
     tarjeta: 'Época Card', tarjetaN: 'Every visit counts. Sign up in 30 seconds.', rappi: 'Delivery', rappiN: 'Order on Rappi.', tienda: 'Coffee to go', tiendaN: 'Bags of our single-origin coffees.', ig: '@weare.epoca', igN: 'Follow us on Instagram.',
     precios: 'Prices in Colombian pesos. Allergies or questions? Ask your server.', by: 'Digital experience · social mind',
-    waPedido: 'Hi, I’d like to place a pickup order at', waRes: 'Hi, I’d like to book a table at', festivo: 'Holiday today', dias: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] },
+    waPedido: 'Hi, I’d like to place a pickup order at', waRes: 'Hi, I’d like to book a table at', waPregunta: 'Hi, I have a question about', waHola: 'Hi, I’m looking at the menu of', festivo: 'Holiday today',
+    sonido: 'Turn on sound', silencio: 'Mute', otraCtg: 'In Barranquilla? See the Plaza 59 menu →', otraBaq: 'In Cartagena? See the Arzobispado menu →',
+    promos: 'Promotions', promosN: 'What’s happening at Época.', pronto: '<b>More promotions coming soon.</b> Message us on WhatsApp and we’ll tell you first.', hastaTxt: 'Valid until',
+    tTit: 'Época Card', tSub: 'Every visit earns a stamp. Nothing to download.', tUnete: 'Get my free card', tYa: 'I already have a card', tAbrir: 'Open my card', tMia: 'Your card', tSuma: 'Join and collect', tRegalos: 'Your rewards', tVisita: 'visit', tSirve: 'Show your code at the register on every visit.',
+    nCarta: 'Menu', nPromos: 'Promos', nTarjeta: 'Card', nWa: 'WhatsApp', preguntar: 'Ask on WhatsApp', dias: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] },
 };
 const qs = new URLSearchParams(location.search);
 const store = (k, v) => { try { v === undefined ? 0 : localStorage.setItem('epoca:' + k, JSON.stringify(v)); return JSON.parse(localStorage.getItem('epoca:' + k)); } catch { return null; } };
-let L = qs.get('lang') || store('lang') || ((navigator.language || 'es').startsWith('es') ? 'es' : 'en');
-let SEDE = qs.get('sede') || store('sede') || 'arzobispado';
+let L = qs.get('lang') || store('lang') || 'es';
+if (!T[L]) L = 'es';
+const RUTAS = { arzobispado: '/epoca-cartagena', plaza59: '/epoca-barranquilla' };
+const FIJA = Object.keys(RUTAS).find((k) => location.pathname.replace(/\/+$/, '') === RUTAS[k]);
+let SEDE = FIJA || qs.get('sede') || store('sede') || 'arzobispado';
 if (!SEDES[SEDE]) SEDE = 'arzobispado';
 const MESA = qs.get('mesa') || '';
 const t = (k) => T[L][k] ?? T.es[k];
@@ -330,21 +380,56 @@ function estado(key) {
 
 /* ── Portada ── */
 const vid = $('#vid');
-if (PORTADA.video) { vid.src = PORTADA.video; vid.play?.().catch(() => {}); } else vid.remove();
-if ('IntersectionObserver' in window && PORTADA.video) new IntersectionObserver(([e]) => { e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe($('#inicio'));
+if (PORTADA.video) { vid.muted = true; vid.src = PORTADA.video; vid.play?.().catch(() => {}); } else { vid.remove(); $('#sound').remove(); }
+const pintarSonido = () => { const b = $('#sound'); if (!b) return; const on = !vid.muted; b.classList.toggle('on', on); b.innerHTML = (on ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>') + `<span>${on ? t('silencio') : t('sonido')}</span>`; };
+if ($('#sound')) $('#sound').onclick = () => { vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); } pintarSonido(); };
+if ('IntersectionObserver' in window && PORTADA.video) new IntersectionObserver(([e]) => { if (e.isIntersecting) vid.play().catch(() => {}); else { vid.pause(); if (!vid.muted) { vid.muted = true; pintarSonido(); } } }).observe($('#inicio'));
 
 function pintarSedes() {
+  $('#sedes').hidden = !!FIJA;
+  const otra = $('#otra'); if (FIJA) { otra.hidden = false; otra.href = FIJA === 'arzobispado' ? RUTAS.plaza59 : RUTAS.arzobispado; otra.textContent = FIJA === 'arzobispado' ? t('otraCtg') : t('otraBaq'); } else otra.hidden = true;
   $('#sedes').innerHTML = Object.entries(SEDES).map(([k, s]) => `<button class="sede ${k === SEDE ? 'on' : ''}" data-s="${k}"><b>${esc(s.n.replace('Época ', ''))}</b><span>${esc(L === 'en' ? s.cEn : s.c)}</span></button>`).join('');
   const e = estado(SEDE);
   $('#status').innerHTML = `<i class="dot ${e.on ? '' : 'off'}"></i>${esc(e.txt)}`;
-  $('#reservar').href = `https://wa.me/${SEDES[SEDE].wa}?text=${encodeURIComponent(t('waRes') + ' ' + SEDES[SEDE].n + '.')}`;
+  $('#reservar').href = wa(T.es.waRes + ' ' + SEDES[SEDE].n + '.');
   $('#sedeMini').textContent = SEDES[SEDE].n + (MESA ? ` · ${t('mesa')} ${MESA}` : '');
+  if (FIJA) $('.hero .eyebrow').textContent = L === 'en' ? SEDES[SEDE].cEn : SEDES[SEDE].c;
+  pintarNav();
 }
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-s]'); if (b) { SEDE = b.dataset.s; store('sede', SEDE); pintarSedes(); pintarCasas(); }
   const l = ev.target.closest('[data-l]'); if (l) { L = l.dataset.l; store('lang', L); todo(); }
 });
-$('#btnLang').onclick = () => { L = L === 'es' ? 'en' : 'es'; store('lang', L); todo(); };
+
+/* ── WhatsApp y navegación ── */
+const wa = (txt) => `https://wa.me/${SEDES[SEDE].wa}?text=${encodeURIComponent(txt)}`;
+function pintarNav() {
+  const tok = tokTarjeta();
+  $('#nav').innerHTML = `<a href="#c-top">${svgN('carta')}${t('nCarta')}</a><a href="#c-promos">${svgN('promo')}${t('nPromos')}</a><a class="gold" href="#c-tarjeta">${svgN('card')}${t('nTarjeta')}</a><a class="wa" target="_blank" rel="noopener" href="${wa(T.es.waHola + ' ' + SEDES[SEDE].n + '.')}">${svg('wa')}${t('nWa')}</a>`;
+}
+const svgN = (k) => ({
+  carta: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M5 12h14M5 18h9"/></svg>',
+  promo: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg>',
+  card: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></svg>',
+}[k]);
+const tokTarjeta = () => { try { return localStorage.getItem('cv:card:' + TARJETA.slug); } catch { return null; } };
+const vivas = (arr) => { const hoy = ahoraCO().fecha; return (arr || []).filter((x) => (!x.solo || x.solo.includes(SEDE)) && (!x.hasta || x.hasta >= hoy)); };
+const fechaTxt = (f) => new Date(f + 'T12:00:00Z').toLocaleDateString(L === 'en' ? 'en-US' : 'es-CO', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+function secPromos() {
+  const P = vivas(PROMOS);
+  return `<section class="sec" id="c-promos" data-cat="promos"><div class="sec-h"><span class="num">◆</span><h2>${t('promos')}</h2></div><p class="nota">${t('promosN')}</p>`
+    + P.map((x) => `<article class="promo">${x.f ? img(x.f, L === 'en' ? x.hEn : x.h) : ''}<div class="in"><div class="k">${esc(L === 'en' ? x.kEn : x.k)}</div><h3>${esc(L === 'en' ? x.hEn : x.h)}</h3><p>${esc(L === 'en' ? x.pEn : x.p)}</p>${x.btns ? `<div class="bs">${x.btns.map((b, i) => `<a class="btn ${i ? 'ghost' : 'gold'}" href="${esc(b[2])}" target="_blank" rel="noopener">${esc(L === 'en' ? b[1] : b[0])}</a>`).join('')}</div>` : ''}${x.hasta ? `<div class="legal">${t('hastaTxt')} ${fechaTxt(x.hasta)}.</div>` : ''}</div></article>`).join('')
+    + `<a class="pronto" style="display:block;text-decoration:none" target="_blank" rel="noopener" href="${wa(T.es.waHola + ' ' + SEDES[SEDE].n + ' y quiero saber de las promociones.')}">${t('pronto')}</a></section>`;
+}
+function secTarjeta() {
+  const tok = tokTarjeta(), R = Object.fromEntries(TARJETA.regalos.map((r) => [r[0], r]));
+  const s = Array.from({ length: TARJETA.sellos }, (_, i) => i + 1).map((n) => `<div class="sello ${R[n] ? 'r' : ''}">${R[n] ? '★' : n}</div>`).join('');
+  return `<section class="sec" id="c-tarjeta" data-cat="tarjeta"><div class="sec-h"><span class="num">◆</span><h2>${t('tTit')}</h2></div><p class="nota">${t('tSub')}</p>
+    <div class="carnet"><div class="top"><img src="https://epocacafe.co/cdn/shop/files/epoca-wordmark-azul.png?width=200" alt="Época"><span>${t('tTit')}</span></div><h3>${tok ? t('tMia') : t('tSuma')}</h3><p>${t('tSirve')}</p><div class="sellos">${s}</div></div>
+    <div class="regalos"><div class="lbl">${t('tRegalos')}</div>${TARJETA.regalos.map((r) => `<div class="regalo"><b>${r[0]}</b><span>${esc(L === 'en' ? r[2] : r[1])}<br><small style="color:var(--muted)">${r[0]} ${t('tVisita')}${r[0] > 1 ? (L === 'en' ? 's' : 's') : ''}</small></span></div>`).join('')}</div>
+    <div class="tbtns">${tok ? `<a class="btn navy" href="/${TARJETA.slug}/t/${encodeURIComponent(tok)}">${t('tAbrir')}</a>` : `<a class="btn navy" href="/${TARJETA.slug}/tarjeta">${t('tUnete')}</a><a class="btn line" href="/${TARJETA.slug}/tarjeta?ya=1">${t('tYa')}</a>`}</div></section>`;
+}
 
 /* ── Carta ── */
 const img = (src, alt, cls = '') => src ? `<img ${cls} src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nofoto');this.remove()">` : '';
@@ -377,10 +462,10 @@ function pintarCarta() {
   const casa = `<section class="sec" id="c-casa" data-cat="casa" style="padding-left:0;padding-right:0"><div style="padding:0 18px"><div class="sec-h"><span class="num">◆</span><h2>${t('casa')}</h2></div><p class="nota">${t('casaN')}</p></div><div class="gal">${CASA.map((g) => `<figure>${img(g[0], L === 'en' ? g[2] : g[1])}<figcaption>${esc(L === 'en' ? g[2] : g[1])}</figcaption></figure>`).join('')}</div></section>`;
   const casas = `<section class="sec" id="c-casas" data-cat="casas"><div class="sec-h"><span class="num">◆</span><h2>${t('casas')}</h2></div><div style="height:14px"></div><div id="casas"></div>
     <div class="sec-h" style="margin-top:24px"><span class="num">◆</span><h2>${t('mas')}</h2></div><div style="height:14px"></div>
-    <div class="mas"><a href="${LINKS.tarjeta}"><b>${t('tarjeta')}</b><span>${t('tarjetaN')}</span></a><a href="${LINKS.rappi}" target="_blank" rel="noopener"><b>${t('rappi')}</b><span>${t('rappiN')}</span></a><a href="${LINKS.tienda}" target="_blank" rel="noopener"><b>${t('tienda')}</b><span>${t('tiendaN')}</span></a><a href="${LINKS.instagram}" target="_blank" rel="noopener"><b>${t('ig')}</b><span>${t('igN')}</span></a></div></section>
+    <div class="mas"><a href="#c-tarjeta"><b>${t('tarjeta')}</b><span>${t('tarjetaN')}</span></a><a href="${LINKS.rappi}" target="_blank" rel="noopener"><b>${t('rappi')}</b><span>${t('rappiN')}</span></a><a href="${LINKS.tienda}" target="_blank" rel="noopener"><b>${t('tienda')}</b><span>${t('tiendaN')}</span></a><a href="${LINKS.instagram}" target="_blank" rel="noopener"><b>${t('ig')}</b><span>${t('igN')}</span></a></div></section>
     <footer><img src="https://epocacafe.co/cdn/shop/files/epoca-sello-roasters.png?width=120" alt="Época Coffee Roasters" /><div>${t('precios')}</div><div class="by">${t('by')}</div></footer>`;
-  $('#main').innerHTML = topH + CARTA.map(seccion).join('') + casa + casas;
-  $('#chips').innerHTML = [['top', L === 'en' ? 'Most loved' : 'Lo más pedido'], ...CARTA.map((c) => [c.id, catN(c)]), ['casa', t('casa')], ['casas', t('casas')]].map(([id, n]) => `<a class="chip" href="#c-${id}" data-chip="${id}">${esc(n)}</a>`).join('');
+  $('#main').innerHTML = topH + secPromos() + secTarjeta() + CARTA.map(seccion).join('') + casa + casas;
+  $('#chips').innerHTML = [['top', L === 'en' ? 'Most loved' : 'Lo más pedido'], ['promos', t('promos')], ['tarjeta', t('tTit')], ...CARTA.map((c) => [c.id, catN(c)]), ['casa', t('casa')], ['casas', t('casas')]].map(([id, n]) => `<a class="chip" href="#c-${id}" data-chip="${id}">${esc(n)}</a>`).join('');
   pintarCasas(); espiar();
 }
 
@@ -430,7 +515,7 @@ function detalle(id) {
       ${it.o ? `<div class="lbl">${t('elige')}</div>${it.o.map((o, i) => `<button class="opt radio ${i === op ? 'on' : ''}" data-op="${i}"><span class="bx">${i === op ? '●' : ''}</span><span>${esc(L === 'en' ? oEn(o[0]) : o[0])}</span><b>${cop(o[1])}</b></button>`).join('')}` : ''}
       ${it.a ? `<div class="lbl">${t('adiciones')}</div>${it.a.map((a, i) => `<button class="opt ${ad.has(i) ? 'on' : ''}" data-ad="${i}"><span class="bx">${ad.has(i) ? '✓' : ''}</span><span>${esc(L === 'en' ? aEn(a[0]) : a[0])}</span><b>+${cop(a[1])}</b></button>`).join('')}` : ''}
       <div class="qty"><button data-q="-1" aria-label="menos">−</button><b>${q}</b><button data-q="1" aria-label="más">+</button></div></div>
-      <button class="addbtn" data-add><span>${t('agregar')}</span><span>${cop(total())}</span></button><p class="hint">${t('hintAdd')}</p>`);
+      <button class="addbtn" data-add><span>${t('agregar')}</span><span>${cop(total())}</span></button><a class="btn line" style="margin:10px 20px 0;height:48px" target="_blank" rel="noopener" href="${wa(T.es.waPregunta + ' ' + it.n + ' en ' + SEDES[SEDE].n + '.')}">${svg('wa')}${t('preguntar')}</a><p class="hint">${t('hintAdd')}</p>`);
   };
   pinta();
   sheet.onclick = (e) => {
@@ -450,7 +535,7 @@ function verPedido() {
   const pinta = () => {
     const ls = Object.entries(PED).filter(([, l]) => ITEMS[l.id]); const c = cuenta();
     abrir(`<div class="ped"><h3>${t('pedido')}${MESA ? ` · ${t('mesa')} ${esc(MESA)}` : ''}</h3>${ls.length ? ls.map(([k, l]) => `<div class="pi"><div class="t"><b>${esc(nm(ITEMS[l.id]))}</b><small>${esc(lineaTxt(l))}</small><div style="font-size:13.5px">${cop(lineaPrecio(l))}</div></div><div class="q"><button data-k="${esc(k)}" data-d="-1">−</button><b>${l.q}</b><button data-k="${esc(k)}" data-d="1">+</button></div></div>`).join('') + `<div class="tot"><span>${t('total')}</span><span>${cop(c.$)}</span></div>
-      <div class="pbtns"><button class="btn navy" data-mesero>${t('mostrar')}</button><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${SEDES[SEDE].wa}?text=${encodeURIComponent(textoWa())}">${t('pedirWa')}</a><button class="btn line" data-vaciar>${t('borrar')}</button></div>` : `<p class="empty">${t('vacio')}</p>`}</div>`);
+      <div class="pbtns"><button class="btn navy" data-mesero>${t('mostrar')}</button><a class="btn gold" target="_blank" rel="noopener" href="${wa(textoWa())}">${t('pedirWa')}</a><button class="btn line" data-vaciar>${t('borrar')}</button></div>` : `<p class="empty">${t('vacio')}</p>`}</div>`);
   };
   pinta();
   sheet.onclick = (e) => {
@@ -490,7 +575,7 @@ function todo() {
   document.documentElement.lang = L;
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.l === L));
-  $('#btnLang').textContent = L === 'es' ? 'EN' : 'ES';
+  pintarSonido();
   pintarSedes(); pintarCarta(); pintarFab();
 }
 todo();
