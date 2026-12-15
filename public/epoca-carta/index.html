@@ -348,7 +348,8 @@ $('#btnLang').onclick = () => { L = L === 'es' ? 'en' : 'es'; store('lang', L); 
 /* ── Carta ── */
 const img = (src, alt, cls = '') => src ? `<img ${cls} src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nofoto');this.remove()">` : '';
 const precioTxt = (it) => it.o ? it.o.map((o) => `${esc(L === 'en' ? oEn(o[0]) : o[0])} ${cop(o[1])}`).join(' <em>·</em> ') : cop(it.p);
-const oEn = (s) => ({ 'Filtrado para 2 tazas': 'Filter for 2 cups', 'Copa': 'Glass', 'Botella': 'Bottle' }[s] || s);
+const oEn = (s) => ({ 'Filtrado para 2 tazas': 'Filter for 2 cups', 'Bolsa 340 g': '340 g bag', 'Bolsa 250 g': '250 g bag', 'Copa': 'Glass', 'Botella': 'Bottle' }[s] || s);
+const aEn = (s) => ({ 'Salmón ahumado': 'Smoked salmon', 'Jamón de pavo': 'Turkey ham', 'Huevos benedictinos': 'Benedict eggs', 'Pollo': 'Chicken', '1 huevo': '1 egg', 'Steak de lomo': 'Beef steak', 'Tocino curado': 'Cured bacon', 'Albóndigas': 'Meatballs', 'Camarón': 'Shrimp' }[s] || s);
 
 function fila(it) {
   const add = it.a ? `<em> · ${L === 'en' ? 'add-ons' : 'adiciones'}</em>` : '';
@@ -415,7 +416,7 @@ sheet.addEventListener('touchend', (e) => { if (y0 !== null && e.changedTouches[
 let PED = store('pedido') || {};
 const guardar = () => { store('pedido', PED); pintarFab(); };
 const lineaPrecio = (l) => { const it = ITEMS[l.id]; if (!it) return 0; const base = it.o ? it.o[l.op ?? 0][1] : it.p; const ad = (l.ad || []).reduce((s, i) => s + (it.a?.[i]?.[1] || 0), 0); return (base + ad) * l.q; };
-const lineaTxt = (l) => { const it = ITEMS[l.id]; const parts = []; if (it.o) parts.push(L === 'en' ? oEn(it.o[l.op ?? 0][0]) : it.o[l.op ?? 0][0]); (l.ad || []).forEach((i) => it.a?.[i] && parts.push('+ ' + it.a[i][0])); return parts.join(' · '); };
+const lineaTxt = (l, lg = L) => { const it = ITEMS[l.id]; const parts = []; if (it.o) parts.push(lg === 'en' ? oEn(it.o[l.op ?? 0][0]) : it.o[l.op ?? 0][0]); (l.ad || []).forEach((i) => it.a?.[i] && parts.push('+ ' + (lg === 'en' ? aEn(it.a[i][0]) : it.a[i][0]))); return parts.join(' · '); };
 const cuenta = () => Object.values(PED).filter((l) => ITEMS[l.id]).reduce((a, l) => ({ n: a.n + l.q, $: a.$ + lineaPrecio(l) }), { n: 0, $: 0 });
 function pintarFab() { const c = cuenta(); $('#fab').classList.toggle('on', c.n > 0); $('#fabN').textContent = c.n; $('#fabT').textContent = `${t('ver_pedido')} · ${cop(c.$)}`; }
 
@@ -426,7 +427,7 @@ function detalle(id) {
   const pinta = () => {
     abrir(`${it.f ? `<img class="big" src="${esc(it.f)}" alt="${esc(nm(it))}">` : '<div style="height:26px"></div>'}<div class="bd">${it.t ? `<span class="tag" style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard2)">${esc(L === 'en' ? tagEn(it.t) : it.t)}</span>` : `<span class="eyebrow" style="color:var(--mustard2)">${esc(L === 'en' ? it.cat.en : it.cat.n)}</span>`}<h3>${esc(nm(it))}</h3>${it.notas ? `<p class="ds"><b style="color:var(--navy)">${esc(L === 'en' ? it.notasEn : it.notas)}</b></p>` : ''}${ds(it) ? `<p class="ds">${esc(ds(it))}</p>` : ''}
       ${it.o ? `<div class="lbl">${t('elige')}</div>${it.o.map((o, i) => `<button class="opt radio ${i === op ? 'on' : ''}" data-op="${i}"><span class="bx">${i === op ? '●' : ''}</span><span>${esc(L === 'en' ? oEn(o[0]) : o[0])}</span><b>${cop(o[1])}</b></button>`).join('')}` : ''}
-      ${it.a ? `<div class="lbl">${t('adiciones')}</div>${it.a.map((a, i) => `<button class="opt ${ad.has(i) ? 'on' : ''}" data-ad="${i}"><span class="bx">${ad.has(i) ? '✓' : ''}</span><span>${esc(a[0])}</span><b>+${cop(a[1])}</b></button>`).join('')}` : ''}
+      ${it.a ? `<div class="lbl">${t('adiciones')}</div>${it.a.map((a, i) => `<button class="opt ${ad.has(i) ? 'on' : ''}" data-ad="${i}"><span class="bx">${ad.has(i) ? '✓' : ''}</span><span>${esc(L === 'en' ? aEn(a[0]) : a[0])}</span><b>+${cop(a[1])}</b></button>`).join('')}` : ''}
       <div class="qty"><button data-q="-1" aria-label="menos">−</button><b>${q}</b><button data-q="1" aria-label="más">+</button></div></div>
       <button class="addbtn" data-add><span>${t('agregar')}</span><span>${cop(total())}</span></button><p class="hint">${t('hintAdd')}</p>`);
   };
@@ -460,11 +461,11 @@ function verPedido() {
 }
 function textoWa() {
   const ls = Object.values(PED).filter((l) => ITEMS[l.id]);
-  return `${t('waPedido')} ${SEDES[SEDE].n}:\n` + ls.map((l) => `• ${l.q} × ${ITEMS[l.id].n}${lineaTxt(l) ? ' (' + lineaTxt(l) + ')' : ''}`).join('\n') + `\n${t('total')}: ${cop(cuenta().$)}`;
+  return `${t('waPedido')} ${SEDES[SEDE].n}:\n` + ls.map((l) => `• ${l.q} × ${ITEMS[l.id].n}${lineaTxt(l, 'es') ? ' (' + lineaTxt(l, 'es') + ')' : ''}`).join('\n') + `\n${t('total')}: ${cop(cuenta().$)}`;
 }
 function mesero() {
   const m = $('#mesero'), ls = Object.values(PED).filter((l) => ITEMS[l.id]);
-  m.innerHTML = `<div class="eyebrow">${t('paraMesero')}${MESA ? ` · ${t('mesa')} ${esc(MESA)}` : ''}</div><h2>${t('pedido')}</h2><div class="ml">${ls.map((l) => `<div>${l.q} × ${esc(ITEMS[l.id].n)}${lineaTxt(l) ? `<small>${esc(lineaTxt(l))}</small>` : ''}</div>`).join('')}<div style="font-weight:600">${t('total')}: ${cop(cuenta().$)}</div></div><button class="btn gold" style="width:100%" data-x>${t('listo')}</button>`;
+  m.innerHTML = `<div class="eyebrow">${t('paraMesero')}${MESA ? ` · ${t('mesa')} ${esc(MESA)}` : ''}</div><h2>${t('pedido')}</h2><div class="ml">${ls.map((l) => `<div>${l.q} × ${esc(ITEMS[l.id].n)}${lineaTxt(l, 'es') ? `<small>${esc(lineaTxt(l, 'es'))}</small>` : ''}</div>`).join('')}<div style="font-weight:600">${t('total')}: ${cop(cuenta().$)}</div></div><button class="btn gold" style="width:100%" data-x>${t('listo')}</button>`;
   m.classList.add('on'); m.onclick = (e) => { if (e.target.closest('[data-x]')) m.classList.remove('on'); };
 }
 $('#fab').onclick = verPedido;
