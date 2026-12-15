@@ -69,7 +69,7 @@ a{color:inherit}
 .ico:active{background:rgba(255,255,255,.12)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:500;white-space:nowrap;scroll-snap-align:start;transition:.2s}
+.chip{flex:none;text-decoration:none;color:#fff;padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:500;white-space:nowrap;scroll-snap-align:start;transition:.2s}
 .chip.on{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
 
 /* ── Secciones ───────────────────────────── */
@@ -110,8 +110,9 @@ main{padding-bottom:120px}
 
 /* Cafés de origen: estampillas */
 .stamps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stamp{position:relative;background:var(--paper);padding:10px 10px 14px;text-align:left;
-  -webkit-mask:radial-gradient(circle at 5px 5px,transparent 3.6px,#000 4px) -5px -5px/10px 10px;mask:radial-gradient(circle at 5px 5px,transparent 3.6px,#000 4px) -5px -5px/10px 10px;filter:drop-shadow(0 4px 10px rgba(20,35,58,.08))}
+.stamp{position:relative;display:block;background:var(--paper);padding:5px;text-align:left;
+  -webkit-mask:radial-gradient(circle at 5px 5px,#0000 3.4px,#000 3.8px) -5px -5px/10px 10px,linear-gradient(#000 0 0) content-box;mask:radial-gradient(circle at 5px 5px,#0000 3.4px,#000 3.8px) -5px -5px/10px 10px,linear-gradient(#000 0 0) content-box}
+.stamp .si{padding:6px 6px 10px}
 .stamp .ph{aspect-ratio:1;overflow:hidden;border:1px solid var(--aqua);background:var(--aqua2)}
 .stamp .ph img{width:100%;height:100%;object-fit:cover}
 .stamp h3{font:400 18px/1.1 var(--serif);color:var(--navy);margin:10px 2px 3px}
@@ -237,7 +238,7 @@ footer .by{margin-top:14px;font-size:10.5px;letter-spacing:.18em;text-transform:
     <div class="sedes" id="sedes"></div>
     <div class="status" id="status"></div>
     <div class="ctas">
-      <a class="btn gold" href="#carta" data-t="ver"></a>
+      <a class="btn gold" href="#c-top" data-t="ver"></a>
       <a class="btn ghost" id="reservar" target="_blank" rel="noopener" data-t="reservar"></a>
     </div>
     <svg class="scrollcue" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
@@ -361,7 +362,7 @@ function seccion(c, i) {
   const h = `<div class="sec-h"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2>${esc(catN(c))}</h2></div>${c.nota ? `<p class="nota">${esc(L === 'en' ? c.notaEn : c.nota)}</p>` : '<div style="height:14px"></div>'}`;
   let body;
   if (c.tipo === 'origen') {
-    body = `<div class="stamps">${c.items.map((it) => `<button class="stamp" data-id="${it.id}"><div class="ph">${img(it.f, it.n)}</div>${it.t ? `<div class="tag">${esc(L === 'en' ? tagEn(it.t) : it.t)}</div>` : ''}<h3>${esc(nm(it))}</h3><div class="no">${esc(it.notas ? (L === 'en' ? it.notasEn : it.notas) : ds(it))}</div>${it.o ? it.o.map((o) => `<div class="op"><span>${esc(L === 'en' ? oEn(o[0]) : o[0])}</span><b>${cop(o[1])}</b></div>`).join('') : `<div class="op"><span>${L === 'en' ? 'Tasting' : 'Degustación'}</span><b>${cop(it.p)}</b></div>`}</button>`).join('')}</div>`;
+    body = `<div class="stamps">${c.items.map((it) => `<button class="stamp" data-id="${it.id}"><div class="si"><div class="ph">${img(it.f, it.n)}</div>${it.t ? `<div class="tag">${esc(L === 'en' ? tagEn(it.t) : it.t)}</div>` : ''}<h3>${esc(nm(it))}</h3><div class="no">${esc(it.notas ? (L === 'en' ? it.notasEn : it.notas) : ds(it))}</div>${it.o ? it.o.map((o) => `<div class="op"><span>${esc(L === 'en' ? oEn(o[0]) : o[0])}</span><b>${cop(o[1])}</b></div>`).join('') : `<div class="op"><span>${L === 'en' ? 'Tasting' : 'Degustación'}</span><b>${cop(it.p)}</b></div>`}</div></button>`).join('')}</div>`;
   } else if (c.tipo === 'barra') {
     body = `<div class="menu-bar">${c.items.map((it) => `<button class="li" data-id="${it.id}"><span class="nm">${esc(nm(it))}${ds(it) ? `<span class="ds">${esc(ds(it))}</span>` : ''}</span><span class="lead"></span><span class="pr">${it.o ? it.o.map((o) => cop(o[1])).join(' · ') : cop(it.p)}</span></button>`).join('')}</div>`
       + (c.extras ? `<p class="extras"><b>${t('extras')}:</b> ${c.extras.map((x) => `${esc(L === 'en' ? x[2] : x[0])} +${cop(x[1])}`).join(' · ')}</p>` : '')
@@ -494,7 +495,7 @@ function todo() {
 }
 todo();
 setInterval(() => { pintarSedes(); pintarCasas(); }, 60000);
-if (MESA || qs.get('ver') === 'carta') setTimeout(() => $('#carta').scrollIntoView(), 50);
+if (MESA || qs.get('ver') === 'carta') setTimeout(() => $('#c-top').scrollIntoView(), 50);
 })();
 </script>
 </body>
