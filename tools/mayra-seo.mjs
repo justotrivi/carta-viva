@@ -12,9 +12,9 @@ const SEDES = {
   cartagena: {
     host: "https://mayracarrillodermactg.vercel.app",
     ciudad: "Cartagena", region: "Bolívar",
-    calle: "Centro Comercial La Plazuela, Local 19",
+    calle: "Multicentro La Plazuela, Local 19",
     tel: "+57 310 506 2066",
-    desc: "Clínica de dermatología clínica y estética de la Dra. Mayra Carrillo en Cartagena (CC La Plazuela). Tratamientos faciales, corporales y de rejuvenecimiento, con valoración. Mira precios y agenda tu cita.",
+    desc: "Clínica de dermatología clínica y estética de la Dra. Mayra Carrillo en Cartagena (Multicentro La Plazuela). Tratamientos faciales, corporales y de rejuvenecimiento, con valoración. Mira precios y agenda tu cita.",
     horario: null,
   },
   sincelejo: {

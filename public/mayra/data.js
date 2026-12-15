@@ -11,8 +11,8 @@ window.MC = {
   instagram: 'mayracarrillo.cartagena',
   sedes: {
     cartagena: { nombre: 'Cartagena', clientId: '348fa600-02eb-497b-90f8-4845ba1c74ae', wa: '573105062066', waTxt: '310 506 2066',
-      direccion: 'Centro Comercial La Plazuela, Local 19', ciudad: 'Cartagena',
-      mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Centro Comercial La Plazuela Local 19 Cartagena'), horario: 'Atención con cita previa' },
+      direccion: 'Multicentro La Plazuela, Local 19', ciudad: 'Cartagena',
+      mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Multicentro La Plazuela Local 19 Cartagena'), horario: 'Atención con cita previa' },
     sincelejo: { nombre: 'Sincelejo', clientId: '6b84c375-412c-49af-ac1f-1b0793b75bb7', wa: '573015344736', waTxt: '301 534 4736',
       direccion: 'Transversal 28B #25-38, Barrio El Socorro', ciudad: 'Sincelejo',
       mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Transversal 28B 25-38 El Socorro Sincelejo Sucre'),
@@ -123,7 +123,7 @@ window.MC = {
   ],
   eventos: [
     { d: '18', m: 'dic', iso: '2026-12-19T23:59:00-05:00', h: 'Última visita del año: Dra. Mayra en Cartagena', solo: ['cartagena'], img: 'jornada-dic',
-      p: 'La Dra. Mayra Carrillo atiende en Cartagena el 18 y 19 de diciembre, en La Plazuela, Local 19. Aparta tu cita para las promos navideñas.' }
+      p: 'La Dra. Mayra Carrillo atiende en Cartagena el 18 y 19 de diciembre, en Multicentro La Plazuela, Local 19. Aparta tu cita para las promos navideñas.' }
   ],
   glow: {
     nombre: 'GLOW POINTS', bienvenida: 100,
