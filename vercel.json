@@ -179,6 +179,10 @@
       "destination": "/baluarte-carta/index.html"
     },
     {
+      "source": "/epoca-carta",
+      "destination": "/epoca-carta/index.html"
+    },
+    {
       "source": "/epocacafe",
       "destination": "/app-epocacafe.html"
     },

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Época · Carta · Café de especialidad y brunch todo el día</title>
+<meta name="description" content="La carta de Época: café de especialidad tostado por Época, desayuno y brunch todo el día, sándwiches, bowls y cócteles. Arzobispado (Cartagena) y Plaza 59 (Barranquilla)." />
+<meta name="theme-color" content="#173356" />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="/marcas/epocacafe/favicon-48.png" />
+<link rel="apple-touch-icon" href="/marcas/epocacafe/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://epocacafe.co" />
+<link rel="preconnect" href="https://onhjkqcioduagxrawael.supabase.co" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="/epoca-carta/portada.jpg" />
+<style>
+:root{
+  --navy:#173356; --ink:#14233A; --cream:#EEF1EA; --paper:#FBFBF8; --aqua:#C6E5E9; --aqua2:#E3F1F2;
+  --mustard:#D4A024; --mustard2:#B8871A; --muted:#5B6B80; --line:rgba(23,51,86,.13);
+  --serif:"DM Serif Display", Georgia, serif; --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:16px; --hdr:108px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 8px)}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto}
+
+/* ── Portada ─────────────────────────────── */
+.hero{position:relative;height:100svh;min-height:560px;max-height:980px;overflow:hidden;background:var(--navy);color:#fff}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,35,58,.55) 0%,rgba(20,35,58,0) 22%,rgba(20,35,58,0) 46%,rgba(20,35,58,.78) 74%,rgba(20,35,58,.96) 100%);pointer-events:none}
+.hero-top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) 20px 0}
+.hero-top img{width:118px;height:auto}
+.lang{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:99px;overflow:hidden;font-size:12px;font-weight:600;letter-spacing:.06em}
+.lang button{padding:7px 11px;opacity:.7}
+.lang button.on{background:#fff;color:var(--navy);opacity:1}
+.hero-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(env(safe-area-inset-bottom) + 26px)}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mustard)}
+.hero h1{font:400 clamp(34px,9.6vw,52px)/1.02 var(--serif);margin:8px 0 10px;letter-spacing:-.01em}
+.hero p.sub{margin:0 0 16px;font-size:15.5px;opacity:.9;max-width:30ch}
+.sedes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sede{border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:9px 11px;text-align:left;background:rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sede b{display:block;font-weight:600;font-size:14px}
+.sede span{font-size:11.5px;opacity:.78}
+.sede.on{background:#fff;color:var(--navy);border-color:#fff}
+.sede.on span{opacity:.7}
+.status{display:flex;align-items:center;gap:7px;font-size:13px;margin:4px 0 14px;opacity:.95}
+.dot{width:8px;height:8px;border-radius:50%;background:#46c37b;box-shadow:0 0 0 4px rgba(70,195,123,.22)}
+.dot.off{background:#e0645a;box-shadow:0 0 0 4px rgba(224,100,90,.2)}
+.ctas{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;font-weight:600;font-size:15.5px;text-decoration:none}
+.btn.gold{background:var(--mustard);color:var(--ink)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.8);color:#fff}
+.scrollcue{display:block;margin:14px auto 0;width:22px;height:22px;opacity:.65;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+/* ── Barra fija ──────────────────────────── */
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 6px 20px rgba(20,35,58,.18)}
+.bar-top{display:flex;align-items:center;gap:12px;height:56px;padding:0 14px 0 18px;padding-top:env(safe-area-inset-top)}
+.bar-top img{width:84px;height:auto}
+.bar-top .sp{flex:1}
+.bar-top .sede-mini{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ico{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.ico:active{background:rgba(255,255,255,.12)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:500;white-space:nowrap;scroll-snap-align:start;transition:.2s}
+.chip.on{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+
+/* ── Secciones ───────────────────────────── */
+main{padding-bottom:120px}
+.sec{padding:34px 18px 8px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.num{font:600 11px/1 var(--sans);letter-spacing:.2em;color:var(--mustard2)}
+.sec h2{font:400 31px/1.08 var(--serif);margin:0;color:var(--navy)}
+.sec .nota{margin:6px 0 16px;color:var(--muted);font-size:14px;font-style:italic}
+
+/* Lo más pedido */
+.top{padding:28px 0 6px}
+.top .sec-h,.top .nota{padding:0 18px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{position:relative;flex:none;width:72%;max-width:300px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;scroll-snap-align:start;background:var(--navy);color:#fff;text-align:left;box-shadow:0 10px 24px rgba(20,35,58,.16)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:active img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,35,58,.92))}
+.card .in{position:absolute;z-index:1;left:16px;right:16px;bottom:16px}
+.card .in small{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mustard)}
+.card .in b{display:block;font:400 24px/1.1 var(--serif);margin:4px 0 6px}
+.card .in span{font-weight:600}
+
+/* Platos */
+.list{display:flex;flex-direction:column}
+.row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);text-align:left;width:100%}
+.row:first-child{border-top:0}
+.row .tx{flex:1;min-width:0}
+.row h3{font:400 20px/1.15 var(--serif);margin:0 0 4px;color:var(--navy)}
+.row .tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard2);margin-bottom:4px}
+.row p{margin:0 0 7px;color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .pr{font-weight:600;font-size:15px;color:var(--ink)}
+.row .pr em{font-style:normal;font-weight:500;color:var(--muted);font-size:13px}
+.row .ph{flex:none;width:104px;height:104px;border-radius:14px;overflow:hidden;background:var(--aqua2)}
+.row .ph img{width:100%;height:100%;object-fit:cover}
+.row .add{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;color:var(--navy);margin-top:2px}
+
+/* Cafés de origen: estampillas */
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stamp{position:relative;background:var(--paper);padding:10px 10px 14px;text-align:left;
+  -webkit-mask:radial-gradient(circle at 5px 5px,transparent 3.6px,#000 4px) -5px -5px/10px 10px;mask:radial-gradient(circle at 5px 5px,transparent 3.6px,#000 4px) -5px -5px/10px 10px;filter:drop-shadow(0 4px 10px rgba(20,35,58,.08))}
+.stamp .ph{aspect-ratio:1;overflow:hidden;border:1px solid var(--aqua);background:var(--aqua2)}
+.stamp .ph img{width:100%;height:100%;object-fit:cover}
+.stamp h3{font:400 18px/1.1 var(--serif);color:var(--navy);margin:10px 2px 3px}
+.stamp .tag{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard2);margin:0 2px}
+.stamp .no{font-size:12px;color:var(--muted);margin:3px 2px 6px;line-height:1.35}
+.stamp .op{font-size:12.5px;margin:0 2px;display:flex;justify-content:space-between;gap:6px;border-top:1px dashed var(--line);padding-top:5px;margin-top:5px}
+.stamp .op b{font-weight:600;white-space:nowrap}
+
+/* Barra de bebidas */
+.menu-bar{background:var(--paper);border-radius:var(--r);padding:6px 16px;border:1px solid var(--line)}
+.li{display:flex;align-items:baseline;gap:8px;padding:11px 0;border-top:1px dashed var(--line);text-align:left;width:100%}
+.li:first-child{border-top:0}
+.li .nm{font-weight:500;font-size:15px}
+.li .ds{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.li .lead{flex:1;border-bottom:1px dotted rgba(23,51,86,.3);transform:translateY(-4px);min-width:16px}
+.li .pr{font-weight:600;white-space:nowrap;font-size:14.5px}
+.extras{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+.glosa{margin-top:14px;background:var(--aqua);border-radius:var(--r);padding:14px 16px;font-size:13.5px;color:var(--ink)}
+.glosa b{font:400 18px/1.2 var(--serif);display:block;margin-bottom:6px;color:var(--navy)}
+.glosa p{margin:4px 0}
+
+/* La casa */
+.gal{display:flex;gap:10px;overflow-x:auto;padding:4px 18px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:78%;max-width:330px;margin:0;scroll-snap-align:center}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--aqua2)}
+.gal figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;padding:0 4px}
+
+/* Casas */
+.casa{background:var(--paper);border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}
+.casa>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.casa .in{padding:16px}
+.casa h3{font:400 24px/1.1 var(--serif);margin:2px 0 4px;color:var(--navy)}
+.casa .st{display:flex;align-items:center;gap:7px;font-size:13px;margin:8px 0 10px}
+.hrs{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 10px}
+.hrs td{padding:4px 0;border-top:1px dashed var(--line)}
+.hrs td:last-child{text-align:right;font-weight:500}
+.casa .bs{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:var(--cream);font-size:12px;font-weight:600;text-decoration:none;color:var(--navy)}
+.mas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mas a{display:block;padding:14px;border-radius:16px;background:var(--navy);color:#fff;text-decoration:none}
+.mas a:nth-child(2){background:var(--aqua);color:var(--navy)}
+.mas a:nth-child(3){background:var(--paper);color:var(--navy);border:1px solid var(--line)}
+.mas a:nth-child(4){background:var(--mustard);color:var(--ink)}
+.mas b{display:block;font:400 19px/1.1 var(--serif);margin-bottom:4px}
+.mas span{font-size:12.5px;opacity:.85}
+footer{padding:30px 22px 40px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer img{width:44px;margin:0 auto 12px;opacity:.9}
+footer .by{margin-top:14px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+
+/* ── Hojas (detalle, pedido, búsqueda) ───── */
+.veil{position:fixed;inset:0;z-index:40;background:rgba(20,35,58,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;max-height:92svh;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(env(safe-area-inset-bottom) + 16px);overscroll-behavior:contain}
+.sheet.on{transform:none}
+.grab{position:sticky;top:0;z-index:2;display:flex;justify-content:center;padding:8px 0 4px}
+.grab i{width:40px;height:4px;border-radius:4px;background:rgba(23,51,86,.25)}
+.x{position:absolute;z-index:3;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.sheet .big{width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:-16px}
+.sheet .bd{padding:18px 20px 4px}
+.sheet h3{font:400 28px/1.1 var(--serif);margin:4px 0 8px;color:var(--navy)}
+.sheet .ds{color:var(--muted);margin:0 0 14px;font-size:15px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);width:100%;text-align:left;font-size:15px}
+.opt .bx{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--navy);display:grid;place-items:center;flex:none}
+.opt.radio .bx{border-radius:50%}
+.opt.on .bx{background:var(--navy);color:#fff}
+.opt span{flex:1}
+.opt b{font-weight:600}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mustard2);margin:16px 0 4px}
+.qty{display:flex;align-items:center;gap:14px;margin:18px 0 6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--navy);font-size:20px;color:var(--navy)}
+.qty b{min-width:20px;text-align:center;font-size:17px}
+.addbtn{display:flex;width:calc(100% - 40px);margin:14px 20px 0;height:54px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;font-size:16px;align-items:center;justify-content:space-between;padding:0 20px}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 20px 0}
+
+.fab{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:10px;background:var(--mustard);color:var(--ink);border-radius:99px;padding:13px 20px;font-weight:600;box-shadow:0 10px 28px rgba(20,35,58,.3);white-space:nowrap}
+.fab.on{transform:translate(-50%,0)}
+.fab .n{background:var(--ink);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12.5px;padding:0 6px}
+.ped{padding:6px 20px}
+.ped h3{margin-top:10px}
+.pi{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.pi .t{flex:1}
+.pi .t b{font-weight:600;display:block}
+.pi .t small{color:var(--muted)}
+.pi .q{display:flex;align-items:center;gap:8px}
+.pi .q button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy)}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:17px;padding:14px 0;border-top:2px solid var(--navy)}
+.pbtns{display:grid;gap:10px;margin-top:6px}
+.pbtns .btn{height:52px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.line{border:1.5px solid var(--navy);color:var(--navy)}
+
+.srch{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;position:sticky;top:20px;background:var(--paper);z-index:2}
+.srch input{flex:1;height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.res{padding:0 18px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+
+.mesero{position:fixed;inset:0;z-index:60;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 24px) 24px 30px;overflow:auto;display:none}
+.mesero.on{display:block}
+.mesero h2{font:400 30px/1.1 var(--serif);margin:0 0 4px}
+.mesero .ml{font-size:22px;line-height:1.35;margin:18px 0}
+.mesero .ml div{padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
+.mesero .ml small{display:block;font-size:14px;opacity:.75}
+
+@media (min-width:700px){.stamps{grid-template-columns:repeat(4,1fr)}.card{width:280px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="inicio">
+  <img class="poster" src="/epoca-carta/portada.jpg" alt="" />
+  <video id="vid" muted loop playsinline autoplay preload="auto" poster="/epoca-carta/portada.jpg" aria-hidden="true"></video>
+  <div class="hero-top">
+    <img src="https://epocacafe.co/cdn/shop/files/epoca-wordmark-blanco.png?width=300" alt="Época" />
+    <div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  </div>
+  <div class="hero-in wrap">
+    <div class="eyebrow" data-t="eyebrow"></div>
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="sedes" id="sedes"></div>
+    <div class="status" id="status"></div>
+    <div class="ctas">
+      <a class="btn gold" href="#carta" data-t="ver"></a>
+      <a class="btn ghost" id="reservar" target="_blank" rel="noopener" data-t="reservar"></a>
+    </div>
+    <svg class="scrollcue" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</header>
+
+<nav class="bar" id="carta" aria-label="Categorías">
+  <div class="bar-top wrap">
+    <img src="https://epocacafe.co/cdn/shop/files/epoca-wordmark-blanco.png?width=200" alt="Época" />
+    <span class="sp sede-mini" id="sedeMini"></span>
+    <button class="ico" id="btnBuscar" aria-label="Buscar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="ico" id="btnLang" aria-label="Idioma" style="font-size:12px;font-weight:700;letter-spacing:.06em"></button>
+  </div>
+  <div class="chips wrap" id="chips"></div>
+</nav>
+
+<main id="main" class="wrap"></main>
+
+<button class="fab" id="fab"><span class="n" id="fabN">0</span><span id="fabT"></span></button>
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+<div class="mesero" id="mesero"></div>
+
+<script src="/epoca-carta/data.js"></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cop = (n) => '$' + Number(n).toLocaleString('es-CO');
+
+/* ── Textos ── */
+const T = {
+  es: { eyebrow: 'Cartagena · Barranquilla', h1: 'Café de toda Colombia, servido a toda hora.', sub: 'Café de especialidad, brunch y cócteles de autor.', ver: 'Ver la carta', reservar: 'Reservar',
+    top: 'Lo más pedido', topN: 'Lo que la casa recomienda probar primero.', casa: 'La casa', casaN: 'Tres casas, una misma época.', casas: 'Nuestras casas', mas: 'Más Época',
+    abierto: 'Abierto ahora', cerrado: 'Cerrado', cierra: 'cierra a las', abre: 'abre', hoy: 'hoy a las', manana: 'mañana a las', el: 'el',
+    llegar: 'Cómo llegar', wa: 'WhatsApp', resena: 'Reseña', agregar: 'Agregar', adiciones: 'Adiciones', elige: 'Elige', pedido: 'Mi pedido', ver_pedido: 'Ver mi pedido',
+    vacio: 'Aún no has agregado nada.', total: 'Total', mostrar: 'Mostrar a mi mesero', pedirWa: 'Pedir para recoger por WhatsApp', borrar: 'Vaciar', listo: 'Listo',
+    hintAdd: 'Tu pedido queda en tu celular. Muéstraselo a tu mesero o pídelo para recoger.', buscar: 'Busca un plato o bebida', nada: 'No encontramos nada con esa palabra.',
+    glosa: '¿Nuevo en café de especialidad?', g1: '<b>Cold brew:</b> café preparado en frío por horas, suave y refrescante.', g2: '<b>V60 o Chemex:</b> café filtrado a mano, ligero y aromático.', g3: '<b>Flat white:</b> como un latte, con más café y menos leche.',
+    extras: 'Adiciones', paraMesero: 'Para el mesero', mesa: 'Mesa', cerrar: 'Cerrar',
+    tarjeta: 'Tarjeta Época', tarjetaN: 'Cada visita suma. Regístrate en 30 segundos.', rappi: 'Domicilio', rappiN: 'Pídelo por Rappi.', tienda: 'Café para llevar', tiendaN: 'Bolsas de nuestros cafés de origen.', ig: '@weare.epoca', igN: 'Síguenos en Instagram.',
+    precios: 'Precios en pesos colombianos. ¿Alergias o una duda? Pregúntale a tu mesero.', by: 'Experiencia digital · social mind',
+    waPedido: 'Hola, quiero hacer un pedido para recoger en', waRes: 'Hola, quiero reservar una mesa en', festivo: 'Hoy es festivo', dias: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] },
+  en: { eyebrow: 'Cartagena · Barranquilla', h1: 'Coffee from all over Colombia, served all day.', sub: 'Specialty coffee, brunch and signature cocktails.', ver: 'See the menu', reservar: 'Book a table',
+    top: 'Most loved', topN: 'What the house recommends trying first.', casa: 'The house', casaN: 'Three houses, one Época.', casas: 'Our houses', mas: 'More Época',
+    abierto: 'Open now', cerrado: 'Closed', cierra: 'closes at', abre: 'opens', hoy: 'today at', manana: 'tomorrow at', el: 'on',
+    llegar: 'Directions', wa: 'WhatsApp', resena: 'Review', agregar: 'Add', adiciones: 'Add-ons', elige: 'Choose', pedido: 'My order', ver_pedido: 'View my order',
+    vacio: 'You haven’t added anything yet.', total: 'Total', mostrar: 'Show my server', pedirWa: 'Order for pickup on WhatsApp', borrar: 'Clear', listo: 'Done',
+    hintAdd: 'Your order stays on your phone. Show it to your server or order for pickup.', buscar: 'Search a dish or drink', nada: 'Nothing found for that word.',
+    glosa: 'New to specialty coffee?', g1: '<b>Cold brew:</b> coffee steeped cold for hours, smooth and refreshing.', g2: '<b>V60 or Chemex:</b> hand-filtered coffee, light and aromatic.', g3: '<b>Flat white:</b> like a latte, with more coffee and less milk.',
+    extras: 'Add-ons', paraMesero: 'For the server', mesa: 'Table', cerrar: 'Close',
+    tarjeta: 'Época Card', tarjetaN: 'Every visit counts. Sign up in 30 seconds.', rappi: 'Delivery', rappiN: 'Order on Rappi.', tienda: 'Coffee to go', tiendaN: 'Bags of our single-origin coffees.', ig: '@weare.epoca', igN: 'Follow us on Instagram.',
+    precios: 'Prices in Colombian pesos. Allergies or questions? Ask your server.', by: 'Digital experience · social mind',
+    waPedido: 'Hi, I’d like to place a pickup order at', waRes: 'Hi, I’d like to book a table at', festivo: 'Holiday today', dias: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] },
+};
+const qs = new URLSearchParams(location.search);
+const store = (k, v) => { try { v === undefined ? 0 : localStorage.setItem('epoca:' + k, JSON.stringify(v)); return JSON.parse(localStorage.getItem('epoca:' + k)); } catch { return null; } };
+let L = qs.get('lang') || store('lang') || ((navigator.language || 'es').startsWith('es') ? 'es' : 'en');
+let SEDE = qs.get('sede') || store('sede') || 'arzobispado';
+if (!SEDES[SEDE]) SEDE = 'arzobispado';
+const MESA = qs.get('mesa') || '';
+const t = (k) => T[L][k] ?? T.es[k];
+const nm = (it) => (L === 'en' && it.e && it.e[0]) || it.n;
+const ds = (it) => (L === 'en' && it.e ? it.e[1] : it.d) || '';
+const catN = (c) => (L === 'en' ? c.en : c.n);
+
+/* Índice de platos */
+const ITEMS = {};
+CARTA.forEach((c) => c.items.forEach((it, i) => { it.id = c.id + '-' + i; it.cat = c; ITEMS[it.id] = it; }));
+const precioDesde = (it) => it.p ?? Math.min(...it.o.map((o) => o[1]));
+
+/* ── Horario (hora de Colombia) ── */
+function ahoraCO() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  return { fecha: `${p.year}-${p.month}-${p.day}`, wd, h: Number(p.hour) + Number(p.minute) / 60 };
+}
+const addDays = (f, n) => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const diaDe = (f) => new Date(f + 'T12:00:00Z').getUTCDay();
+const tramo = (s, f) => s.h[FESTIVOS.includes(f) ? 0 : diaDe(f)];
+const hora = (x) => { const h = Math.floor(x), m = Math.round((x - h) * 60), am = h < 12, h12 = ((h + 11) % 12) + 1; return L === 'en' ? `${h12}:${String(m).padStart(2, '0')} ${am ? 'a.m.' : 'p.m.'}` : `${h12}:${String(m).padStart(2, '0')} ${am ? 'a. m.' : 'p. m.'}`; };
+function estado(key) {
+  const s = SEDES[key], n = ahoraCO(), hoy = tramo(s, n.fecha);
+  if (hoy && n.h >= hoy[0] && n.h < hoy[1]) return { on: true, txt: `${t('abierto')} · ${t('cierra')} ${hora(hoy[1])}` };
+  if (hoy && n.h < hoy[0]) return { on: false, txt: `${t('cerrado')} · ${t('abre')} ${t('hoy')} ${hora(hoy[0])}` };
+  for (let i = 1; i < 8; i++) { const f = addDays(n.fecha, i), tr = tramo(s, f); if (tr) return { on: false, txt: `${t('cerrado')} · ${t('abre')} ${i === 1 ? t('manana') : t('el') + ' ' + T[L].dias[diaDe(f)] + (L === 'en' ? ' at' : ' a las')} ${hora(tr[0])}` }; }
+  return { on: false, txt: t('cerrado') };
+}
+
+/* ── Portada ── */
+const vid = $('#vid');
+if (PORTADA.video) { vid.src = PORTADA.video; vid.play?.().catch(() => {}); } else vid.remove();
+if ('IntersectionObserver' in window && PORTADA.video) new IntersectionObserver(([e]) => { e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe($('#inicio'));
+
+function pintarSedes() {
+  $('#sedes').innerHTML = Object.entries(SEDES).map(([k, s]) => `<button class="sede ${k === SEDE ? 'on' : ''}" data-s="${k}"><b>${esc(s.n.replace('Época ', ''))}</b><span>${esc(L === 'en' ? s.cEn : s.c)}</span></button>`).join('');
+  const e = estado(SEDE);
+  $('#status').innerHTML = `<i class="dot ${e.on ? '' : 'off'}"></i>${esc(e.txt)}`;
+  $('#reservar').href = `https://wa.me/${SEDES[SEDE].wa}?text=${encodeURIComponent(t('waRes') + ' ' + SEDES[SEDE].n + '.')}`;
+  $('#sedeMini').textContent = SEDES[SEDE].n + (MESA ? ` · ${t('mesa')} ${MESA}` : '');
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-s]'); if (b) { SEDE = b.dataset.s; store('sede', SEDE); pintarSedes(); pintarCasas(); }
+  const l = ev.target.closest('[data-l]'); if (l) { L = l.dataset.l; store('lang', L); todo(); }
+});
+$('#btnLang').onclick = () => { L = L === 'es' ? 'en' : 'es'; store('lang', L); todo(); };
+
+/* ── Carta ── */
+const img = (src, alt, cls = '') => src ? `<img ${cls} src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('nofoto');this.remove()">` : '';
+const precioTxt = (it) => it.o ? it.o.map((o) => `${esc(L === 'en' ? oEn(o[0]) : o[0])} ${cop(o[1])}`).join(' <em>·</em> ') : cop(it.p);
+const oEn = (s) => ({ 'Filtrado para 2 tazas': 'Filter for 2 cups', 'Copa': 'Glass', 'Botella': 'Bottle' }[s] || s);
+
+function fila(it) {
+  const add = it.a ? `<em> · ${L === 'en' ? 'add-ons' : 'adiciones'}</em>` : '';
+  return `<button class="row" data-id="${it.id}"><div class="tx">${it.t ? `<span class="tag">${esc(L === 'en' ? tagEn(it.t) : it.t)}</span>` : ''}<h3>${esc(nm(it))}</h3>${ds(it) ? `<p>${esc(ds(it))}</p>` : ''}<div class="pr">${precioTxt(it)}${add}</div></div>${it.f ? `<div class="ph">${img(it.f, nm(it))}</div>` : `<span class="add" aria-hidden="true">+</span>`}</button>`;
+}
+const tagEn = (s) => ({ 'Sin azúcar añadida': 'No added sugar', 'El favorito del brunch': 'Brunch favorite', 'Todo el día': 'All day', 'Para compartir': 'To share', 'Edición especial': 'Special edition' }[s] || s);
+
+function seccion(c, i) {
+  const h = `<div class="sec-h"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2>${esc(catN(c))}</h2></div>${c.nota ? `<p class="nota">${esc(L === 'en' ? c.notaEn : c.nota)}</p>` : '<div style="height:14px"></div>'}`;
+  let body;
+  if (c.tipo === 'origen') {
+    body = `<div class="stamps">${c.items.map((it) => `<button class="stamp" data-id="${it.id}"><div class="ph">${img(it.f, it.n)}</div>${it.t ? `<div class="tag">${esc(L === 'en' ? tagEn(it.t) : it.t)}</div>` : ''}<h3>${esc(nm(it))}</h3><div class="no">${esc(it.notas ? (L === 'en' ? it.notasEn : it.notas) : ds(it))}</div>${it.o ? it.o.map((o) => `<div class="op"><span>${esc(L === 'en' ? oEn(o[0]) : o[0])}</span><b>${cop(o[1])}</b></div>`).join('') : `<div class="op"><span>${L === 'en' ? 'Tasting' : 'Degustación'}</span><b>${cop(it.p)}</b></div>`}</button>`).join('')}</div>`;
+  } else if (c.tipo === 'barra') {
+    body = `<div class="menu-bar">${c.items.map((it) => `<button class="li" data-id="${it.id}"><span class="nm">${esc(nm(it))}${ds(it) ? `<span class="ds">${esc(ds(it))}</span>` : ''}</span><span class="lead"></span><span class="pr">${it.o ? it.o.map((o) => cop(o[1])).join(' · ') : cop(it.p)}</span></button>`).join('')}</div>`
+      + (c.extras ? `<p class="extras"><b>${t('extras')}:</b> ${c.extras.map((x) => `${esc(L === 'en' ? x[2] : x[0])} +${cop(x[1])}`).join(' · ')}</p>` : '')
+      + (c.id === 'cafe' ? `<div class="glosa"><b>${t('glosa')}</b><p>${t('g1')}</p><p>${t('g2')}</p><p>${t('g3')}</p></div>` : '');
+  } else body = `<div class="list">${c.items.map(fila).join('')}</div>`;
+  return `<section class="sec" id="c-${c.id}" data-cat="${c.id}">${h}${body}</section>`;
+}
+
+function pintarCarta() {
+  const tops = Object.values(ITEMS).filter((x) => x.top && x.f);
+  const topH = `<section class="top" id="c-top" data-cat="top"><div class="sec-h"><span class="num">★</span><h2 style="font:400 31px/1.08 var(--serif);margin:0;color:var(--navy)">${t('top')}</h2></div><p class="nota" style="margin:6px 0 14px;color:var(--muted);font-style:italic;font-size:14px">${t('topN')}</p><div class="rail">${tops.map((it) => `<button class="card" data-id="${it.id}">${img(it.f, nm(it))}<div class="in"><small>${esc(L === 'en' ? it.cat.en : it.cat.n)}</small><b>${esc(nm(it))}</b><span>${cop(precioDesde(it))}</span></div></button>`).join('')}</div></section>`;
+  const casa = `<section class="sec" id="c-casa" data-cat="casa" style="padding-left:0;padding-right:0"><div style="padding:0 18px"><div class="sec-h"><span class="num">◆</span><h2>${t('casa')}</h2></div><p class="nota">${t('casaN')}</p></div><div class="gal">${CASA.map((g) => `<figure>${img(g[0], L === 'en' ? g[2] : g[1])}<figcaption>${esc(L === 'en' ? g[2] : g[1])}</figcaption></figure>`).join('')}</div></section>`;
+  const casas = `<section class="sec" id="c-casas" data-cat="casas"><div class="sec-h"><span class="num">◆</span><h2>${t('casas')}</h2></div><div style="height:14px"></div><div id="casas"></div>
+    <div class="sec-h" style="margin-top:24px"><span class="num">◆</span><h2>${t('mas')}</h2></div><div style="height:14px"></div>
+    <div class="mas"><a href="${LINKS.tarjeta}"><b>${t('tarjeta')}</b><span>${t('tarjetaN')}</span></a><a href="${LINKS.rappi}" target="_blank" rel="noopener"><b>${t('rappi')}</b><span>${t('rappiN')}</span></a><a href="${LINKS.tienda}" target="_blank" rel="noopener"><b>${t('tienda')}</b><span>${t('tiendaN')}</span></a><a href="${LINKS.instagram}" target="_blank" rel="noopener"><b>${t('ig')}</b><span>${t('igN')}</span></a></div></section>
+    <footer><img src="https://epocacafe.co/cdn/shop/files/epoca-sello-roasters.png?width=120" alt="Época Coffee Roasters" /><div>${t('precios')}</div><div class="by">${t('by')}</div></footer>`;
+  $('#main').innerHTML = topH + CARTA.map(seccion).join('') + casa + casas;
+  $('#chips').innerHTML = [['top', L === 'en' ? 'Most loved' : 'Lo más pedido'], ...CARTA.map((c) => [c.id, catN(c)]), ['casa', t('casa')], ['casas', t('casas')]].map(([id, n]) => `<a class="chip" href="#c-${id}" data-chip="${id}">${esc(n)}</a>`).join('');
+  pintarCasas(); espiar();
+}
+
+function pintarCasas() {
+  const el = $('#casas'); if (!el) return;
+  const orden = [SEDE, ...Object.keys(SEDES).filter((k) => k !== SEDE)];
+  el.innerHTML = orden.map((k) => { const s = SEDES[k], e = estado(k); return `<article class="casa"><img src="${esc(s.foto)}" alt="${esc(s.n)}" loading="lazy"><div class="in"><div class="eyebrow" style="color:var(--mustard2)">${esc(L === 'en' ? s.cEn : s.c)}</div><h3>${esc(s.n)}</h3><div style="font-size:14px">${esc(s.dir)}</div><div class="st"><i class="dot ${e.on ? '' : 'off'}"></i>${esc(e.txt)}</div><table class="hrs">${s.hTxt.map((h) => `<tr><td>${esc(L === 'en' ? h[2] : h[0])}</td><td>${esc(L === 'en' ? h[3] : h[1])}</td></tr>`).join('')}</table><p class="bs">${esc(L === 'en' ? s.buenoEn : s.bueno)}</p><div class="acts"><a class="act" href="${s.mapa}" target="_blank" rel="noopener">${svg('pin')}${t('llegar')}</a><a class="act" href="https://wa.me/${s.wa}" target="_blank" rel="noopener">${svg('wa')}${t('wa')}</a><a class="act" href="${s.resena}" target="_blank" rel="noopener">${svg('star')}${t('resena')}</a></div></div></article>`; }).join('');
+}
+const svg = (k) => ({
+  pin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  wa: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.4 4.2 4.5 4.6l1.2-1.1 1.8.8c-.2 1-1 1.7-2 1.7-3.4 0-6.6-3.2-6.6-6.6 0-1 .7-1.8 1.7-2l.8 1.8z"/></svg>',
+  star: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/></svg>',
+}[k]);
+
+/* Chips que siguen la lectura */
+let obs;
+function espiar() {
+  obs?.disconnect();
+  const chips = $('#chips');
+  obs = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { const id = e.target.dataset.cat; chips.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.chip === id)); const on = chips.querySelector('.chip.on'); on && chips.scrollTo({ left: on.offsetLeft - 14, behavior: 'smooth' }); } }); }, { rootMargin: '-120px 0px -65% 0px' });
+  document.querySelectorAll('[data-cat]').forEach((s) => obs.observe(s));
+}
+
+/* ── Hojas ── */
+const veil = $('#veil'), sheet = $('#sheet');
+const abrir = (html) => { sheet.innerHTML = `<div class="grab"><i></i></div><button class="x" aria-label="${t('cerrar')}" data-close>✕</button>` + html; sheet.scrollTop = 0; veil.classList.add('on'); sheet.classList.add('on'); document.body.style.overflow = 'hidden'; };
+const cerrar = () => { veil.classList.remove('on'); sheet.classList.remove('on'); document.body.style.overflow = ''; };
+veil.onclick = cerrar;
+sheet.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) cerrar(); });
+let y0 = null; sheet.addEventListener('touchstart', (e) => { y0 = sheet.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+sheet.addEventListener('touchend', (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 90) cerrar(); y0 = null; });
+
+/* Pedido: { clave: {id, op, ad:[], q} } */
+let PED = store('pedido') || {};
+const guardar = () => { store('pedido', PED); pintarFab(); };
+const lineaPrecio = (l) => { const it = ITEMS[l.id]; if (!it) return 0; const base = it.o ? it.o[l.op ?? 0][1] : it.p; const ad = (l.ad || []).reduce((s, i) => s + (it.a?.[i]?.[1] || 0), 0); return (base + ad) * l.q; };
+const lineaTxt = (l) => { const it = ITEMS[l.id]; const parts = []; if (it.o) parts.push(L === 'en' ? oEn(it.o[l.op ?? 0][0]) : it.o[l.op ?? 0][0]); (l.ad || []).forEach((i) => it.a?.[i] && parts.push('+ ' + it.a[i][0])); return parts.join(' · '); };
+const cuenta = () => Object.values(PED).filter((l) => ITEMS[l.id]).reduce((a, l) => ({ n: a.n + l.q, $: a.$ + lineaPrecio(l) }), { n: 0, $: 0 });
+function pintarFab() { const c = cuenta(); $('#fab').classList.toggle('on', c.n > 0); $('#fabN').textContent = c.n; $('#fabT').textContent = `${t('ver_pedido')} · ${cop(c.$)}`; }
+
+function detalle(id) {
+  const it = ITEMS[id]; if (!it) return;
+  let op = 0, ad = new Set(), q = 1;
+  const total = () => ((it.o ? it.o[op][1] : it.p) + [...ad].reduce((s, i) => s + it.a[i][1], 0)) * q;
+  const pinta = () => {
+    abrir(`${it.f ? `<img class="big" src="${esc(it.f)}" alt="${esc(nm(it))}">` : '<div style="height:26px"></div>'}<div class="bd">${it.t ? `<span class="tag" style="font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard2)">${esc(L === 'en' ? tagEn(it.t) : it.t)}</span>` : `<span class="eyebrow" style="color:var(--mustard2)">${esc(L === 'en' ? it.cat.en : it.cat.n)}</span>`}<h3>${esc(nm(it))}</h3>${it.notas ? `<p class="ds"><b style="color:var(--navy)">${esc(L === 'en' ? it.notasEn : it.notas)}</b></p>` : ''}${ds(it) ? `<p class="ds">${esc(ds(it))}</p>` : ''}
+      ${it.o ? `<div class="lbl">${t('elige')}</div>${it.o.map((o, i) => `<button class="opt radio ${i === op ? 'on' : ''}" data-op="${i}"><span class="bx">${i === op ? '●' : ''}</span><span>${esc(L === 'en' ? oEn(o[0]) : o[0])}</span><b>${cop(o[1])}</b></button>`).join('')}` : ''}
+      ${it.a ? `<div class="lbl">${t('adiciones')}</div>${it.a.map((a, i) => `<button class="opt ${ad.has(i) ? 'on' : ''}" data-ad="${i}"><span class="bx">${ad.has(i) ? '✓' : ''}</span><span>${esc(a[0])}</span><b>+${cop(a[1])}</b></button>`).join('')}` : ''}
+      <div class="qty"><button data-q="-1" aria-label="menos">−</button><b>${q}</b><button data-q="1" aria-label="más">+</button></div></div>
+      <button class="addbtn" data-add><span>${t('agregar')}</span><span>${cop(total())}</span></button><p class="hint">${t('hintAdd')}</p>`);
+  };
+  pinta();
+  sheet.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.op) { op = +b.dataset.op; pinta(); }
+    else if (b.dataset.ad) { const i = +b.dataset.ad; ad.has(i) ? ad.delete(i) : ad.add(i); pinta(); }
+    else if (b.dataset.q) { q = Math.max(1, q + +b.dataset.q); pinta(); }
+    else if (b.hasAttribute('data-add')) {
+      const k = [id, op, [...ad].sort().join('.')].join('|');
+      PED[k] = { id, op, ad: [...ad].sort(), q: (PED[k]?.q || 0) + q }; guardar(); cerrar();
+      if (navigator.vibrate) navigator.vibrate(12);
+    }
+  };
+}
+
+function verPedido() {
+  const pinta = () => {
+    const ls = Object.entries(PED).filter(([, l]) => ITEMS[l.id]); const c = cuenta();
+    abrir(`<div class="ped"><h3>${t('pedido')}${MESA ? ` · ${t('mesa')} ${esc(MESA)}` : ''}</h3>${ls.length ? ls.map(([k, l]) => `<div class="pi"><div class="t"><b>${esc(nm(ITEMS[l.id]))}</b><small>${esc(lineaTxt(l))}</small><div style="font-size:13.5px">${cop(lineaPrecio(l))}</div></div><div class="q"><button data-k="${esc(k)}" data-d="-1">−</button><b>${l.q}</b><button data-k="${esc(k)}" data-d="1">+</button></div></div>`).join('') + `<div class="tot"><span>${t('total')}</span><span>${cop(c.$)}</span></div>
+      <div class="pbtns"><button class="btn navy" data-mesero>${t('mostrar')}</button><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${SEDES[SEDE].wa}?text=${encodeURIComponent(textoWa())}">${t('pedirWa')}</a><button class="btn line" data-vaciar>${t('borrar')}</button></div>` : `<p class="empty">${t('vacio')}</p>`}</div>`);
+  };
+  pinta();
+  sheet.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) { const l = PED[b.dataset.k]; l.q += +b.dataset.d; if (l.q <= 0) delete PED[b.dataset.k]; guardar(); if (!Object.keys(PED).length) cerrar(); else pinta(); }
+    else if (b.hasAttribute('data-vaciar')) { PED = {}; guardar(); cerrar(); }
+    else if (b.hasAttribute('data-mesero')) { cerrar(); mesero(); }
+  };
+}
+function textoWa() {
+  const ls = Object.values(PED).filter((l) => ITEMS[l.id]);
+  return `${t('waPedido')} ${SEDES[SEDE].n}:\n` + ls.map((l) => `• ${l.q} × ${ITEMS[l.id].n}${lineaTxt(l) ? ' (' + lineaTxt(l) + ')' : ''}`).join('\n') + `\n${t('total')}: ${cop(cuenta().$)}`;
+}
+function mesero() {
+  const m = $('#mesero'), ls = Object.values(PED).filter((l) => ITEMS[l.id]);
+  m.innerHTML = `<div class="eyebrow">${t('paraMesero')}${MESA ? ` · ${t('mesa')} ${esc(MESA)}` : ''}</div><h2>${t('pedido')}</h2><div class="ml">${ls.map((l) => `<div>${l.q} × ${esc(ITEMS[l.id].n)}${lineaTxt(l) ? `<small>${esc(lineaTxt(l))}</small>` : ''}</div>`).join('')}<div style="font-weight:600">${t('total')}: ${cop(cuenta().$)}</div></div><button class="btn gold" style="width:100%" data-x>${t('listo')}</button>`;
+  m.classList.add('on'); m.onclick = (e) => { if (e.target.closest('[data-x]')) m.classList.remove('on'); };
+}
+$('#fab').onclick = verPedido;
+
+/* Búsqueda */
+const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+$('#btnBuscar').onclick = () => {
+  abrir(`<div class="srch"><input id="q" type="search" placeholder="${t('buscar')}" autocomplete="off" enterkeyhint="search"></div><div class="res list" id="res"></div>`);
+  const q = $('#q'), res = $('#res');
+  const run = () => { const v = norm(q.value.trim()); if (!v) { res.innerHTML = ''; return; } const hits = Object.values(ITEMS).filter((it) => norm([it.n, it.d, it.e?.[0], it.e?.[1], it.cat.n, it.cat.en, it.notas].join(' ')).includes(v)); res.innerHTML = hits.length ? hits.map(fila).join('') : `<p class="empty">${t('nada')}</p>`; };
+  q.oninput = run; setTimeout(() => q.focus(), 280);
+  sheet.onclick = (e) => { const r = e.target.closest('[data-id]'); if (r) detalle(r.dataset.id); };
+};
+
+/* Clics en la carta */
+$('#main').addEventListener('click', (e) => { const r = e.target.closest('[data-id]'); if (r) detalle(r.dataset.id); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cerrar(); $('#mesero').classList.remove('on'); } });
+
+/* Pintar todo */
+function todo() {
+  document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.l === L));
+  $('#btnLang').textContent = L === 'es' ? 'EN' : 'ES';
+  pintarSedes(); pintarCarta(); pintarFab();
+}
+todo();
+setInterval(() => { pintarSedes(); pintarCasas(); }, 60000);
+if (MESA || qs.get('ver') === 'carta') setTimeout(() => $('#carta').scrollIntoView(), 50);
+})();
+</script>
+</body>
+</html>
