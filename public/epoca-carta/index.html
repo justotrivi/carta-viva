@@ -461,7 +461,7 @@ function verPedido() {
 }
 function textoWa() {
   const ls = Object.values(PED).filter((l) => ITEMS[l.id]);
-  return `${t('waPedido')} ${SEDES[SEDE].n}:\n` + ls.map((l) => `• ${l.q} × ${ITEMS[l.id].n}${lineaTxt(l, 'es') ? ' (' + lineaTxt(l, 'es') + ')' : ''}`).join('\n') + `\n${t('total')}: ${cop(cuenta().$)}`;
+  return `${T.es.waPedido} ${SEDES[SEDE].n}:\n` + ls.map((l) => `• ${l.q} × ${ITEMS[l.id].n}${lineaTxt(l, 'es') ? ' (' + lineaTxt(l, 'es') + ')' : ''}`).join('\n') + `\nTotal: ${cop(cuenta().$)}`;
 }
 function mesero() {
   const m = $('#mesero'), ls = Object.values(PED).filter((l) => ITEMS[l.id]);
