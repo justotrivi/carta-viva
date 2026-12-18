@@ -95,7 +95,7 @@ window.MC = {
      Reemplazan precio/paquetes del tratamiento y agregan "lista": [servicio, valor, nota]. Valor '' = se cotiza en la valoración. */
   porSede: {
     sincelejo: {
-      prp: { n: 'Conoce a Perla', s: 'Tu asistente virtual', k: ['perla', 'asistente'], d: 'Perla te acompaña para conocer los tratamientos de la Dra. Mayra y apartar tu cita.' },
+      prp: { n: 'Conoce a Perla', s: 'Tu asistente virtual', precio: 'Escríbele cuando quieras', k: ['perla', 'asistente'], d: 'Perla te acompaña para conocer los tratamientos de la Dra. Mayra y apartar tu cita.' },
       val: { n: 'Consulta dermatológica', s: 'El primer paso', d: 'Para establecer tu rutina de cuidado y revisar tu piel, uñas y cabello con la Dra. Mayra.', precio: 'Primera vez $230.000', lista: [['Consulta de primera vez (particular)', 230000], ['Control a 1 mes', 70000], ['Control de 2 a 3 meses', 120000], ['Control de 4 a 6 meses', 170000]] },
       clin: { lista: [['Resección de lesiones', ''], ['Resección de tumor', ''], ['Infiltración con medicamento', ''], ['Biopsia de piel', ''], ['Cauterización de lesiones', ''], ['Lobuloplastia', 500000, 'Por oreja']] },
       tox: { precio: 'Desde $840.000', lista: [['Toxina baby', 840000], ['Toxina mujer', 980000, 'Retoque a los 20 días'], ['Toxina hombre', 1200000, 'Retoque a los 20 días']] },
