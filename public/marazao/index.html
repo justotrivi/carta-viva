@@ -306,6 +306,7 @@ function evCard(x){
     <button class="btn navy" style="width:100%" data-reserve="ev" data-ev="${x.id}">${t('Reservar ' + x.t.split(' frente')[0].split(' en ')[0], 'Book ' + x.tEn.split(' by')[0].split(' at ')[0])}</button></div></div>`;
 }
 function spy(){
+  if (!('IntersectionObserver' in window)) return;
   const ids = $$('#chips .chip').map(c => c.dataset.c);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('#chips .chip').forEach(c => { const on = c.dataset.c === e.target.id; c.classList.toggle('on', on); if (on) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }); } }), { rootMargin: '-45% 0px -50% 0px' });
   ids.forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
@@ -434,7 +435,7 @@ function route(raw){
     say(t('En Marazao arman eventos a tu medida: cumpleaños, bodas, aniversarios, empresas y grupos, frente al mar y con el Restaurante Lamar.\n\nEl equipo de eventos te cotiza por WhatsApp.', 'Marazao plans tailor-made events: birthdays, weddings, anniversaries, companies and groups, by the sea with Lamar Restaurant.\n\nThe events team will quote you on WhatsApp.'));
     say(() => quick([{ t: t('Cotizar mi evento', 'Get a quote'), say: t('Quiero cotizar un evento', 'Event quote') }, { t: t('WhatsApp de eventos', 'Events WhatsApp'), href: wa('eventos', t('Hola, quiero cotizar un evento en Marazao.', 'Hi, I’d like an event quote at Marazao.')), wa: 1 }])); return; }
   // Qué incluye / transporte (no publicado)
-  if (/incluye|include|lancha incluida|transporte|transport|almuerzo|lunch|comida incluida|bebida|cover|consumible/.test(n) && !/llegar|como voy|get there/.test(n)) {
+  if (/incluye|include|lancha incluida|transporte|transport|almuerzo|lunch|comida incluida|bebida|cover|consumible/.test(n) && !/lleg|como voy|get there/.test(n)) {
     say(t(`El pasadía cuesta <b>${cop(D.pasadia.precio)}</b> y es para disfrutar el día de playa, piscina, restaurante y bar.\n\nLo que incluye exactamente (lancha, comida o bebidas) lo confirma el equipo según el día, para no decirte algo que no es 🙏`, `The day pass is <b>${cop(D.pasadia.precio)}</b> to enjoy the beach, pool, restaurant and bar.\n\nExactly what’s included (boat, food or drinks) is confirmed by the team for your date, so I don’t tell you something wrong 🙏`));
     say(() => quick([{ t: t('Preguntar por WhatsApp', 'Ask on WhatsApp'), href: wa('eventos', t('Hola, ¿qué incluye el pasadía de $175.000? ¿Incluye la lancha?', 'Hi, what does the $175,000 day pass include? Is the boat included?')), wa: 1 }, { t: t('Reservar pasadía', 'Book day pass'), say: t('Quiero reservar pasadía', 'Book day pass') }])); return; }
   if (/pasadia|pasa dia|dia de sol|day ?pass|club de playa|beach club|solo el dia|por el dia/.test(n)) { if (quiere) { startFlow('pasadia'); return; }
@@ -447,7 +448,7 @@ function route(raw){
   if (/precio|cuanto|valor|cuesta|costo|tarifa|price|cost|how much|rate/.test(n)) {
     say(t('Los precios publicados:\n\n', 'Published prices:\n\n') + [`• ${t('Pasadía', 'Day pass')}: <b>${cop(D.pasadia.precio)}</b>`, ...V.map(x => `• ${esc(t(x.t, x.tEn))} (${esc(t(x.fecha, x.fechaEn))}): <b>${cop(x.precio)}</b>`)].join('\n') + t('\n\nLas habitaciones tienen tarifa según la fecha: te la dan por WhatsApp.', '\n\nRoom rates depend on dates: ask on WhatsApp.'));
     say(() => quick([{ t: t('Reservar', 'Book'), fn: () => { closeChat(); reserve(null); } }, { t: t('Habitaciones', 'Rooms') }])); return; }
-  if (/llegar|como voy|ubica|donde|direcc|lancha|muelle|bodeguita|mapa|isla|tierra bomba|punta arena|get there|where|location|boat|pier|address/.test(n)) {
+  if (/lleg|como voy|ubica|donde|direcc|lancha|muelle|bodeguita|mapa|isla|tierra bomba|punta arena|get there|where|location|boat|pier|address/.test(n)) {
     say(t(`Así llegas 🚤\n\n1. Sales del <b>Muelle La Bodeguita</b>, en el Centro de Cartagena.\n2. <b>10 minutos en lancha</b>.\n3. Llegas a Marazao: ${esc(D.direccion)}.\n\nPara horarios de lancha y si va incluida, el equipo te confirma.`, `Here’s how 🚤\n\n1. Leave from <b>La Bodeguita pier</b>, downtown Cartagena.\n2. <b>10 minutes by boat</b>.\n3. Arrive at Marazao: ${esc(D.direccion)}.\n\nFor boat times and whether it’s included, the team will confirm.`));
     say(() => quick([{ t: 'Google Maps', href: D.mapa }, { t: t('Video: preguntas frecuentes', 'Video: FAQs'), href: D.videoFaq }, { t: t('Horario de lanchas', 'Boat times'), href: wa('eventos', t('Hola, ¿a qué hora salen las lanchas a Marazao desde el Muelle La Bodeguita?', 'Hi, what time do boats leave for Marazao from La Bodeguita pier?')), wa: 1 }])); return; }
   if (/carta|menu del|restaurante|comida|comer|almorzar|cenar|cena|chef|lamar|bar|coctel|cocktail|mojito|trago|vino|wine|food|restaurant|drink|dinner/.test(n)) { if (quiere || /mesa|table/.test(n)) { startFlow('mesa'); return; }
