@@ -44,7 +44,7 @@ a{color:inherit}
 .lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:99px;overflow:hidden;font-size:12px;font-weight:600;letter-spacing:.06em}
 .lang button{padding:7px 11px;opacity:.75}
 .lang button.on{background:#fff;color:var(--navy);opacity:1}
-.hero-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(env(safe-area-inset-bottom) + 96px)}
+.hero-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(env(safe-area-inset-bottom) + 164px)}
 .eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--salmon)}
 .hero h1{font:300 clamp(32px,9vw,48px)/1.02 var(--serif);margin:6px 0 4px;letter-spacing:-.01em}
 .hero p.sub{margin:0 0 6px;font-size:15.5px;opacity:.92;max-width:32ch}
@@ -167,6 +167,19 @@ label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin
 .zoom button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;color:#fff;font-size:30px;width:44px;height:44px}
 
 /* Mara */
+.fab{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 86px);z-index:31;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.fab>*{pointer-events:auto}
+.fab .bub{width:62px;height:62px;border-radius:50%;background:var(--salmon);display:grid;place-items:center;position:relative;box-shadow:0 10px 26px rgba(14,34,50,.35);flex:none}
+.fab .bub svg{width:34px;height:34px}
+.fab .bub .on{position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:#46c37b;border:2.5px solid #fff}
+.fab .bub::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--salmon);opacity:0;animation:fabp 2.4s ease-out infinite}
+@keyframes fabp{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.fab .hi{max-width:220px;background:#fff;color:var(--deep);border-radius:16px 16px 4px 16px;padding:11px 30px 11px 13px;font-size:13.5px;line-height:1.35;text-align:left;box-shadow:0 10px 26px rgba(14,34,50,.22);position:relative;opacity:0;transform:translateY(8px);transition:.35s;visibility:hidden;margin-bottom:8px}
+.fab .hi b{display:block;font-size:14.5px;margin-bottom:2px}
+.fab.show .hi{opacity:1;transform:none;visibility:visible}
+.fab .hx{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;color:#7d8b95;font-size:16px;line-height:1}
+.fab:not(.show) .hx{display:none}
+@media (prefers-reduced-motion:reduce){.fab .bub::before{animation:none}}
 #chat{position:fixed;inset:0;z-index:55;background:#EEE8DF;display:none;flex-direction:column;max-width:640px;margin:0 auto}
 #chat.on{display:flex}
 .ch-h{background:var(--deep);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
@@ -213,6 +226,7 @@ label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin
 
 <main class="wrap" id="main"></main>
 
+<div class="fab" id="fab"><div style="position:relative"><button class="hi" data-mara><b data-i="fabHola"></b><span data-i="fabSub"></span></button><button class="hx" data-fabx aria-label="Cerrar">×</button></div><button class="bub" data-mara aria-label="Mara"><svg viewBox="0 0 24 24" fill="none" stroke="#13293A" stroke-width="1.8" stroke-linecap="round"><path d="M3 15c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/><path d="M3 10c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/></svg><i class="on"></i></button></div>
 <div class="dock"><div class="in">
   <button class="mara" data-mara><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#13293A" stroke-width="1.8" stroke-linecap="round"><path d="M3 15c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/><path d="M3 10c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/></svg><i class="on"></i></span><span data-i="dockMara"></span></button>
   <button class="btn sal" data-reserve data-i="reservar"></button>
@@ -248,7 +262,9 @@ const I = {
   metaLancha: ['🚤 A 10 min en lancha de Cartagena', '🚤 10 min by boat from Cartagena'],
   reservar: ['Reservar', 'Book'],
   hablarMara: ['Pregúntale a Mara', 'Ask Mara'],
-  dockMara: ['Pregúntale a Mara', 'Ask Mara']
+  dockMara: ['Pregúntale a Mara', 'Ask Mara'],
+  fabHola: ['Hola, soy Mara 👋', 'Hi, I’m Mara 👋'],
+  fabSub: ['Te ayudo con reservas, precios, la Noche Buena y cómo llegar.', 'I can help with bookings, prices, Christmas Eve and getting here.']
 };
 
 /* ---------- Render ---------- */
@@ -381,6 +397,7 @@ document.addEventListener('click', e => {
   if (b.dataset.room && $('#sheet').classList.contains('on')) { R.room = b.dataset.room; $$('#pn [data-room]').forEach(x => x.classList.toggle('on', x === b)); return; }
   if (b.dataset.p) { R.n = Math.max(1, Math.min(60, R.n + Number(b.dataset.p))); $('#paxN').textContent = R.n; return; }
   if (b.id === 'fGo') { sendForm(); return; }
+  if (b.hasAttribute('data-fabx')) { $('#fab').classList.remove('show'); try { sessionStorage.setItem('mz_fab', '1'); } catch (e) {} return; }
   if (b.hasAttribute('data-mara')) { openChat(); return; }
   if (b.dataset.ask) { openChat(b.dataset.ask); return; }
   if (b.id === 'heroSnd') { const v = $('#heroVid'); v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; pl(v); } sndLabel(); return; }
@@ -486,13 +503,14 @@ function route(raw){
   if (/reserv|book/.test(n)) { say(t('¿Qué quieres reservar?', 'What would you like to book?')); say(() => quick(MENU().slice(0, -1))); return; }
   say(t('Quiero responderte bien y eso no lo tengo confirmado.', 'I want to get this right and I don’t have it confirmed.')); handoff(raw);
 }
-function openChat(pre){ $$('video').forEach(v => { if (!v.muted || v.dataset.cata !== undefined) v.pause(); }); $('#chat').classList.add('on'); document.body.style.overflow = 'hidden'; $('#chWa').href = wa('eventos', t('Hola Marazao', 'Hi Marazao'));
+function openChat(pre){ $('#fab').classList.remove('show'); try { sessionStorage.setItem('mz_fab', '1'); } catch (e) {} $$('video').forEach(v => { if (!v.muted || v.dataset.cata !== undefined) v.pause(); }); $('#chat').classList.add('on'); document.body.style.overflow = 'hidden'; $('#chWa').href = wa('eventos', t('Hola Marazao', 'Hi Marazao'));
   if (!$('#msgs').children.length) { sys(t('Hoy', 'Today')); if (!pre) { say(hola()); say(() => quick(MENU())); } }
   if (pre) setTimeout(() => send(pre), 250); else setTimeout(() => $('#chIn').focus({ preventScroll: true }), 300); }
 function closeChat(){ $('#chat').classList.remove('on'); document.body.style.overflow = ''; }
 $('#chClose').onclick = closeChat;
 $('#chForm').onsubmit = e => { e.preventDefault(); const v = $('#chIn').value; $('#chIn').value = ''; send(v); };
 if (/[?&]mara\b/.test(location.search)) setTimeout(() => openChat(), 400);
+setTimeout(() => { let seen = null; try { seen = sessionStorage.getItem('mz_fab'); } catch (e) {} if (!seen && !$('#chat').classList.contains('on')) $('#fab').classList.add('show'); }, 2500);
 
 render();
 </script>
