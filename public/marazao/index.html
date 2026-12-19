@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Marazao Beach Hotel & Wellness · Carta Viva</title>
+<meta name="description" content="Hotel, club de playa y restaurante en Tierra Bomba, a 10 minutos de Cartagena. Pasadía, suites, bungalows y noches especiales frente al mar." />
+<meta name="theme-color" content="#1F4A66" />
+<meta name="robots" content="noindex" />
+<meta property="og:title" content="Marazao Beach Hotel & Wellness" />
+<meta property="og:description" content="Escápate al paraíso: pasadía, estadías y noches especiales frente al mar en Tierra Bomba." />
+<meta property="og:image" content="https://marazao.com/wp-content/uploads/2026/10/DSC04874-Large.jpeg" />
+<link rel="icon" href="https://i0.wp.com/marazao.com/wp-content/uploads/2026/10/cropped-Icon-finder-Marazao-1.png?fit=48%2C48&ssl=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://marazao.com" />
+<link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="https://marazao.com/wp-content/uploads/2026/10/DSC04874-Large.jpeg" />
+<style>
+:root{
+  --navy:#1F4A66; --ink:#13293A; --deep:#0E2232; --teal:#A3C6C4; --teal2:#E4EFEE; --salmon:#F7A98F; --salmon2:#E98C6F;
+  --sand:#F6F1EA; --paper:#FFFDF9; --muted:#5E6F7C; --line:rgba(19,41,58,.12); --wa:#25D366;
+  --serif:Aleo, Georgia, serif; --sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto}
+
+/* Portada */
+.hero{position:relative;height:100svh;min-height:580px;max-height:960px;overflow:hidden;background:var(--deep);color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,50,.6) 0%,rgba(14,34,50,0) 26%,rgba(14,34,50,0) 42%,rgba(14,34,50,.82) 72%,rgba(14,34,50,.97) 100%);pointer-events:none}
+.top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 16px) 18px 0}
+.top img{width:150px;height:auto}
+.lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:99px;overflow:hidden;font-size:12px;font-weight:600;letter-spacing:.06em}
+.lang button{padding:7px 11px;opacity:.75}
+.lang button.on{background:#fff;color:var(--navy);opacity:1}
+.hero-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(env(safe-area-inset-bottom) + 24px)}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--salmon)}
+.hero h1{font:300 clamp(36px,10.5vw,56px)/1.02 var(--serif);margin:8px 0 8px;letter-spacing:-.01em}
+.hero p.sub{margin:0 0 6px;font-size:15.5px;opacity:.92;max-width:32ch}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;opacity:.85;margin:10px 0 16px}
+.meta span{display:flex;align-items:center;gap:6px}
+.ctas{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none;padding:0 14px;text-align:center}
+.btn.sal{background:var(--salmon);color:var(--deep)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.85);color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.line{border:1.5px solid var(--navy);color:var(--navy)}
+.btn.wa{background:var(--wa);color:#08361b}
+.btn.sm{min-height:44px;font-size:14px;border-radius:12px}
+
+/* Barra fija */
+.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;box-shadow:0 6px 20px rgba(14,34,50,.22)}
+.bar-top{display:flex;align-items:center;gap:10px;height:54px;padding:env(safe-area-inset-top) 12px 0 16px}
+.bar-top img{width:104px;height:auto}
+.bar-top .sp{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 14px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;text-decoration:none;color:#fff;padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:500;white-space:nowrap;transition:.2s}
+.chip.on{background:var(--salmon);border-color:var(--salmon);color:var(--deep)}
+
+/* Secciones */
+main{padding-bottom:120px}
+.sec{padding:34px 18px 6px}
+.k{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--salmon2)}
+.sec h2{font:300 30px/1.1 var(--serif);margin:6px 0 6px;color:var(--navy)}
+.sec .lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(19,41,58,.35)}
+.card+.card{margin-top:14px}
+.ph{position:relative;aspect-ratio:4/3;background:var(--teal2);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.tall{aspect-ratio:4/5}
+.ph .tag{position:absolute;left:12px;top:12px;background:rgba(14,34,50,.78);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:6px 10px;border-radius:99px;backdrop-filter:blur(4px)}
+.ph .tag.s{background:var(--salmon);color:var(--deep)}
+.ph.noimg{display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),#2c6a8c)}
+.ph.noimg img{width:46%;height:auto;object-fit:contain;opacity:.95}
+.cb{padding:16px 16px 18px}
+.cb h3{font:400 22px/1.15 var(--serif);margin:0 0 6px;color:var(--ink)}
+.cb p{margin:0 0 12px;color:#3b4c59}
+.price{display:flex;align-items:baseline;gap:8px;margin:2px 0 12px}
+.price b{font:500 26px/1 var(--serif);color:var(--navy)}
+.price span{font-size:12.5px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ul.inc{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:7px}
+ul.inc li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px}
+ul.inc li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F4A66' stroke-width='3'%3E%3Cpath d='M5 12l5 5L19 8'/%3E%3C/svg%3E") center/12px no-repeat}
+.menu{border-top:1px solid var(--line);margin:4px 0 14px;padding-top:12px;display:grid;gap:10px}
+.menu div small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.menu div{font:400 16px/1.35 var(--serif)}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:100%;scroll-snap-align:start;object-fit:cover;aspect-ratio:4/5;cursor:zoom-in}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+.note{font-size:12.5px;color:var(--muted);margin:-4px 0 12px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:var(--teal2);color:var(--navy);font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:99px;margin-bottom:12px}
+.promo{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center;margin-top:14px}
+.promo b{font:400 19px/1.2 var(--serif);display:block;margin-bottom:3px}
+.promo p{margin:0;font-size:13.5px;opacity:.85}
+.promo .btn{flex:none;min-height:44px;font-size:13.5px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.stamps span{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.4);display:grid;place-items:center;font:400 16px var(--serif);color:rgba(255,255,255,.75)}.stamps span.g{border:0;background:var(--salmon);color:var(--deep);font-size:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.mini .ph{aspect-ratio:1/1}
+.mini div.t{padding:10px 12px 12px}
+.mini b{font:400 16px/1.2 var(--serif);display:block;margin-bottom:3px}
+.mini span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.steps{display:grid;gap:0;margin:0 0 16px;counter-reset:s}
+.step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--salmon);color:var(--deep);display:grid;place-items:center;font:500 15px var(--serif)}
+.step b{display:block;font-weight:600}
+.step span{font-size:13.5px;color:var(--muted)}
+.contact{display:grid;gap:8px}
+.contact a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border-radius:14px;padding:14px 16px;text-decoration:none;box-shadow:0 1px 0 var(--line)}
+.contact a small{display:block;color:var(--muted);font-size:12px}
+.contact a b{font-weight:600}
+.contact a i{font-style:normal;color:var(--navy);font-size:18px}
+footer{text-align:center;padding:28px 18px 10px;color:var(--muted);font-size:12px}
+footer a{color:var(--navy)}
+
+/* Barra inferior */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,241,234,0),var(--sand) 30%)}
+.dock .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:8px}
+.dock .mara{display:flex;align-items:center;gap:8px;background:var(--deep);color:#fff;border-radius:14px;padding:0 14px 0 8px;min-height:52px;font-weight:600;font-size:14.5px}
+.av{width:38px;height:38px;border-radius:50%;flex:none;background:var(--salmon);display:grid;place-items:center;position:relative}
+.av svg{width:24px;height:24px}
+.av .on{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#46c37b;border:2px solid var(--deep)}
+
+/* Hojas */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(14,34,50,.55);animation:fd .2s}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:up .25s ease-out;max-width:640px;margin:0 auto}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+@keyframes fd{from{opacity:0}}
+.grab{width:42px;height:5px;border-radius:9px;background:#d6d0c7;margin:0 auto 12px}
+.pn h3{font:400 24px/1.15 var(--serif);margin:0 0 4px;color:var(--navy)}
+.pn p.s{margin:0 0 14px;color:var(--muted);font-size:14px}
+.opt{display:grid;gap:8px;margin-bottom:12px}
+.opt button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.opt button b{display:block;font-weight:600}
+.opt button small{color:var(--muted);font-size:12.5px}
+.opt button.on{border-color:var(--navy);background:var(--teal2)}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 5px}
+.in-f{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font:inherit;font-size:16px;background:#fff;color:var(--ink);margin-bottom:12px;min-height:48px}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px;background:#fff}
+.stepper button{width:42px;height:40px;border-radius:9px;background:var(--teal2);font-size:20px;color:var(--navy)}
+.stepper b{font-size:16px}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:14px}
+.zoom.on{display:flex}
+.zoom img{max-height:100%;max-width:100%;object-fit:contain}
+.zoom button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;color:#fff;font-size:30px;width:44px;height:44px}
+
+/* Mara */
+#chat{position:fixed;inset:0;z-index:55;background:#EEE8DF;display:none;flex-direction:column;max-width:640px;margin:0 auto}
+#chat.on{display:flex}
+.ch-h{background:var(--deep);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.ch-h .x{font-size:28px;padding:0 6px;line-height:1}
+.ch-h .nm{font-weight:600;font-size:15px}
+.ch-h .st{font-size:11.5px;color:var(--teal)}
+.ch-h a.w{background:var(--wa);color:#08361b;font-size:11px;font-weight:700;letter-spacing:.04em;padding:8px 11px;border-radius:99px;text-decoration:none;white-space:nowrap}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:6px}
+.mb{max-width:84%;padding:9px 12px 7px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.06);animation:fd .2s}
+.mb.b{background:#fff;align-self:flex-start;border-bottom-left-radius:5px}
+.mb.u{background:#D7ECE9;align-self:flex-end;border-bottom-right-radius:5px}
+.mb .tm{display:block;text-align:right;font-size:10.5px;color:#8a96a0;margin-top:2px}
+.sys{align-self:center;font-size:11.5px;color:#6f7b84;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:99px;margin:4px 0;text-align:center}
+.qk{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;align-self:flex-start;max-width:96%}
+.qk button,.qk a{background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:8px 13px;font-size:13.5px;font-weight:600;text-decoration:none}
+.qk a.wa{background:var(--wa);border-color:var(--wa);color:#08361b}
+.typing{align-self:flex-start;background:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa7b0;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.3}}
+.ch-in{display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#EEE8DF}
+.ch-in input{flex:1;border:0;border-radius:24px;padding:12px 16px;font-size:16px;background:#fff;outline:none;min-width:0}
+.ch-in button{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="inicio">
+  <img id="heroImg" alt="" fetchpriority="high" />
+  <div class="top"><img id="logoTop" alt="Marazao Beach Hotel & Wellness" /><div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
+  <div class="hero-in wrap">
+    <div class="eyebrow" data-i="eyebrow"></div>
+    <h1 data-i="h1"></h1>
+    <p class="sub" data-i="sub"></p>
+    <div class="meta"><span>★ <b id="rating"></b> Google</span><span data-i="metaLancha"></span></div>
+    <div class="ctas"><button class="btn sal" data-reserve data-i="reservar"></button><button class="btn ghost" data-mara data-i="hablarMara"></button></div>
+  </div>
+</header>
+
+<nav class="bar" id="bar">
+  <div class="bar-top"><img id="logoBar" alt="Marazao" /><div class="sp"></div><div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
+  <div class="chips" id="chips"></div>
+</nav>
+
+<main class="wrap" id="main"></main>
+
+<div class="dock"><div class="in">
+  <button class="mara" data-mara><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#13293A" stroke-width="1.8" stroke-linecap="round"><path d="M3 15c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/><path d="M3 10c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/></svg><i class="on"></i></span><span data-i="dockMara"></span></button>
+  <button class="btn sal" data-reserve data-i="reservar"></button>
+</div></div>
+
+<div class="sheet" id="sheet"><div class="bg" data-close></div><div class="pn" id="pn"></div></div>
+<div class="zoom" id="zoom"><button aria-label="Cerrar" data-zclose>×</button><img id="zimg" alt="" /></div>
+
+<div id="chat" role="dialog" aria-label="Mara">
+  <div class="ch-h"><button class="x" id="chClose" aria-label="Cerrar">‹</button><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#13293A" stroke-width="1.8" stroke-linecap="round"><path d="M3 15c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/><path d="M3 10c2.5-2 4.5-2 7 0s4.5 2 7 0 3.5-1.5 4-1.5"/></svg><i class="on"></i></span><div style="flex:1;min-width:0"><div class="nm">Mara · Marazao</div><div class="st" id="chSt"></div></div><a class="w" id="chWa" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div id="msgs" aria-live="polite"></div>
+  <form class="ch-in" id="chForm"><input id="chIn" autocomplete="off" enterkeyhint="send" /><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+</div>
+
+<script src="/marazao/data.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cop = n => '$' + Number(n).toLocaleString('es-CO');
+const store = { get: k => { try { return localStorage.getItem('mz_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('mz_' + k, v); } catch (e) {} } };
+let L = store.get('lang') || ((navigator.language || 'es').startsWith('es') ? 'es' : 'es');
+const t = (es, en) => L === 'en' && en ? en : es;
+const wa = (line, msg) => 'https://wa.me/' + D.wa[line].num + '?text=' + encodeURIComponent(msg);
+const vivos = () => D.temporada.filter(x => Date.now() < new Date(x.hasta).getTime());
+const fDate = v => { if (!v) return ''; const d = new Date(v + 'T12:00:00'); return d.toLocaleDateString(L === 'en' ? 'en-US' : 'es-CO', { weekday: 'short', day: 'numeric', month: 'short' }); };
+const today = () => { const d = new Date(Date.now() - 5 * 3600e3); return d.toISOString().slice(0, 10); };
+
+const I = {
+  eyebrow: ['Tierra Bomba · Cartagena', 'Tierra Bomba · Cartagena'],
+  h1: ['Escápate al paraíso', 'Escape to paradise'],
+  sub: ['Hotel, club de playa y restaurante frente al mar. Día de sol y estadías con estilo.', 'Hotel, beach club and restaurant by the sea. Sunny days and stylish stays.'],
+  metaLancha: ['🚤 A 10 min en lancha de Cartagena', '🚤 10 min by boat from Cartagena'],
+  reservar: ['Reservar', 'Book'],
+  hablarMara: ['Pregúntale a Mara', 'Ask Mara'],
+  dockMara: ['Pregúntale a Mara', 'Ask Mara']
+};
+
+/* ---------- Render ---------- */
+function render(){
+  document.documentElement.lang = L;
+  $$('[data-i]').forEach(el => { const v = I[el.dataset.i]; if (v) el.textContent = t(v[0], v[1]); });
+  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  $('#heroImg').src = D.fotos.hero; $('#logoTop').src = D.logo; $('#logoBar').src = D.logo; $('#rating').textContent = D.rating;
+  $('#chSt').textContent = t('Asistente virtual · responde al instante', 'Virtual assistant · instant replies');
+  $('#chIn').placeholder = t('Escríbele a Mara…', 'Message Mara…');
+  const V = vivos();
+  const secs = [
+    ...(V.length ? [['temporada', t('Esta temporada', 'This season')]] : []),
+    ['pasadia', t('Pasadía', 'Day pass')], ['habitaciones', t('Habitaciones', 'Rooms')], ['restaurante', t('Restaurante', 'Restaurant')],
+    ['experiencias', t('Experiencias', 'Experiences')], ['tarjeta', t('Tarjeta Marazao', 'Marazao Card')], ['llegar', t('Cómo llegar', 'Getting here')], ['contacto', t('Contacto', 'Contact')]
+  ];
+  $('#chips').innerHTML = secs.map(([id, n]) => `<a class="chip" href="#${id}" data-c="${id}">${esc(n)}</a>`).join('');
+  let h = '';
+  if (V.length) h += `<section class="sec" id="temporada"><div class="k">${t('Fechas especiales', 'Special dates')}</div><h2>${t('Noches para recordar', 'Nights to remember')}</h2><p class="lead">${t('Cupos limitados. Reserva por WhatsApp.', 'Limited seats. Book on WhatsApp.')}</p>${V.map(evCard).join('')}</section>`;
+  h += `<section class="sec" id="pasadia"><div class="k">${t('Día de sol', 'Day pass')}</div><h2>${t('Pasadía Marazao', 'Marazao day pass')}</h2>
+    <div class="card"><div class="ph tall"><img loading="lazy" src="${D.pasadia.foto}" alt=""><span class="tag s">${t('El plan favorito', 'Guest favorite')}</span></div><div class="cb">
+    <p>${t('Disfruta un día de sol frente al mar: playa, piscina, restaurante y bar, y vuelve a casa con la sensación de haber estado de vacaciones.', 'Enjoy a sunny day by the sea: beach, pool, restaurant and bar, and head home feeling like you were on vacation.')}</p>
+    <div class="price"><b>${cop(D.pasadia.precio)}</b><span>${t('según el catálogo de Marazao', 'per Marazao’s catalog')}</span></div>
+    <p class="note">${t('Mara te cuenta qué incluye y el equipo te confirma disponibilidad.', 'Mara can tell you what’s included and the team confirms availability.')}</p>
+    <div class="row"><button class="btn navy sm" data-reserve="pasadia">${t('Reservar pasadía', 'Book day pass')}</button><button class="btn line sm" data-ask="${t('¿Qué incluye el pasadía?', 'What does the day pass include?')}">${t('¿Qué incluye?', 'What’s included?')}</button></div></div></div></section>`;
+  h += `<section class="sec" id="habitaciones"><div class="k">${t('Estadías con estilo', 'Stylish stays')}</div><h2>${t('Despierta frente al mar', 'Wake up by the sea')}</h2><p class="lead">${t('Con la brisa del Caribe y una vista privilegiada hacia Cartagena.', 'With the Caribbean breeze and a privileged view of Cartagena.')}</p>
+    ${D.habitaciones.map(r => `<div class="card"><div class="ph${r.f ? '' : ' noimg'}">${r.f ? `<img loading="lazy" src="${r.f}" alt="">` : `<img src="${D.logo}" alt="">`}</div><div class="cb"><h3>${esc(t(r.n, r.en))}</h3><p>${esc(t(r.d, r.dEn))}</p><div class="price"><span>${t('Tarifa según la fecha · te la dan por WhatsApp', 'Rate depends on dates · ask on WhatsApp')}</span></div><button class="btn navy sm" style="width:100%" data-reserve="hab" data-room="${r.id}">${t('Ver disponibilidad', 'Check availability')}</button></div></div>`).join('')}
+    <div class="promo"><div style="flex:1"><b>${t('¿Primera vez en Marazao?', 'First time at Marazao?')}</b><p>${t('Pregunta por el descuento en tu primera reserva.', 'Ask about the discount on your first booking.')}</p></div><a class="btn sal" target="_blank" rel="noopener" href="${wa('hotel', t('Hola, quiero el descuento de mi primera reserva en Marazao.', 'Hi, I’d like the first-booking discount at Marazao.'))}">${t('Pedirlo', 'Ask')}</a></div></section>`;
+  h += `<section class="sec" id="restaurante"><div class="k">${t('Restaurante & Bar', 'Restaurant & Bar')}</div><h2>${t('Restaurante Lamar', 'Lamar Restaurant')}</h2>
+    <div class="card"><div class="ph tall"><img loading="lazy" src="${D.fotos.cena}" alt=""><span class="tag">${t('Cocina del chef Fran Torres', 'Chef Fran Torres’ kitchen')}</span></div><div class="cb">
+    <p>${t('Un mojito, la brisa del mar y el sonido de las olas: en Marazao cada sorbo sabe a vacaciones. De día, sabores del Caribe; de noche, cenas con Cartagena iluminada al frente.', 'A mojito, the sea breeze and the sound of the waves: at Marazao every sip tastes like vacation. Caribbean flavors by day; dinners facing Cartagena’s skyline by night.')}</p>
+    <div class="row"><button class="btn navy sm" data-reserve="mesa">${t('Reservar mesa', 'Book a table')}</button><button class="btn line sm" data-ask="${t('Quiero ver la carta del restaurante', 'I’d like to see the restaurant menu')}">${t('Ver la carta', 'See the menu')}</button></div></div></div></section>`;
+  h += `<section class="sec" id="experiencias"><div class="k">Wellness</div><h2>${t('Todo en un solo lugar', 'All in one place')}</h2><div class="grid2">
+    ${D.experiencias.map(x => `<div class="mini"><div class="ph"><img loading="lazy" src="${x.f}" alt=""></div><div class="t"><b>${esc(t(x.n, x.en))}</b><span>${esc(t(x.d, x.dEn))}</span></div></div>`).join('')}</div>
+    <div class="promo"><div style="flex:1"><b>${t('Eventos y celebraciones', 'Events & celebrations')}</b><p>${t('Cumpleaños, bodas, empresas y grupos: arman el plan a tu medida.', 'Birthdays, weddings, companies and groups: tailor-made plans.')}</p></div><button class="btn sal" data-reserve="evento">${t('Cotizar', 'Get a quote')}</button></div></section>`;
+  h += `<section class="sec" id="tarjeta"><div class="k">${t('Fidelización', 'Loyalty')}</div><h2>${t('Tarjeta Marazao', 'Marazao Card')}</h2><p class="lead">${t('Cada visita suma un sello. Sin app y sin papel: vive en tu celular.', 'Every visit earns a stamp. No app, no paper: it lives on your phone.')}</p>
+    <div class="card" style="background:var(--deep);color:#fff"><div class="cb"><div class="stamps">${Array.from({ length: D.tarjeta.sellos }, (_, i) => { const r = D.tarjeta.premios.find(p => p.v === i + 1); return `<span class="${r ? 'g' : ''}">${r ? '🎁' : i + 1}</span>`; }).join('')}</div>
+    <ul class="inc" style="margin-top:14px">${D.tarjeta.premios.map(p => `<li>${t('Visita', 'Visit')} ${p.v}: ${esc(t(p.t, p.en))}</li>`).join('')}<li>${t('Un detalle de la casa en tu cumpleaños', 'A treat from the house on your birthday')}</li></ul>
+    <div class="row"><a class="btn sal sm" href="/marazao/tarjeta">${t('Unirme gratis', 'Join free')}</a><a class="btn ghost sm" href="/marazao/tarjeta?ya=1">${t('Ya tengo tarjeta', 'I have a card')}</a></div></div></div></section>`;
+  h += `<section class="sec" id="llegar"><div class="k">${t('Cómo llegar', 'Getting here')}</div><h2>${t('Más cerca de lo que imaginas', 'Closer than you think')}</h2><div class="card"><div class="cb"><div class="steps">
+    <div class="step"><span class="n">1</span><div><b>${t('Muelle La Bodeguita', 'La Bodeguita pier')}</b><span>${t('En el Centro de Cartagena, de ahí salen las lanchas.', 'In downtown Cartagena, where the boats leave from.')}</span></div></div>
+    <div class="step"><span class="n">2</span><div><b>${t('10 minutos en lancha', '10 minutes by boat')}</b><span>${t('Cambias el ruido de la ciudad por la calma del mar.', 'Trade the city noise for the calm of the sea.')}</span></div></div>
+    <div class="step"><span class="n">3</span><div><b>Marazao · Punta Arena</b><span>${esc(D.direccion)}, ${t('isla de Tierra Bomba', 'Tierra Bomba island')}.</span></div></div></div>
+    <div class="row"><a class="btn navy sm" target="_blank" rel="noopener" href="${D.mapa}">Google Maps</a><a class="btn line sm" target="_blank" rel="noopener" href="${D.videoFaq}">${t('Video: preguntas', 'Video: FAQs')}</a></div></div></div></section>`;
+  h += `<section class="sec" id="contacto"><div class="k">${t('Contacto', 'Contact')}</div><h2>${t('Escríbenos', 'Get in touch')}</h2><div class="contact">
+    <a target="_blank" rel="noopener" href="${wa('hotel', t('Hola Marazao, quiero información.', 'Hi Marazao, I’d like some information.'))}"><span><small>${t('Información y hospedaje', 'Information & stays')}</small><b>WhatsApp ${D.wa.hotel.txt}</b></span><i>›</i></a>
+    <a target="_blank" rel="noopener" href="${wa('eventos', t('Hola Marazao, quiero información de pasadías y eventos.', 'Hi Marazao, I’d like information on day passes and events.'))}"><span><small>${t('Pasadías, eventos y reservas', 'Day passes, events & bookings')}</small><b>WhatsApp ${D.wa.eventos.txt}</b></span><i>›</i></a>
+    <a href="mailto:${D.correo}"><span><small>${t('Correo', 'Email')}</small><b>${D.correo}</b></span><i>›</i></a>
+    <a target="_blank" rel="noopener" href="https://instagram.com/${D.instagram}"><span><small>Instagram</small><b>@${D.instagram}</b></span><i>›</i></a>
+    <a target="_blank" rel="noopener" href="${D.resena}"><span><small>${t('¿Ya nos visitaste?', 'Been here?')}</small><b>${t('Déjanos tu reseña en Google', 'Leave us a Google review')}</b></span><i>★</i></a></div></section>
+    <footer><img src="${D.fotos.bandera}" alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-bottom:18px">${t('Precios en pesos colombianos. Disponibilidad sujeta a confirmación por WhatsApp.', 'Prices in Colombian pesos. Availability confirmed on WhatsApp.')}<br><br>Carta Viva · ${t('Experiencia digital', 'Digital experience')} · social mind</footer>`;
+  $('#main').innerHTML = h;
+  $$('.gal').forEach(g => g.addEventListener('scroll', () => { const i = Math.round(g.scrollLeft / g.clientWidth); g.parentElement.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', i === j)); }, { passive: true }));
+  spy();
+}
+function evCard(x){
+  return `<div class="card" id="ev-${x.id}"><div class="ph tall">${x.fotos.length > 1 ? `<div class="gal">${x.fotos.map(f => `<img loading="lazy" src="${f}" alt="" data-zoom>`).join('')}</div><div class="dots">${x.fotos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : `<img loading="lazy" src="${x.fotos[0]}" alt="">`}<span class="tag s">${esc(t(x.fecha, x.fechaEn))}</span></div><div class="cb">
+    <h3>${esc(t(x.t, x.tEn))}</h3><p>${esc(t(x.d, x.dEn))} ${esc(x.lugar)}.</p>
+    <ul class="inc">${(L === 'en' ? x.incluyeEn : x.incluye).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    ${x.menu ? `<div class="menu">${x.menu.map(m => `<div><small>${esc(t(m[0], m[1]))}</small>${esc(t(m[2], m[3]))}</div>`).join('')}</div>` : ''}
+    <div class="price"><b>${cop(x.precio)}</b><span>${t('valor publicado por Marazao', 'price published by Marazao')}</span></div>
+    <button class="btn navy" style="width:100%" data-reserve="ev" data-ev="${x.id}">${t('Reservar ' + x.t.split(' frente')[0].split(' en ')[0], 'Book ' + x.tEn.split(' by')[0].split(' at ')[0])}</button></div></div>`;
+}
+function spy(){
+  const ids = $$('#chips .chip').map(c => c.dataset.c);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('#chips .chip').forEach(c => { const on = c.dataset.c === e.target.id; c.classList.toggle('on', on); if (on) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }); } }), { rootMargin: '-45% 0px -50% 0px' });
+  ids.forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+
+/* ---------- Reservas (hoja) ---------- */
+let R = {};
+function openSheet(html){ $('#pn').innerHTML = '<div class="grab"></div>' + html; $('#sheet').classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeSheet(){ $('#sheet').classList.remove('on'); document.body.style.overflow = ''; }
+function reserve(kind, extra){
+  R = { kind, n: 2, room: extra?.room || 'suite', ev: extra?.ev || (vivos()[0] || {}).id };
+  if (!kind) {
+    const V = vivos();
+    return openSheet(`<h3>${t('¿Qué quieres reservar?', 'What would you like to book?')}</h3><p class="s">${t('Te dejamos el mensaje listo para WhatsApp.', 'We’ll prepare your WhatsApp message.')}</p><div class="opt">
+      ${V.map(x => `<button data-k="ev" data-ev="${x.id}"><span><b>${esc(t(x.t, x.tEn))}</b><small>${esc(t(x.fecha, x.fechaEn))} · ${cop(x.precio)}</small></span>›</button>`).join('')}
+      <button data-k="pasadia"><span><b>${t('Pasadía', 'Day pass')}</b><small>${cop(D.pasadia.precio)}</small></span>›</button>
+      <button data-k="hab"><span><b>${t('Hospedaje', 'Stay')}</b><small>${t('Suite o bungalow', 'Suite or bungalow')}</small></span>›</button>
+      <button data-k="mesa"><span><b>${t('Mesa en el restaurante', 'Restaurant table')}</b><small>Restaurante Lamar</small></span>›</button>
+      <button data-k="evento"><span><b>${t('Evento o grupo', 'Event or group')}</b><small>${t('Cotización a tu medida', 'Tailor-made quote')}</small></span>›</button></div>`);
+  }
+  formSheet();
+}
+function formSheet(){
+  const k = R.kind, ev = D.temporada.find(x => x.id === R.ev);
+  let title, sub, fields = '';
+  const pax = `<label class="f">${t('Personas', 'Guests')}</label><div class="stepper"><button type="button" data-p="-1">−</button><b id="paxN">${R.n}</b><button type="button" data-p="1">+</button></div>`;
+  const nom = `<label class="f">${t('Tu nombre', 'Your name')}</label><input class="in-f" id="fNom" autocomplete="name" value="${esc(store.get('nombre') || '')}" placeholder="${t('Nombre y apellido', 'Full name')}">`;
+  if (k === 'ev') { title = t(ev.t, ev.tEn); sub = `${t(ev.fecha, ev.fechaEn)} · ${ev.lugar} · ${cop(ev.precio)}`; fields = pax + nom; }
+  if (k === 'pasadia') { title = t('Reservar pasadía', 'Book a day pass'); sub = cop(D.pasadia.precio) + ' · ' + t('el equipo te confirma qué incluye', 'the team confirms what’s included'); fields = `<label class="f">${t('Fecha', 'Date')}</label><input class="in-f" type="date" id="fD1" min="${today()}">` + pax + nom; }
+  if (k === 'hab') { title = t('Ver disponibilidad', 'Check availability'); sub = t('La tarifa depende de las fechas.', 'Rates depend on dates.');
+    fields = `<div class="opt">${D.habitaciones.map(r => `<button type="button" data-room="${r.id}" class="${r.id === R.room ? 'on' : ''}"><b>${esc(t(r.n, r.en))}</b></button>`).join('')}</div>
+      <div class="row"><div><label class="f">${t('Llegada', 'Check-in')}</label><input class="in-f" type="date" id="fD1" min="${today()}"></div><div><label class="f">${t('Salida', 'Check-out')}</label><input class="in-f" type="date" id="fD2" min="${today()}"></div></div>` + pax + nom; }
+  if (k === 'mesa') { title = t('Reservar mesa', 'Book a table'); sub = 'Restaurante Lamar'; fields = `<label class="f">${t('Fecha', 'Date')}</label><input class="in-f" type="date" id="fD1" min="${today()}"><label class="f">${t('Hora aproximada', 'Approx. time')}</label><input class="in-f" type="time" id="fH">` + pax + nom; }
+  if (k === 'evento') { title = t('Cotizar evento', 'Event quote'); sub = t('Cumpleaños, bodas, empresas, grupos.', 'Birthdays, weddings, companies, groups.');
+    fields = `<label class="f">${t('¿Qué celebras?', 'What are you celebrating?')}</label><input class="in-f" id="fTipo" placeholder="${t('Ej.: cumpleaños', 'e.g. birthday')}"><label class="f">${t('Fecha', 'Date')}</label><input class="in-f" type="date" id="fD1" min="${today()}">` + pax + nom; }
+  openSheet(`<h3>${esc(title)}</h3><p class="s">${esc(sub)}</p>${fields}<button class="btn wa" style="width:100%" id="fGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.7 11.7 0 01-4.6-4.1c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg>${t('Enviar por WhatsApp', 'Send on WhatsApp')}</button><p class="s" style="margin:10px 0 0;font-size:12px;text-align:center">${t('Se abre WhatsApp con tu mensaje listo. Marazao te confirma.', 'WhatsApp opens with your message ready. Marazao confirms.')}</p>`);
+}
+function sendForm(){
+  const v = id => ($('#' + id) || {}).value || '';
+  const nom = v('fNom').trim(); if (nom) store.set('nombre', nom);
+  const k = R.kind, ev = D.temporada.find(x => x.id === R.ev), room = D.habitaciones.find(r => r.id === R.room);
+  const yo = nom ? t(`Hola, soy ${nom}. `, `Hi, I’m ${nom}. `) : t('Hola. ', 'Hi. ');
+  let msg, line = 'eventos';
+  if (k === 'ev') msg = yo + t(`Quiero reservar ${ev.t} (${ev.fecha}, ${ev.lugar}) para ${R.n} personas.`, `I’d like to book ${ev.tEn} (${ev.fechaEn}, ${ev.lugar}) for ${R.n} guests.`);
+  if (k === 'pasadia') msg = yo + t(`Quiero reservar el pasadía${v('fD1') ? ' para el ' + fDate(v('fD1')) : ''}, ${R.n} personas. ¿Qué incluye y cómo pago?`, `I’d like to book the day pass${v('fD1') ? ' for ' + fDate(v('fD1')) : ''}, ${R.n} guests. What’s included and how do I pay?`);
+  if (k === 'hab') { line = 'hotel'; msg = yo + t(`Quiero saber disponibilidad y tarifa de ${room.n}${v('fD1') ? ': llegada ' + fDate(v('fD1')) : ''}${v('fD2') ? ', salida ' + fDate(v('fD2')) : ''}, ${R.n} personas.`, `I’d like availability and rates for the ${room.en}${v('fD1') ? ': check-in ' + fDate(v('fD1')) : ''}${v('fD2') ? ', check-out ' + fDate(v('fD2')) : ''}, ${R.n} guests.`); }
+  if (k === 'mesa') msg = yo + t(`Quiero reservar mesa en el Restaurante Lamar${v('fD1') ? ' el ' + fDate(v('fD1')) : ''}${v('fH') ? ' a las ' + v('fH') : ''}, ${R.n} personas.`, `I’d like a table at Lamar${v('fD1') ? ' on ' + fDate(v('fD1')) : ''}${v('fH') ? ' at ' + v('fH') : ''}, ${R.n} guests.`);
+  if (k === 'evento') msg = yo + t(`Quiero cotizar un evento${v('fTipo') ? ' (' + v('fTipo') + ')' : ''}${v('fD1') ? ' para el ' + fDate(v('fD1')) : ''}, ${R.n} personas.`, `I’d like a quote for an event${v('fTipo') ? ' (' + v('fTipo') + ')' : ''}${v('fD1') ? ' on ' + fDate(v('fD1')) : ''}, ${R.n} guests.`);
+  window.open(wa(line, msg), '_blank', 'noopener'); closeSheet();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, a'); if (!b) { if (e.target.closest('[data-close]')) closeSheet(); return; }
+  if (b.dataset.l) { L = b.dataset.l; store.set('lang', L); render(); if ($('#chat').classList.contains('on')) $('#chIn').placeholder = t('Escríbele a Mara…', 'Message Mara…'); return; }
+  if (b.hasAttribute('data-reserve')) { reserve(b.dataset.reserve || null, { room: b.dataset.room, ev: b.dataset.ev }); return; }
+  if (b.dataset.k) { R.kind = b.dataset.k; if (b.dataset.ev) R.ev = b.dataset.ev; formSheet(); return; }
+  if (b.dataset.room && $('#sheet').classList.contains('on')) { R.room = b.dataset.room; $$('#pn [data-room]').forEach(x => x.classList.toggle('on', x === b)); return; }
+  if (b.dataset.p) { R.n = Math.max(1, Math.min(60, R.n + Number(b.dataset.p))); $('#paxN').textContent = R.n; return; }
+  if (b.id === 'fGo') { sendForm(); return; }
+  if (b.hasAttribute('data-mara')) { openChat(); return; }
+  if (b.dataset.ask) { openChat(b.dataset.ask); return; }
+  if (b.hasAttribute('data-zclose')) { $('#zoom').classList.remove('on'); return; }
+});
+document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { $('#zimg').src = z.src; $('#zoom').classList.add('on'); } if (e.target.id === 'zoom') $('#zoom').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); $('#zoom').classList.remove('on'); closeChat(); } });
+
+/* ---------- Mara ---------- */
+const nrm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const hora = () => new Date().toLocaleTimeString(L === 'en' ? 'en-US' : 'es-CO', { hour: 'numeric', minute: '2-digit' });
+let st = { step: null, b: {} }, queue = Promise.resolve();
+function bubble(h, who){ const m = document.createElement('div'); m.className = 'mb ' + who; m.innerHTML = h + `<span class="tm">${hora()}</span>`; $('#msgs').appendChild(m); $('#msgs').scrollTop = 1e6; }
+function sys(h){ const m = document.createElement('div'); m.className = 'sys'; m.innerHTML = h; $('#msgs').appendChild(m); $('#msgs').scrollTop = 1e6; }
+function say(x){ queue = queue.then(() => new Promise(r => {
+  if (typeof x === 'function') { x(); return r(); }
+  const ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; $('#msgs').appendChild(ty); $('#msgs').scrollTop = 1e6; $('#chSt').textContent = t('escribiendo…', 'typing…');
+  setTimeout(() => { ty.remove(); bubble(x, 'b'); $('#chSt').textContent = t('Asistente virtual · responde al instante', 'Virtual assistant · instant replies'); r(); }, Math.min(1400, 450 + x.length * 6));
+})); }
+function quick(arr){ const q = document.createElement('div'); q.className = 'qk';
+  arr.forEach(o => { const el = document.createElement(o.href ? 'a' : 'button'); el.textContent = o.t;
+    if (o.href) { el.href = o.href; el.target = '_blank'; el.rel = 'noopener'; if (o.wa) el.className = 'wa'; }
+    else el.onclick = () => { if (o.fn) return o.fn(); send(o.say || o.t); };
+    q.appendChild(el); });
+  $('#msgs').appendChild(q); $('#msgs').scrollTop = 1e6; }
+const MENU = () => [...vivos().map(x => ({ t: t(x.t, x.tEn).replace(' frente al mar', '').replace(' en Marazao', '') })), { t: t('Pasadía', 'Day pass') }, { t: t('Habitaciones', 'Rooms') }, { t: t('Cómo llegar', 'Getting here') }, { t: t('Restaurante', 'Restaurant') }, { t: t('Eventos', 'Events') }, { t: t('Tarjeta Marazao', 'Marazao Card') }, { t: t('Hablar con una persona', 'Talk to a person') }];
+const hola = () => t('¡Hola! Soy Mara, la asistente de Marazao Beach Hotel 🌊\nTe ayudo con el pasadía, las habitaciones, las noches especiales y cómo llegar. ¿Qué te provoca?', 'Hi! I’m Mara, Marazao Beach Hotel’s assistant 🌊\nI can help with the day pass, rooms, special nights and getting here. What are you looking for?');
+function send(raw){ raw = String(raw || '').trim(); if (!raw) return; bubble(esc(raw), 'u'); route(raw); }
+function handoff(raw, line){ line = line || 'eventos';
+  say(t('Eso te lo confirma mejor una persona del equipo. Te dejo el WhatsApp con tu pregunta lista 👇', 'A person from the team can confirm that best. Here’s WhatsApp with your question ready 👇'));
+  say(() => quick([{ t: t('Escribir al WhatsApp de Marazao', 'Message Marazao on WhatsApp'), href: wa(line, raw), wa: 1 }, { t: t('Volver al menú', 'Back to menu'), say: t('Menú', 'Menu') }])); }
+function evInfo(x){ return `<b>${esc(t(x.t, x.tEn))}</b>\n📅 ${esc(t(x.fecha, x.fechaEn))} · ${esc(x.lugar)}\n💳 ${cop(x.precio)}\n\n${t('Incluye', 'Includes')}:\n${(L === 'en' ? x.incluyeEn : x.incluye).map(i => '• ' + esc(i)).join('\n')}` + (x.menu ? `\n\n${t('Menú', 'Menu')}:\n${x.menu.map(m => `• ${esc(t(m[0], m[1]))}: ${esc(t(m[2], m[3]))}`).join('\n')}` : '') + (x.cupos ? `\n\n${t('Cupos limitados.', 'Limited seats.')}` : ''); }
+function startFlow(kind, extra){ st = { step: 'pax', b: { kind, ...extra } };
+  if (kind === 'hab') { st.step = 'room'; say(t('¿Cuál te llama?', 'Which one do you like?')); say(() => quick(D.habitaciones.map(r => ({ t: t(r.n, r.en) })))); return; }
+  if (kind === 'pasadia' || kind === 'mesa') { st.step = 'fecha'; say(t('¿Para qué fecha?', 'For which date?')); say(() => quick([{ t: t('Hoy', 'Today') }, { t: t('Mañana', 'Tomorrow') }, { t: t('Este fin de semana', 'This weekend') }])); return; }
+  say(t('¿Para cuántas personas?', 'For how many people?')); say(() => quick(['2', '3', '4', '6'].map(n => ({ t: n })))); }
+function finish(){ const b = st.b; st = { step: null, b: {} }; const ev = D.temporada.find(x => x.id === b.ev);
+  const yo = b.nom ? t(`Hola, soy ${b.nom}. `, `Hi, I’m ${b.nom}. `) : t('Hola. ', 'Hi. ');
+  let msg, line = 'eventos', res;
+  if (b.kind === 'ev') { msg = yo + t(`Quiero reservar ${ev.t} (${ev.fecha}) para ${b.pax} personas.`, `I’d like to book ${ev.tEn} (${ev.fechaEn}) for ${b.pax} guests.`); res = `<b>${esc(t(ev.t, ev.tEn))}</b>\n📅 ${esc(t(ev.fecha, ev.fechaEn))}\n👥 ${esc(b.pax)}`; }
+  if (b.kind === 'pasadia') { msg = yo + t(`Quiero reservar el pasadía para ${b.fecha}, ${b.pax} personas. ¿Qué incluye y cómo pago?`, `I’d like to book the day pass for ${b.fecha}, ${b.pax} guests. What’s included and how do I pay?`); res = `<b>${t('Pasadía Marazao', 'Marazao day pass')}</b>\n📅 ${esc(b.fecha)}\n👥 ${esc(b.pax)}`; }
+  if (b.kind === 'mesa') { msg = yo + t(`Quiero reservar mesa en el Restaurante Lamar para ${b.fecha}, ${b.pax} personas.`, `I’d like a table at Lamar for ${b.fecha}, ${b.pax} guests.`); res = `<b>Restaurante Lamar</b>\n📅 ${esc(b.fecha)}\n👥 ${esc(b.pax)}`; }
+  if (b.kind === 'hab') { line = 'hotel'; msg = yo + t(`Quiero disponibilidad y tarifa de ${b.room} para ${b.fecha}, ${b.pax} personas.`, `I’d like availability and rates for the ${b.room}, ${b.fecha}, ${b.pax} guests.`); res = `<b>${esc(b.room)}</b>\n📅 ${esc(b.fecha)}\n👥 ${esc(b.pax)}`; }
+  if (b.kind === 'evento') { msg = yo + t(`Quiero cotizar un evento: ${b.tipo}, ${b.pax} personas.`, `I’d like a quote for an event: ${b.tipo}, ${b.pax} guests.`); res = `<b>${t('Evento', 'Event')}</b>: ${esc(b.tipo)}\n👥 ${esc(b.pax)}`; }
+  say(t('¡Listo! Esto es lo que le paso al equipo:\n\n', 'Done! Here’s what I’ll pass to the team:\n\n') + res + t('\n\nToca el botón y se abre WhatsApp con el mensaje listo. Ellos te confirman disponibilidad y forma de pago.', '\n\nTap the button and WhatsApp opens with the message ready. They’ll confirm availability and payment.'));
+  say(() => quick([{ t: t('✓ Enviar por WhatsApp', '✓ Send on WhatsApp'), href: wa(line, msg), wa: 1 }, { t: t('Otra pregunta', 'Another question'), say: t('Menú', 'Menu') }])); }
+function route(raw){
+  const n = nrm(raw), V = vivos();
+  // Flujo de reserva en curso
+  if (st.step && /^(menu|cancelar|volver|salir)$/.test(n)) { st = { step: null, b: {} }; }
+  else if (st.step === 'room') { const r = D.habitaciones.find(r => n.includes(nrm(r.n).split(' ').pop()) || n.includes(nrm(r.en).split(' ')[0])) || (/suite/.test(n) ? D.habitaciones[0] : /famil|tres|3/.test(n) ? D.habitaciones[1] : D.habitaciones[2]); st.b.room = t(r.n, r.en); st.step = 'fecha'; say(t('¿Qué fechas tienes en mente? (llegada y salida)', 'Which dates do you have in mind? (check-in and check-out)')); return; }
+  else if (st.step === 'fecha') { st.b.fecha = raw; st.step = 'pax'; say(t('¿Cuántas personas?', 'How many people?')); say(() => quick(['1', '2', '3', '4', '6'].map(x => ({ t: x })))); return; }
+  else if (st.step === 'tipo') { st.b.tipo = raw; st.step = 'pax'; say(t('¿Cuántas personas, más o menos?', 'Roughly how many people?')); return; }
+  else if (st.step === 'pax') { const m = raw.match(/\d+/); if (!m) { say(t('¿Me lo dices en número? Ej.: 2', 'Could you give me a number? e.g. 2')); return; } st.b.pax = m[0]; st.step = 'nom'; say(t('¿A nombre de quién?', 'Under what name?')); return; }
+  else if (st.step === 'nom') { st.b.nom = raw.replace(/^(soy|me llamo|a nombre de|i'?m|my name is)\s+/i, ''); store.set('nombre', st.b.nom); finish(); return; }
+
+  if (/^(menu|menú|inicio)$/.test(n) || /^(hola|buen|hey|hi\b|hello|saludo)/.test(n) || n.length < 3) { say(hola()); say(() => quick(MENU())); return; }
+  if (/persona|humano|asesor|alguien|llamar|llamada|human|someone|agent/.test(n)) { handoff(raw); return; }
+  // Noches especiales
+  const nb = V.find(x => x.id === 'nochebuena'), ss = V.find(x => x.id === 'sansilvestre');
+  const quiere = /reserv|aparta|book|quiero ir|cupo/.test(n);
+  if (/noche ?buena|navidad|24 de dic|christmas|xmas|nochebuena/.test(n)) { if (!nb) { say(t('La Noche Buena ya pasó 🎄 ¿Te cuento de los próximos planes?', 'Christmas Eve has passed 🎄 Want to hear about what’s next?')); say(() => quick(MENU())); return; }
+    if (quiere) { startFlow('ev', { ev: 'nochebuena' }); return; }
+    say(evInfo(nb)); say(() => quick([{ t: t('Reservar Noche Buena', 'Book Christmas Eve'), say: t('Quiero reservar Noche Buena', 'Book Christmas Eve') }, { t: 'San Silvestre' }])); return; }
+  if (/silvestre|ano nuevo|fin de ano|31 de dic|new year|nye/.test(n)) { if (!ss) { say(t('San Silvestre ya pasó ✨ ¿Te cuento de los planes de este año?', 'New Year’s Eve has passed ✨ Want to hear what’s on?')); say(() => quick(MENU())); return; }
+    if (quiere) { startFlow('ev', { ev: 'sansilvestre' }); return; }
+    say(evInfo(ss)); say(() => quick([{ t: t('Reservar San Silvestre', 'Book New Year’s Eve'), say: t('Quiero reservar San Silvestre', 'Book New Year’s Eve') }, { t: t('Pasadía', 'Day pass') }])); return; }
+  if (/evento|boda|matrimonio|cumple|celebra|empresa|corporativ|grupo|despedida|aniversario|wedding|birthday|event|group|party|fiesta/.test(n)) { if (quiere || /cotiz|quote|precio/.test(n)) { st = { step: 'tipo', b: { kind: 'evento' } }; say(t('¡Qué buen plan! ¿Qué quieres celebrar?', 'Great plan! What would you like to celebrate?')); return; }
+    say(t('En Marazao arman eventos a tu medida: cumpleaños, bodas, aniversarios, empresas y grupos, frente al mar y con el Restaurante Lamar.\n\nEl equipo de eventos te cotiza por WhatsApp.', 'Marazao plans tailor-made events: birthdays, weddings, anniversaries, companies and groups, by the sea with Lamar Restaurant.\n\nThe events team will quote you on WhatsApp.'));
+    say(() => quick([{ t: t('Cotizar mi evento', 'Get a quote'), say: t('Quiero cotizar un evento', 'Event quote') }, { t: t('WhatsApp de eventos', 'Events WhatsApp'), href: wa('eventos', t('Hola, quiero cotizar un evento en Marazao.', 'Hi, I’d like an event quote at Marazao.')), wa: 1 }])); return; }
+  // Qué incluye / transporte (no publicado)
+  if (/incluye|include|lancha incluida|transporte|transport|almuerzo|lunch|comida incluida|bebida|cover|consumible/.test(n) && !/llegar|como voy|get there/.test(n)) {
+    say(t(`El pasadía cuesta <b>${cop(D.pasadia.precio)}</b> y es para disfrutar el día de playa, piscina, restaurante y bar.\n\nLo que incluye exactamente (lancha, comida o bebidas) lo confirma el equipo según el día, para no decirte algo que no es 🙏`, `The day pass is <b>${cop(D.pasadia.precio)}</b> to enjoy the beach, pool, restaurant and bar.\n\nExactly what’s included (boat, food or drinks) is confirmed by the team for your date, so I don’t tell you something wrong 🙏`));
+    say(() => quick([{ t: t('Preguntar por WhatsApp', 'Ask on WhatsApp'), href: wa('eventos', t('Hola, ¿qué incluye el pasadía de $175.000? ¿Incluye la lancha?', 'Hi, what does the $175,000 day pass include? Is the boat included?')), wa: 1 }, { t: t('Reservar pasadía', 'Book day pass'), say: t('Quiero reservar pasadía', 'Book day pass') }])); return; }
+  if (/pasadia|pasa dia|dia de sol|day ?pass|club de playa|beach club|solo el dia|por el dia/.test(n)) { if (quiere) { startFlow('pasadia'); return; }
+    say(t(`<b>Pasadía Marazao · ${cop(D.pasadia.precio)}</b>\n\nUn día de sol frente al mar en Tierra Bomba: playa, piscina, restaurante y bar, a 10 minutos en lancha de Cartagena.`, `<b>Marazao day pass · ${cop(D.pasadia.precio)}</b>\n\nA sunny day by the sea on Tierra Bomba: beach, pool, restaurant and bar, 10 minutes by boat from Cartagena.`));
+    say(() => quick([{ t: t('Reservar pasadía', 'Book day pass'), say: t('Quiero reservar pasadía', 'Book day pass') }, { t: t('¿Qué incluye?', 'What’s included?') }, { t: t('Cómo llegar', 'Getting here') }])); return; }
+  if (/habitac|hosped|quedar|dormir|noche en|alojam|suite|bungalow|cuarto|room|stay|sleep|check/.test(n)) { if (/check ?in|check ?out|hora de entrada|hora de salida/.test(n)) { handoff(raw, 'hotel'); return; }
+    if (quiere || /disponib|availab/.test(n)) { startFlow('hab'); return; }
+    say(t('Tenemos tres opciones para quedarte frente al mar:\n\n', 'Three ways to stay by the sea:\n\n') + D.habitaciones.map(r => `• <b>${esc(t(r.n, r.en))}</b>: ${esc(t(r.d, r.dEn))}`).join('\n\n') + t('\n\nLa tarifa depende de las fechas. ¿Te ayudo a pedir disponibilidad? Y pregunta por el descuento en tu primera reserva.', '\n\nRates depend on dates. Shall I request availability? Ask about the first-booking discount too.'));
+    say(() => quick([{ t: t('Ver disponibilidad', 'Check availability'), say: t('Quiero disponibilidad de habitación', 'Room availability') }, { t: t('Pasadía', 'Day pass') }])); return; }
+  if (/precio|cuanto|valor|cuesta|costo|tarifa|price|cost|how much|rate/.test(n)) {
+    say(t('Los precios publicados:\n\n', 'Published prices:\n\n') + [`• ${t('Pasadía', 'Day pass')}: <b>${cop(D.pasadia.precio)}</b>`, ...V.map(x => `• ${esc(t(x.t, x.tEn))} (${esc(t(x.fecha, x.fechaEn))}): <b>${cop(x.precio)}</b>`)].join('\n') + t('\n\nLas habitaciones tienen tarifa según la fecha: te la dan por WhatsApp.', '\n\nRoom rates depend on dates: ask on WhatsApp.'));
+    say(() => quick([{ t: t('Reservar', 'Book'), fn: () => { closeChat(); reserve(null); } }, { t: t('Habitaciones', 'Rooms') }])); return; }
+  if (/llegar|como voy|ubica|donde|direcc|lancha|muelle|bodeguita|mapa|isla|tierra bomba|punta arena|get there|where|location|boat|pier|address/.test(n)) {
+    say(t(`Así llegas 🚤\n\n1. Sales del <b>Muelle La Bodeguita</b>, en el Centro de Cartagena.\n2. <b>10 minutos en lancha</b>.\n3. Llegas a Marazao: ${esc(D.direccion)}.\n\nPara horarios de lancha y si va incluida, el equipo te confirma.`, `Here’s how 🚤\n\n1. Leave from <b>La Bodeguita pier</b>, downtown Cartagena.\n2. <b>10 minutes by boat</b>.\n3. Arrive at Marazao: ${esc(D.direccion)}.\n\nFor boat times and whether it’s included, the team will confirm.`));
+    say(() => quick([{ t: 'Google Maps', href: D.mapa }, { t: t('Video: preguntas frecuentes', 'Video: FAQs'), href: D.videoFaq }, { t: t('Horario de lanchas', 'Boat times'), href: wa('eventos', t('Hola, ¿a qué hora salen las lanchas a Marazao desde el Muelle La Bodeguita?', 'Hi, what time do boats leave for Marazao from La Bodeguita pier?')), wa: 1 }])); return; }
+  if (/carta|menu del|restaurante|comida|comer|almorzar|cenar|cena|chef|lamar|bar|coctel|cocktail|mojito|trago|vino|wine|food|restaurant|drink|dinner/.test(n)) { if (quiere || /mesa|table/.test(n)) { startFlow('mesa'); return; }
+    say(t('El <b>Restaurante Lamar</b> es la cocina del chef Fran Torres: sabores del Caribe de día y cenas con Cartagena iluminada de noche. Y el bar, con mojitos frente al mar 🍹\n\nLa carta del día te la comparte el equipo por WhatsApp.', '<b>Lamar Restaurant</b> is chef Fran Torres’ kitchen: Caribbean flavors by day and dinners facing Cartagena’s lights by night. Plus the bar, mojitos by the sea 🍹\n\nThe team can share today’s menu on WhatsApp.'));
+    say(() => quick([{ t: t('Reservar mesa', 'Book a table'), say: t('Quiero reservar mesa', 'Book a table') }, { t: t('Pedir la carta', 'Ask for the menu'), href: wa('eventos', t('Hola, ¿me compartes la carta del Restaurante Lamar?', 'Hi, could you share Lamar Restaurant’s menu?')), wa: 1 }])); return; }
+  if (/piscina|pool|spa|wellness|masaje|massage|relaj|playa|beach|mar\b|sea/.test(n)) {
+    say(t('En Marazao tienes playa privada, piscinas, camas frente al mar y espacio wellness para desconectarte con el sonido de las olas 🌊\n\nPara masajes o tratamientos, el equipo te cuenta qué hay disponible.', 'Marazao has a private beach, pools, sea-front beds and a wellness space to unwind to the sound of the waves 🌊\n\nFor massages or treatments, the team will tell you what’s available.'));
+    say(() => quick([{ t: t('Pasadía', 'Day pass') }, { t: t('Habitaciones', 'Rooms') }, { t: t('Preguntar por spa', 'Ask about spa'), href: wa('hotel', t('Hola, ¿qué servicios de spa y wellness tienen?', 'Hi, what spa and wellness services do you offer?')), wa: 1 }])); return; }
+  if (/trabaj|coworking|wifi|work|remote|laptop/.test(n)) { say(t('Menos oficina, más mar: puedes trabajar desde Tierra Bomba con la brisa del Caribe. Lo del wifi y los espacios te lo confirma el equipo.', 'Less office, more sea: you can work from Tierra Bomba with the Caribbean breeze. The team confirms wifi and spaces.')); say(() => quick([{ t: t('Preguntar', 'Ask'), href: wa('hotel', raw), wa: 1 }])); return; }
+  if (/tarjeta|fideli|sello|puntos|premio|beneficio|loyalty|card|stamp|reward/.test(n) && !/pag|credit|debit|pay/.test(n)) { say(t(`Con la <b>Tarjeta Marazao</b> cada visita suma un sello:\n\n${D.tarjeta.premios.map(p => `• Visita ${p.v}: ${esc(p.t)}`).join('\n')}\n• Y un detalle de la casa en tu cumpleaños 🎂\n\nTe unes gratis en un minuto con tu WhatsApp. Al llegar, muestras tu tarjeta y el equipo te marca la visita.`, `With the <b>Marazao Card</b> every visit earns a stamp:\n\n${D.tarjeta.premios.map(p => `• Visit ${p.v}: ${esc(p.en)}`).join('\n')}\n• Plus a birthday treat 🎂\n\nJoin free in a minute with your WhatsApp. Show your card when you arrive and the team stamps it.`)); say(() => quick([{ t: t('Unirme gratis', 'Join free'), href: '/marazao/tarjeta' }, { t: t('Ya tengo tarjeta', 'I have a card'), href: '/marazao/tarjeta?ya=1' }])); return; }
+  if (/descuento|promo|oferta|discount|deal/.test(n)) { say(t('Si es tu primera vez, pregunta por el <b>descuento en tu primera reserva</b> 🎁' + (V.length ? '\n\nY esta temporada: ' + V.map(x => `${x.t} (${x.fecha}, ${cop(x.precio)})`).join(' y ') + '.' : ''), 'First time here? Ask about the <b>first-booking discount</b> 🎁' + (V.length ? '\n\nAnd this season: ' + V.map(x => `${x.tEn} (${x.fechaEn}, ${cop(x.precio)})`).join(' and ') + '.' : ''))); say(() => quick([{ t: t('Pedir el descuento', 'Ask for the discount'), href: wa('hotel', t('Hola, quiero el descuento de mi primera reserva.', 'Hi, I’d like the first-booking discount.')), wa: 1 }])); return; }
+  if (/pago|pagar|tarjeta|transfer|efectivo|nequi|pay|card|cash/.test(n)) { handoff(t('Hola, ¿cuáles son las formas de pago para reservar?', 'Hi, how can I pay to book?')); return; }
+  if (/mascota|perro|pet|dog|nino|ninos|kids|bebe|edad|horario|hora|abren|cierran|open|close|parque|parking|accesib/.test(n)) { handoff(raw); return; }
+  if (/resena|review|opinion|calific/.test(n)) { say(t(`Marazao tiene <b>${D.rating} ★</b> en Google. Si ya viniste, nos ayuda mucho tu reseña 🤍`, `Marazao is rated <b>${D.rating} ★</b> on Google. If you’ve been, your review helps a lot 🤍`)); say(() => quick([{ t: t('Dejar reseña', 'Leave a review'), href: D.resena }])); return; }
+  if (/gracias|listo|perfecto|genial|chao|bye|thanks|thank you|ok\b/.test(n)) { say(t('¡Con gusto! Te esperamos en Marazao 🌊', 'My pleasure! See you at Marazao 🌊')); return; }
+  if (/reserv|book/.test(n)) { say(t('¿Qué quieres reservar?', 'What would you like to book?')); say(() => quick(MENU().slice(0, -1))); return; }
+  say(t('Quiero responderte bien y eso no lo tengo confirmado.', 'I want to get this right and I don’t have it confirmed.')); handoff(raw);
+}
+function openChat(pre){ $('#chat').classList.add('on'); document.body.style.overflow = 'hidden'; $('#chWa').href = wa('eventos', t('Hola Marazao', 'Hi Marazao'));
+  if (!$('#msgs').children.length) { sys(t('Hoy', 'Today')); if (!pre) { say(hola()); say(() => quick(MENU())); } }
+  if (pre) setTimeout(() => send(pre), 250); else setTimeout(() => $('#chIn').focus({ preventScroll: true }), 300); }
+function closeChat(){ $('#chat').classList.remove('on'); document.body.style.overflow = ''; }
+$('#chClose').onclick = closeChat;
+$('#chForm').onsubmit = e => { e.preventDefault(); const v = $('#chIn').value; $('#chIn').value = ''; send(v); };
+if (/[?&]mara\b/.test(location.search)) setTimeout(() => openChat(), 400);
+
+render();
+</script>
+</body>
+</html>

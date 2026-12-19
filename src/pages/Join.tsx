@@ -47,7 +47,7 @@ export default function Join() {
 
   return (
     <div className="page narrow">
-      <div className="top-nav">{pts ? <a href={backHref(t)} className="link">← Carta</a> : <Link to={`/${slug}`} className="link">← Carta</Link>}</div>
+      <div className="top-nav">{pts || c.home_url ? <a href={backHref(t)} className="link">← Carta</a> : <Link to={`/${slug}`} className="link">← Carta</Link>}</div>
       <div className="center" style={{ margin: "8px 0 26px" }}><Logo tenant={t} size="sm" /></div>
 
       <div className="lbl">{c.card_name}</div>

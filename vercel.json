@@ -199,6 +199,10 @@
       "destination": "/app-epocacafe.html"
     },
     {
+      "source": "/marazao",
+      "destination": "/marazao/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/app.html"
     }

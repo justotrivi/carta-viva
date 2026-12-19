@@ -5,7 +5,7 @@ import { clearToken, rpc, saveToken, type Card } from "../lib/api";
 import { REASON, U, W, extras, fecha, fechaCorta, plural, reglas } from "../lib/format";
 import { useMenu } from "../lib/useTenant";
 import { BySocial, Loading, Logo, Missing, Modal, Stamps } from "../components/ui";
-import PointsCardView from "./CardPoints";
+import PointsCardView, { backHref } from "./CardPoints";
 
 export default function CardPage() {
   const { slug = "", token = "" } = useParams();
@@ -51,7 +51,7 @@ export default function CardPage() {
 
   return (
     <div className="page narrow">
-      <div className="top-nav"><Link to={`/${slug}`} className="link">← Carta</Link><span className="lbl">{card.code}</span></div>
+      <div className="top-nav">{t.config.home_url ? <a href={backHref(t)} className="link">← Carta</a> : <Link to={`/${slug}`} className="link">← Carta</Link>}<span className="lbl">{card.code}</span></div>
       <div className="center" style={{ margin: "4px 0 22px" }}><Logo tenant={t} size="sm" /></div>
 
       <div className="row-between">
