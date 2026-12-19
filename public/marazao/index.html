@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://marazao.com" />
 <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="https://marazao.com/wp-content/uploads/2026/10/DSC04874-Large.jpeg" />
+<link rel="preload" as="image" href="/marazao/v/portada.jpg" />
 <style>
 :root{
   --navy:#1F4A66; --ink:#13293A; --deep:#0E2232; --teal:#A3C6C4; --teal2:#E4EFEE; --salmon:#F7A98F; --salmon2:#E98C6F;
@@ -33,9 +33,12 @@ a{color:inherit}
 
 /* Portada */
 .hero{position:relative;height:100svh;min-height:580px;max-height:960px;overflow:hidden;background:var(--deep);color:#fff}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
-@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,50,.6) 0%,rgba(14,34,50,0) 26%,rgba(14,34,50,0) 42%,rgba(14,34,50,.82) 72%,rgba(14,34,50,.97) 100%);pointer-events:none}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--deep)}
+.snd{position:absolute;z-index:3;right:16px;top:calc(env(safe-area-inset-top) + 62px);display:flex;align-items:center;gap:6px;background:rgba(14,34,50,.55);color:#fff;font-size:12px;font-weight:600;padding:7px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.vwrap{position:relative}.vwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.vwrap .snd{top:12px;right:12px}
+.play{position:absolute;inset:0;display:grid;place-items:center}.play span{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,50,.55) 0%,rgba(14,34,50,0) 20%,rgba(14,34,50,0) 64%,rgba(14,34,50,.85) 82%,rgba(14,34,50,.97) 100%);pointer-events:none}
 .top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 16px) 18px 0}
 .top img{width:150px;height:auto}
 .lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:99px;overflow:hidden;font-size:12px;font-weight:600;letter-spacing:.06em}
@@ -43,9 +46,9 @@ a{color:inherit}
 .lang button.on{background:#fff;color:var(--navy);opacity:1}
 .hero-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px calc(env(safe-area-inset-bottom) + 24px)}
 .eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--salmon)}
-.hero h1{font:300 clamp(36px,10.5vw,56px)/1.02 var(--serif);margin:8px 0 8px;letter-spacing:-.01em}
+.hero h1{font:300 clamp(32px,9vw,48px)/1.02 var(--serif);margin:6px 0 4px;letter-spacing:-.01em}
 .hero p.sub{margin:0 0 6px;font-size:15.5px;opacity:.92;max-width:32ch}
-.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;opacity:.85;margin:10px 0 16px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;opacity:.85;margin:6px 0 14px}
 .meta span{display:flex;align-items:center;gap:6px}
 .ctas{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none;padding:0 14px;text-align:center}
@@ -110,6 +113,7 @@ ul.inc li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;bor
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini{background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
 .mini .ph{aspect-ratio:1/1}
+.grid2 .mini:last-child:nth-child(odd){grid-column:span 2}.grid2 .mini:last-child:nth-child(odd) .ph{aspect-ratio:16/9}
 .mini div.t{padding:10px 12px 12px}
 .mini b{font:400 16px/1.2 var(--serif);display:block;margin-bottom:3px}
 .mini span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
@@ -189,12 +193,12 @@ label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin
 </head>
 <body>
 <header class="hero" id="inicio">
-  <img id="heroImg" alt="" fetchpriority="high" />
+  <video id="heroVid" autoplay muted loop playsinline preload="auto"></video>
+  <button class="snd" id="heroSnd" aria-label="Sonido"></button>
   <div class="top"><img id="logoTop" alt="Marazao Beach Hotel & Wellness" /><div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
   <div class="hero-in wrap">
     <div class="eyebrow" data-i="eyebrow"></div>
     <h1 data-i="h1"></h1>
-    <p class="sub" data-i="sub"></p>
     <div class="meta"><span>★ <b id="rating"></b> Google</span><span data-i="metaLancha"></span></div>
     <div class="ctas"><button class="btn sal" data-reserve data-i="reservar"></button><button class="btn ghost" data-mara data-i="hablarMara"></button></div>
   </div>
@@ -225,6 +229,7 @@ label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pl = v => { try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
 const cop = n => '$' + Number(n).toLocaleString('es-CO');
 const store = { get: k => { try { return localStorage.getItem('mz_' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('mz_' + k, v); } catch (e) {} } };
 let L = store.get('lang') || ((navigator.language || 'es').startsWith('es') ? 'es' : 'es');
@@ -249,7 +254,8 @@ function render(){
   document.documentElement.lang = L;
   $$('[data-i]').forEach(el => { const v = I[el.dataset.i]; if (v) el.textContent = t(v[0], v[1]); });
   $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
-  $('#heroImg').src = D.fotos.hero; $('#logoTop').src = D.logo; $('#logoBar').src = D.logo; $('#rating').textContent = D.rating;
+  const hv = $('#heroVid'); if (!hv.src) { hv.poster = D.videos.portadaPoster; hv.src = D.videos.portada; pl(hv); }
+  sndLabel(); $('#logoTop').src = D.logo; $('#logoBar').src = D.logo; $('#rating').textContent = D.rating;
   $('#chSt').textContent = t('Asistente virtual · responde al instante', 'Virtual assistant · instant replies');
   $('#chIn').placeholder = t('Escríbele a Mara…', 'Message Mara…');
   const V = vivos();
@@ -271,10 +277,12 @@ function render(){
     ${D.habitaciones.map(r => `<div class="card"><div class="ph${r.f ? '' : ' noimg'}">${r.f ? `<img loading="lazy" src="${r.f}" alt="">` : `<img src="${D.logo}" alt="">`}</div><div class="cb"><h3>${esc(t(r.n, r.en))}</h3><p>${esc(t(r.d, r.dEn))}</p><div class="price"><span>${t('Tarifa según la fecha · te la dan por WhatsApp', 'Rate depends on dates · ask on WhatsApp')}</span></div><button class="btn navy sm" style="width:100%" data-reserve="hab" data-room="${r.id}">${t('Ver disponibilidad', 'Check availability')}</button></div></div>`).join('')}
     <div class="promo"><div style="flex:1"><b>${t('¿Primera vez en Marazao?', 'First time at Marazao?')}</b><p>${t('Pregunta por el descuento en tu primera reserva.', 'Ask about the discount on your first booking.')}</p></div><a class="btn sal" target="_blank" rel="noopener" href="${wa('hotel', t('Hola, quiero el descuento de mi primera reserva en Marazao.', 'Hi, I’d like the first-booking discount at Marazao.'))}">${t('Pedirlo', 'Ask')}</a></div></section>`;
   h += `<section class="sec" id="restaurante"><div class="k">${t('Restaurante & Bar', 'Restaurant & Bar')}</div><h2>${t('Restaurante Lamar', 'Lamar Restaurant')}</h2>
-    <div class="card"><div class="ph tall"><img loading="lazy" src="${D.fotos.cena}" alt=""><span class="tag">${t('Cocina del chef Fran Torres', 'Chef Fran Torres’ kitchen')}</span></div><div class="cb">
+    <div class="card"><div class="ph tall vwrap"><video data-auto muted loop playsinline preload="metadata" poster="${D.videos.cenaPoster}" src="${D.videos.cena}"></video><button class="snd" data-snd>🔇 ${t('Sonido', 'Sound')}</button><span class="tag">${t('Cocina del chef Fran Torres', 'Chef Fran Torres’ kitchen')}</span></div><div class="cb">
     <p>${t('Un mojito, la brisa del mar y el sonido de las olas: en Marazao cada sorbo sabe a vacaciones. De día, sabores del Caribe; de noche, cenas con Cartagena iluminada al frente.', 'A mojito, the sea breeze and the sound of the waves: at Marazao every sip tastes like vacation. Caribbean flavors by day; dinners facing Cartagena’s skyline by night.')}</p>
     <div class="row"><button class="btn navy sm" data-reserve="mesa">${t('Reservar mesa', 'Book a table')}</button><button class="btn line sm" data-ask="${t('Quiero ver la carta del restaurante', 'I’d like to see the restaurant menu')}">${t('Ver la carta', 'See the menu')}</button></div></div></div></section>`;
-  h += `<section class="sec" id="experiencias"><div class="k">Wellness</div><h2>${t('Todo en un solo lugar', 'All in one place')}</h2><div class="grid2">
+  h += `<section class="sec" id="experiencias"><div class="k">Wellness</div><h2>${t('Todo en un solo lugar', 'All in one place')}</h2>
+    <div class="card" style="margin-bottom:12px"><div class="ph tall vwrap"><video data-cata controls playsinline preload="none" poster="${D.videos.cataPoster}" src="${D.videos.cata}"></video><button class="play" data-playcata aria-label="${t('Ver video', 'Play video')}"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#1F4A66"><path d="M8 5v14l11-7z"/></svg></span></button><span class="tag s">${t('Vinos frente al mar', 'Wine by the sea')}</span></div><div class="cb"><h3>${t('Catas y cenas de tres tiempos', 'Tastings and three-course dinners')}</h3><p>${t('Una selección de vinos, un menú de tres tiempos y el atardecer sobre Cartagena. Así se vivió la cata de vinos en Marazao.', 'A wine selection, a three-course menu and the sunset over Cartagena. This is how the wine tasting at Marazao felt.')}</p><button class="btn line sm" style="width:100%" data-reserve="evento">${t('Preguntar por la próxima cata', 'Ask about the next tasting')}</button></div></div>
+    <div class="grid2">
     ${D.experiencias.map(x => `<div class="mini"><div class="ph"><img loading="lazy" src="${x.f}" alt=""></div><div class="t"><b>${esc(t(x.n, x.en))}</b><span>${esc(t(x.d, x.dEn))}</span></div></div>`).join('')}</div>
     <div class="promo"><div style="flex:1"><b>${t('Eventos y celebraciones', 'Events & celebrations')}</b><p>${t('Cumpleaños, bodas, empresas y grupos: arman el plan a tu medida.', 'Birthdays, weddings, companies and groups: tailor-made plans.')}</p></div><button class="btn sal" data-reserve="evento">${t('Cotizar', 'Get a quote')}</button></div></section>`;
   h += `<section class="sec" id="tarjeta"><div class="k">${t('Fidelización', 'Loyalty')}</div><h2>${t('Tarjeta Marazao', 'Marazao Card')}</h2><p class="lead">${t('Cada visita suma un sello. Sin app y sin papel: vive en tu celular.', 'Every visit earns a stamp. No app, no paper: it lives on your phone.')}</p>
@@ -295,7 +303,13 @@ function render(){
     <footer><img src="${D.fotos.bandera}" alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-bottom:18px">${t('Precios en pesos colombianos. Disponibilidad sujeta a confirmación por WhatsApp.', 'Prices in Colombian pesos. Availability confirmed on WhatsApp.')}<br><br>Carta Viva · ${t('Experiencia digital', 'Digital experience')} · social mind</footer>`;
   $('#main').innerHTML = h;
   $$('.gal').forEach(g => g.addEventListener('scroll', () => { const i = Math.round(g.scrollLeft / g.clientWidth); g.parentElement.querySelectorAll('.dots i').forEach((d, j) => d.classList.toggle('on', i === j)); }, { passive: true }));
-  spy();
+  spy(); vids();
+}
+function sndLabel(){ const v = $('#heroVid'); $('#heroSnd').textContent = (v.muted ? '🔇 ' : '🔊 ') + (v.muted ? t('Activar sonido', 'Sound on') : t('Silenciar', 'Mute')); }
+function vids(){
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) pl(v); else v.pause(); }), { threshold: .35 }) : null;
+  $$('video[data-auto]').forEach(v => io ? io.observe(v) : pl(v));
+  const c = $('video[data-cata]'); if (c) { c.addEventListener('play', () => { const b = $('[data-playcata]'); if (b) b.remove(); $('#heroVid').muted = true; sndLabel(); }); }
 }
 function evCard(x){
   return `<div class="card" id="ev-${x.id}"><div class="ph tall">${x.fotos.length > 1 ? `<div class="gal">${x.fotos.map(f => `<img loading="lazy" src="${f}" alt="" data-zoom>`).join('')}</div><div class="dots">${x.fotos.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : `<img loading="lazy" src="${x.fotos[0]}" alt="">`}<span class="tag s">${esc(t(x.fecha, x.fechaEn))}</span></div><div class="cb">
@@ -367,6 +381,9 @@ document.addEventListener('click', e => {
   if (b.id === 'fGo') { sendForm(); return; }
   if (b.hasAttribute('data-mara')) { openChat(); return; }
   if (b.dataset.ask) { openChat(b.dataset.ask); return; }
+  if (b.id === 'heroSnd') { const v = $('#heroVid'); v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; pl(v); } sndLabel(); return; }
+  if (b.hasAttribute('data-snd')) { const v = b.parentElement.querySelector('video'); v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; pl(v); } b.textContent = (v.muted ? '🔇 ' : '🔊 ') + t('Sonido', 'Sound'); return; }
+  if (b.hasAttribute('data-playcata')) { const v = $('video[data-cata]'); pl(v); return; }
   if (b.hasAttribute('data-zclose')) { $('#zoom').classList.remove('on'); return; }
 });
 document.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) { $('#zimg').src = z.src; $('#zoom').classList.add('on'); } if (e.target.id === 'zoom') $('#zoom').classList.remove('on'); });
@@ -467,7 +484,7 @@ function route(raw){
   if (/reserv|book/.test(n)) { say(t('¿Qué quieres reservar?', 'What would you like to book?')); say(() => quick(MENU().slice(0, -1))); return; }
   say(t('Quiero responderte bien y eso no lo tengo confirmado.', 'I want to get this right and I don’t have it confirmed.')); handoff(raw);
 }
-function openChat(pre){ $('#chat').classList.add('on'); document.body.style.overflow = 'hidden'; $('#chWa').href = wa('eventos', t('Hola Marazao', 'Hi Marazao'));
+function openChat(pre){ $$('video').forEach(v => { if (!v.muted || v.dataset.cata !== undefined) v.pause(); }); $('#chat').classList.add('on'); document.body.style.overflow = 'hidden'; $('#chWa').href = wa('eventos', t('Hola Marazao', 'Hi Marazao'));
   if (!$('#msgs').children.length) { sys(t('Hoy', 'Today')); if (!pre) { say(hola()); say(() => quick(MENU())); } }
   if (pre) setTimeout(() => send(pre), 250); else setTimeout(() => $('#chIn').focus({ preventScroll: true }), 300); }
 function closeChat(){ $('#chat').classList.remove('on'); document.body.style.overflow = ''; }

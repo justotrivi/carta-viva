@@ -47,6 +47,9 @@ const D = {
   // Fidelización: tenant "marazao" en la base de Carta Viva (5 sellos). Premios propuestos, pendientes de aprobación del hotel.
   tarjeta: { sellos: 5, premios: [ { v: 2, t: 'Un mojito frente al mar', en: 'A mojito by the sea' }, { v: 5, t: 'Un pasadía de regalo', en: 'A free day pass' } ] },
 
+  // Videos que mandó Justo (19 dic 2026): portada "Conoce Marazao", cena romántica y la cata de vinos con Claudia Carrillo (sin los créditos del final)
+  videos: { portada: '/marazao/v/portada.mp4', portadaPoster: '/marazao/v/portada.jpg', cena: '/marazao/v/cena.mp4', cenaPoster: '/marazao/v/cena.jpg', cata: '/marazao/v/cata.mp4', cataPoster: '/marazao/v/cata.jpg' },
+
   pasadia: { precio: 175000, foto: W('DSC04119') },
 
   habitaciones: [
@@ -64,7 +67,6 @@ const D = {
   experiencias: [
     { n: 'Piscinas', en: 'Pools', f: W('DSC04874'), d: 'De la suite a la piscina y cierras el día con un cóctel en la mano.', dEn: 'From your suite to the pool, ending the day with a cocktail in hand.' },
     { n: 'Spa & Wellness', en: 'Spa & Wellness', f: W('DSC04689'), d: 'Días para desconectarte, oír las olas y dejar que el tiempo pase a tu ritmo.', dEn: 'Days to unplug, listen to the waves and let time go at your pace.' },
-    { n: 'Vinos frente al mar', en: 'Wine by the sea', f: W('DSC06111'), d: 'Una selección de vinos con menú de tres tiempos, la brisa y el atardecer.', dEn: 'A wine selection with a three-course menu, the breeze and the sunset.' },
     { n: 'Trabaja frente al mar', en: 'Work by the sea', f: W('DSC04119'), d: 'Menos oficina, más mar: tu escritorio de hoy puede estar en Tierra Bomba.', dEn: 'Less office, more sea: today your desk can be on Tierra Bomba.' }
   ]
 };
