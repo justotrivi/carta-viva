@@ -457,8 +457,9 @@ function tInfo(x){ const pr = vivos(D.promos).find(p => p.trat === x.id);
   let r = `<b>${esc(x.n)}</b>\n${esc(x.d)}`;
   if (x.video) r += '\n\nMíralo explicado en mi video: está de primero en Descubre ✨';
   if (pr) r += `\n\n<b>${esc(pr.k || 'Promoción')}:</b> ${esc(pr.h)}${pr.precio ? ' · <b>' + esc(pr.precio) + '</b>' : ''}${pr.antes ? ' (antes ' + esc(pr.antes) + ')' : ''}.`;
+  if (pr && pr.lista && x.lista) r += '\n\nPrecios de la promo:\n' + pr.lista.map(([n, v, an]) => `• ${esc(n)}: <b>${esc(v)}</b>${an ? ' (antes ' + esc(an) + ')' : ''}`).join('\n');
   if (x.paquetes) r += '\n\nPaquetes de 8 sesiones:\n' + x.paquetes.map(([n, v]) => `• ${esc(n)}: ${cop(v)}`).join('\n') + '\n\nEl equipo te confirma las condiciones en tu valoración.';
-  else if (x.lista) r += '\n\nPrecios en la sede ' + esc(S.nombre) + ':\n' + x.lista.map(([n, v, nt]) => `• ${esc(n)}: <b>${esc(val(v))}</b>${nt ? ' (' + esc(nt) + ')' : ''}`).join('\n') + (x.nota ? '\n\n' + esc(x.nota) : '') + '\n\nEl valor final lo confirma la Dra. en tu valoración.';
+  else if (x.lista) r += '\n\n' + (pr && pr.lista ? 'Precios regulares' : 'Precios') + ' en la sede ' + esc(S.nombre) + ':\n' + x.lista.map(([n, v, nt]) => `• ${esc(n)}: <b>${esc(val(v))}</b>${nt ? ' (' + esc(nt) + ')' : ''}`).join('\n') + (x.nota ? '\n\n' + esc(x.nota) : '') + '\n\nEl valor final lo confirma la Dra. en tu valoración.';
   else if (!pr) r += `\n\n${x.precio ? esc(x.precio) + '.' : 'El valor depende de lo que la Dra. vea en tu valoración, porque cada piel es distinta.'}`;
   return r; }
 function startBooking(pre){ st = { step: 'trat', b: {} }; if (pre) { st.b.t = pre.n; askDay(); return; }
